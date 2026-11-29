@@ -56,14 +56,15 @@
             android:orientation="vertical"
             android:padding="16dp">
 
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="4dp"
-                app:cardBackgroundColor="@android:color/white"
+                app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="4dp"
-                app:cardUseCompatPadding="true">
+                app:cardElevation="3dp"
+                app:strokeColor="#E2E8F0"
+                app:strokeWidth="1dp">
 
                 <RelativeLayout
                     android:layout_width="match_parent"
@@ -72,15 +73,15 @@
 
                     <ImageView
                         android:id="@+id/btnReportTech"
-                        android:layout_width="36dp"
-                        android:layout_height="36dp"
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
                         android:layout_alignParentTop="true"
                         android:layout_alignParentEnd="true"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:clickable="true"
                         android:contentDescription="Report Technician"
                         android:focusable="true"
-                        android:padding="6dp"
+                        android:padding="7dp"
                         android:src="@drawable/ic_info_circle"
                         app:tint="#EF4444" />
 
@@ -92,12 +93,14 @@
 
                         <com.google.android.material.imageview.ShapeableImageView
                             android:id="@+id/ivTechDetailAvatar"
-                            android:layout_width="90dp"
-                            android:layout_height="90dp"
+                            android:layout_width="92dp"
+                            android:layout_height="92dp"
                             android:contentDescription="Technician Avatar"
                             android:scaleType="centerCrop"
                             android:src="@drawable/technician_avatar1"
-                            app:shapeAppearanceOverlay="@style/CircleImage" />
+                            app:shapeAppearanceOverlay="@style/CircleImage"
+                            app:strokeColor="#2196F3"
+                            app:strokeWidth="1.5dp" />
 
                         <TextView
                             android:id="@+id/tvTechDetailName"
@@ -105,8 +108,8 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="12dp"
                             android:fontFamily="@font/poppins"
-                            android:textColor="#1E293B"
-                            android:textSize="18sp"
+                            android:textColor="#0F172A"
+                            android:textSize="18.5sp"
                             android:textStyle="bold"
                             tools:text="Technician Name" />
 
@@ -161,7 +164,7 @@
                                     android:layout_height="wrap_content"
                                     android:fontFamily="@font/poppins"
                                     android:textColor="#166534"
-                                    android:textSize="15sp"
+                                    android:textSize="15.5sp"
                                     android:textStyle="bold"
                                     tools:text="⭐ 4.9 / 5.0" />
 
@@ -172,7 +175,7 @@
                                     android:fontFamily="@font/poppins"
                                     android:text="Customer Rating"
                                     android:textColor="#64748B"
-                                    android:textSize="10.5sp" />
+                                    android:textSize="11sp" />
 
                             </LinearLayout>
 
@@ -193,8 +196,8 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="@font/poppins"
-                                    android:textColor="#2196F3"
-                                    android:textSize="15sp"
+                                    android:textColor="#0284C7"
+                                    android:textSize="15.5sp"
                                     android:textStyle="bold"
                                     tools:text="120+ Jobs" />
 
@@ -205,7 +208,7 @@
                                     android:fontFamily="@font/poppins"
                                     android:text="Completed Services"
                                     android:textColor="#64748B"
-                                    android:textSize="10.5sp" />
+                                    android:textSize="11sp" />
 
                             </LinearLayout>
 
@@ -215,16 +218,17 @@
 
                 </RelativeLayout>
 
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="4dp"
-                app:cardBackgroundColor="@android:color/white"
+                app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="4dp"
-                app:cardUseCompatPadding="true">
+                app:cardElevation="3dp"
+                app:strokeColor="#E2E8F0"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -252,7 +256,7 @@
                             android:layout_marginStart="10dp"
                             android:fontFamily="@font/poppins"
                             android:text="CONTACT &amp; VERIFICATION"
-                            android:textColor="#1C4E75"
+                            android:textColor="#0284C7"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -280,7 +284,7 @@
                             android:layout_weight="1"
                             android:fontFamily="@font/poppins"
                             android:textColor="#1E293B"
-                            android:textSize="12.5sp"
+                            android:textSize="13sp"
                             android:textStyle="bold"
                             tools:text="+63 912 345 6789" />
 
@@ -318,16 +322,17 @@
 
                 </LinearLayout>
 
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="4dp"
-                app:cardBackgroundColor="@android:color/white"
+                app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="4dp"
-                app:cardUseCompatPadding="true">
+                app:cardElevation="3dp"
+                app:strokeColor="#E2E8F0"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -355,7 +360,7 @@
                             android:layout_marginStart="10dp"
                             android:fontFamily="@font/poppins"
                             android:text="CERTIFICATIONS &amp; PHOTOS"
-                            android:textColor="#1C4E75"
+                            android:textColor="#0284C7"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -370,14 +375,16 @@
                         android:textColor="#64748B"
                         android:textSize="11.5sp" />
 
-                    <androidx.cardview.widget.CardView
+                    <com.google.android.material.card.MaterialCardView
                         android:id="@+id/cardTechCert"
                         android:layout_width="match_parent"
                         android:layout_height="180dp"
                         android:layout_marginTop="12dp"
                         app:cardBackgroundColor="#F1F5F9"
-                        app:cardCornerRadius="12dp"
-                        app:cardElevation="0dp">
+                        app:cardCornerRadius="14dp"
+                        app:cardElevation="0dp"
+                        app:strokeColor="#2196F3"
+                        app:strokeWidth="1dp">
 
                         <ImageView
                             android:id="@+id/ivTechCert"
@@ -389,20 +396,21 @@
                             android:src="@drawable/img_place_holder"
                             app:tint="#94A3B8" />
 
-                    </androidx.cardview.widget.CardView>
+                    </com.google.android.material.card.MaterialCardView>
 
                 </LinearLayout>
 
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="4dp"
-                app:cardBackgroundColor="@android:color/white"
+                app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="4dp"
-                app:cardUseCompatPadding="true">
+                app:cardElevation="3dp"
+                app:strokeColor="#E2E8F0"
+                app:strokeWidth="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -430,7 +438,7 @@
                             android:layout_marginStart="10dp"
                             android:fontFamily="@font/poppins"
                             android:text="SHARED PHOTOS &amp; ATTACHMENTS"
-                            android:textColor="#1C4E75"
+                            android:textColor="#0284C7"
                             android:textSize="12sp"
                             android:textStyle="bold" />
 
@@ -505,7 +513,7 @@
 
                 </LinearLayout>
 
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
             <LinearLayout
                 android:layout_width="match_parent"
