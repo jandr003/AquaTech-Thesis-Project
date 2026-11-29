@@ -101,8 +101,7 @@
                             android:scaleType="centerCrop"
                             android:src="@drawable/technician_avatar1"
                             app:shapeAppearanceOverlay="@style/CircleImage"
-                            app:strokeColor="#2196F3"
-                            app:strokeWidth="1.5dp" />
+                            app:strokeWidth="0dp" />
 
                         <TextView
                             android:id="@+id/tvTechDetailName"
