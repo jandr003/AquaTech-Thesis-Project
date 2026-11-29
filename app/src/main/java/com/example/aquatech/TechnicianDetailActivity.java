@@ -1,12 +1,16 @@
 package com.example.aquatech;
 
+import android.app.Dialog;
 import android.content.Intent;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
+import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -286,22 +290,48 @@ public class TechnicianDetailActivity extends AppCompatActivity {
         String techId = getIntent().getStringExtra("TECH_ID");
         String techName = getIntent().getStringExtra("TECH_NAME");
 
-        String[] reasons = {
-                "Unprofessional Behavior or Rude Conduct",
-                "Late Arrival or No Show",
-                "Incomplete or Poor Installation Work",
-                "Incorrect Pricing or Overcharging",
-                "Safety or Compliance Concern"
-        };
+        Dialog d = new Dialog(this);
+        d.setContentView(R.layout.dialog_report_technician);
+        if (d.getWindow() != null) {
+            d.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+        }
 
-        new AlertDialog.Builder(this)
-                .setTitle("Report Technician Issue")
-                .setItems(reasons, (dialog, which) -> {
-                    String selectedReason = reasons[which];
-                    submitTechnicianReport(techId, techName, selectedReason);
-                })
-                .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
-                .show();
+        View btnClose = d.findViewById(R.id.btnCloseReportDialog);
+        if (btnClose != null) {
+            btnClose.setOnClickListener(v -> d.dismiss());
+        }
+
+        View btnSubmit = d.findViewById(R.id.btnSubmitReport);
+        RadioGroup rgReasons = d.findViewById(R.id.rgReportReasons);
+        EditText etComments = d.findViewById(R.id.etReportComments);
+
+        if (btnSubmit != null) {
+            btnSubmit.setOnClickListener(v -> {
+                String reason = "Unprofessional Behavior or Rude Conduct";
+                if (rgReasons != null) {
+                    int checkedId = rgReasons.getCheckedRadioButtonId();
+                    if (checkedId == R.id.rbReason2) {
+                        reason = "Late Arrival or No Show";
+                    } else if (checkedId == R.id.rbReason3) {
+                        reason = "Incomplete or Poor Installation Work";
+                    } else if (checkedId == R.id.rbReason4) {
+                        reason = "Incorrect Pricing or Overcharging";
+                    } else if (checkedId == R.id.rbReason5) {
+                        reason = "Safety or Compliance Concern";
+                    }
+                }
+
+                String comments = etComments != null ? etComments.getText().toString().trim() : "";
+                if (!comments.isEmpty()) {
+                    reason += " (" + comments + ")";
+                }
+
+                submitTechnicianReport(techId, techName, reason);
+                d.dismiss();
+            });
+        }
+
+        d.show();
     }
 
     private void submitTechnicianReport(String techId, String techName, String reason) {
