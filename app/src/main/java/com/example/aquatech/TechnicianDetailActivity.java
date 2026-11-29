@@ -8,8 +8,10 @@ import android.view.View;
 import android.view.Window;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -23,6 +25,10 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 
@@ -81,6 +87,13 @@ public class TechnicianDetailActivity extends AppCompatActivity {
             if (tvTechDetailName != null) {
                 tvTechDetailName.setText(intentName);
             }
+        }
+
+        View btnReport = findViewById(R.id.btnReportTech);
+        if (btnReport != null) {
+            btnReport.setOnClickListener(v -> {
+                showReportTechDialog();
+            });
         }
     }
 
@@ -266,6 +279,48 @@ public class TechnicianDetailActivity extends AppCompatActivity {
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
             }
+        });
+    }
+
+    private void showReportTechDialog() {
+        String techId = getIntent().getStringExtra("TECH_ID");
+        String techName = getIntent().getStringExtra("TECH_NAME");
+
+        String[] reasons = {
+                "Unprofessional Behavior or Rude Conduct",
+                "Late Arrival or No Show",
+                "Incomplete or Poor Installation Work",
+                "Incorrect Pricing or Overcharging",
+                "Safety or Compliance Concern"
+        };
+
+        new AlertDialog.Builder(this)
+                .setTitle("Report Technician Issue")
+                .setItems(reasons, (dialog, which) -> {
+                    String selectedReason = reasons[which];
+                    submitTechnicianReport(techId, techName, selectedReason);
+                })
+                .setNegativeButton("Cancel", (dialog, which) -> dialog.dismiss())
+                .show();
+    }
+
+    private void submitTechnicianReport(String techId, String techName, String reason) {
+        String myUid = FirebaseAuth.getInstance().getUid();
+        if (myUid == null) {
+            return;
+        }
+
+        DatabaseReference reportsRef = FirebaseDatabase.getInstance(DB_URL).getReference("TechnicianReports").push();
+        Map<String, Object> reportData = new HashMap<>();
+        reportData.put("reportId", reportsRef.getKey());
+        reportData.put("techId", techId != null ? techId : "Unknown");
+        reportData.put("techName", techName != null ? techName : "Technician");
+        reportData.put("reportedByUserId", myUid);
+        reportData.put("reason", reason);
+        reportData.put("timestamp", System.currentTimeMillis());
+
+        reportsRef.setValue(reportData).addOnSuccessListener(aVoid -> {
+            Toast.makeText(TechnicianDetailActivity.this, "Report submitted to Dispatch Admin. Thank you.", Toast.LENGTH_LONG).show();
         });
     }
 }

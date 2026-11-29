@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC">
+    android:background="@color/aqua_background">
 
     <RelativeLayout
         android:id="@+id/headerTitle"
@@ -33,9 +33,10 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
+            android:fontFamily="@font/poppins"
             android:text="Technician Profile"
             android:textColor="@color/white"
-            android:textSize="17sp"
+            android:textSize="18sp"
             android:textStyle="bold" />
 
     </RelativeLayout>
@@ -64,126 +65,156 @@
                 app:cardElevation="4dp"
                 app:cardUseCompatPadding="true">
 
-                <LinearLayout
+                <RelativeLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:orientation="vertical"
                     android:padding="20dp">
 
-                    <com.google.android.material.imageview.ShapeableImageView
-                        android:id="@+id/ivTechDetailAvatar"
-                        android:layout_width="90dp"
-                        android:layout_height="90dp"
-                        android:contentDescription="Technician Avatar"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/technician_avatar1"
-                        app:shapeAppearanceOverlay="@style/CircleImage" />
-
-                    <TextView
-                        android:id="@+id/tvTechDetailName"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="12dp"
-                        android:textColor="#1E293B"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
-                        tools:text="Technician Name" />
-
-                    <TextView
-                        android:id="@+id/tvTechDetailRole"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:background="@drawable/bg_solid_blue_pill"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="4dp"
-                        android:textColor="@color/white"
-                        android:textSize="11.5sp"
-                        android:textStyle="bold"
-                        tools:text="AquaTech Certified Technician" />
-
-                    <TextView
-                        android:id="@+id/tvTechDetailExperience"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:textColor="#64748B"
-                        android:textSize="12sp"
-                        android:textStyle="bold"
-                        tools:text="5+ Years Experience with AquaTech" />
-
-                    <View
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:layout_marginTop="16dp"
-                        android:layout_marginBottom="16dp"
-                        android:background="#E2E8F0" />
+                    <ImageView
+                        android:id="@+id/btnReportTech"
+                        android:layout_width="36dp"
+                        android:layout_height="36dp"
+                        android:layout_alignParentTop="true"
+                        android:layout_alignParentEnd="true"
+                        android:background="?attr/selectableItemBackgroundBorderless"
+                        android:clickable="true"
+                        android:contentDescription="Report Technician"
+                        android:focusable="true"
+                        android:padding="6dp"
+                        android:src="@drawable/ic_info_circle"
+                        app:tint="#EF4444" />
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:baselineAligned="false"
-                        android:orientation="horizontal">
+                        android:gravity="center"
+                        android:orientation="vertical">
 
-                        <LinearLayout
-                            android:layout_width="0dp"
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/ivTechDetailAvatar"
+                            android:layout_width="90dp"
+                            android:layout_height="90dp"
+                            android:contentDescription="Technician Avatar"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/technician_avatar1"
+                            app:shapeAppearanceOverlay="@style/CircleImage" />
+
+                        <TextView
+                            android:id="@+id/tvTechDetailName"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:orientation="vertical">
+                            android:layout_marginTop="12dp"
+                            android:fontFamily="@font/poppins"
+                            android:textColor="#1E293B"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            tools:text="Technician Name" />
 
-                            <TextView
-                                android:id="@+id/tvTechDetailRating"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:textColor="#166534"
-                                android:textSize="15sp"
-                                android:textStyle="bold"
-                                tools:text="⭐ 4.9 / 5.0" />
+                        <TextView
+                            android:id="@+id/tvTechDetailRole"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:background="@drawable/bg_solid_blue_pill"
+                            android:fontFamily="@font/poppins"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="4dp"
+                            android:textColor="@color/white"
+                            android:textSize="11.5sp"
+                            android:textStyle="bold"
+                            tools:text="AquaTech Certified Technician" />
 
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="Customer Rating"
-                                android:textColor="#64748B"
-                                android:textSize="10.5sp" />
-
-                        </LinearLayout>
+                        <TextView
+                            android:id="@+id/tvTechDetailExperience"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:fontFamily="@font/poppins"
+                            android:textColor="#64748B"
+                            android:textSize="12sp"
+                            android:textStyle="bold"
+                            tools:text="5+ Years Experience with AquaTech" />
 
                         <View
-                            android:layout_width="1dp"
-                            android:layout_height="32dp"
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="16dp"
+                            android:layout_marginBottom="16dp"
                             android:background="#E2E8F0" />
 
                         <LinearLayout
-                            android:layout_width="0dp"
+                            android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:gravity="center"
-                            android:orientation="vertical">
+                            android:baselineAligned="false"
+                            android:orientation="horizontal">
 
-                            <TextView
-                                android:id="@+id/tvTechDetailJobs"
-                                android:layout_width="wrap_content"
+                            <LinearLayout
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:textColor="#2196F3"
-                                android:textSize="15sp"
-                                android:textStyle="bold"
-                                tools:text="120+ Jobs" />
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
 
-                            <TextView
-                                android:layout_width="wrap_content"
+                                <TextView
+                                    android:id="@+id/tvTechDetailRating"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/poppins"
+                                    android:textColor="#166534"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold"
+                                    tools:text="⭐ 4.9 / 5.0" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:fontFamily="@font/poppins"
+                                    android:text="Customer Rating"
+                                    android:textColor="#64748B"
+                                    android:textSize="10.5sp" />
+
+                            </LinearLayout>
+
+                            <View
+                                android:layout_width="1dp"
+                                android:layout_height="32dp"
+                                android:background="#E2E8F0" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="2dp"
-                                android:text="Completed Services"
-                                android:textColor="#64748B"
-                                android:textSize="10.5sp" />
+                                android:layout_weight="1"
+                                android:gravity="center"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvTechDetailJobs"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:fontFamily="@font/poppins"
+                                    android:textColor="#2196F3"
+                                    android:textSize="15sp"
+                                    android:textStyle="bold"
+                                    tools:text="120+ Jobs" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:fontFamily="@font/poppins"
+                                    android:text="Completed Services"
+                                    android:textColor="#64748B"
+                                    android:textSize="10.5sp" />
+
+                            </LinearLayout>
 
                         </LinearLayout>
+
                     </LinearLayout>
-                </LinearLayout>
+
+                </RelativeLayout>
+
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
@@ -210,6 +241,7 @@
                             android:layout_width="26dp"
                             android:layout_height="26dp"
                             android:background="@drawable/circle_blue"
+                            android:contentDescription="Contact Icon"
                             android:padding="5dp"
                             android:src="@drawable/ic_pdf_person"
                             app:tint="#FFFFFF" />
@@ -218,6 +250,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
+                            android:fontFamily="@font/poppins"
                             android:text="CONTACT &amp; VERIFICATION"
                             android:textColor="#1C4E75"
                             android:textSize="12sp"
@@ -235,6 +268,7 @@
                         <TextView
                             android:layout_width="110dp"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins"
                             android:text="Contact No."
                             android:textColor="#64748B"
                             android:textSize="12sp" />
@@ -244,10 +278,12 @@
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_weight="1"
-                            android:text="+63 912 345 6789"
+                            android:fontFamily="@font/poppins"
                             android:textColor="#1E293B"
                             android:textSize="12.5sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="+63 912 345 6789" />
+
                     </LinearLayout>
 
                     <LinearLayout
@@ -260,6 +296,7 @@
                         <TextView
                             android:layout_width="110dp"
                             android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins"
                             android:text="Account Status"
                             android:textColor="#64748B"
                             android:textSize="12sp" />
@@ -269,6 +306,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_solid_green_pill"
+                            android:fontFamily="@font/poppins"
                             android:paddingHorizontal="10dp"
                             android:paddingVertical="3dp"
                             android:text="VERIFIED TECHNICIAN"
@@ -279,6 +317,7 @@
                     </LinearLayout>
 
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
@@ -305,6 +344,7 @@
                             android:layout_width="26dp"
                             android:layout_height="26dp"
                             android:background="@drawable/circle_blue"
+                            android:contentDescription="Document Icon"
                             android:padding="5dp"
                             android:src="@drawable/ic_pdf_document"
                             app:tint="#FFFFFF" />
@@ -313,6 +353,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
+                            android:fontFamily="@font/poppins"
                             android:text="CERTIFICATIONS &amp; PHOTOS"
                             android:textColor="#1C4E75"
                             android:textSize="12sp"
@@ -324,6 +365,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
+                        android:fontFamily="@font/poppins"
                         android:text="Verified Company ID &amp; Service Certification"
                         android:textColor="#64748B"
                         android:textSize="11.5sp" />
@@ -350,6 +392,7 @@
                     </androidx.cardview.widget.CardView>
 
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
             <androidx.cardview.widget.CardView
@@ -376,6 +419,7 @@
                             android:layout_width="26dp"
                             android:layout_height="26dp"
                             android:background="@drawable/circle_blue"
+                            android:contentDescription="Media Icon"
                             android:padding="5dp"
                             android:src="@drawable/ic_folder_camera"
                             app:tint="#FFFFFF" />
@@ -384,10 +428,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
+                            android:fontFamily="@font/poppins"
                             android:text="SHARED PHOTOS &amp; ATTACHMENTS"
                             android:textColor="#1C4E75"
                             android:textSize="12sp"
                             android:textStyle="bold" />
+
                     </LinearLayout>
 
                     <LinearLayout
@@ -442,6 +488,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
+                        android:fontFamily="@font/poppins"
                         android:gravity="center"
                         android:text="No shared photos or files yet."
                         android:textColor="#94A3B8"
@@ -457,6 +504,7 @@
                         tools:listitem="@layout/item_cust_shared_media" />
 
                 </LinearLayout>
+
             </androidx.cardview.widget.CardView>
 
             <LinearLayout
@@ -469,6 +517,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
+                    android:fontFamily="@font/poppins"
                     android:text="© 2026 Aqua SmartGuard Corp. All Rights Reserved."
                     android:textColor="#94A3B8"
                     android:textSize="11sp" />
@@ -476,6 +525,7 @@
             </LinearLayout>
 
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
