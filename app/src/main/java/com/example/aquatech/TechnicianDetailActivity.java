@@ -349,7 +349,15 @@ public class TechnicianDetailActivity extends AppCompatActivity {
         reportData.put("reason", reason);
         reportData.put("timestamp", System.currentTimeMillis());
 
-        reportsRef.setValue(reportData).addOnSuccessListener(aVoid -> {
+        reportsRef.setValue(reportData);
+
+        DatabaseReference adminLogsRef = FirebaseDatabase.getInstance(DB_URL).getReference("AdminLogs").push();
+        AdminLogModel logModel = new AdminLogModel(
+                "Technician Reported: " + (techName != null ? techName : "Technician") + " - " + reason,
+                System.currentTimeMillis()
+        );
+
+        adminLogsRef.setValue(logModel).addOnSuccessListener(aVoid -> {
             Toast.makeText(TechnicianDetailActivity.this, "Report submitted to Dispatch Admin. Thank you.", Toast.LENGTH_LONG).show();
         });
     }
