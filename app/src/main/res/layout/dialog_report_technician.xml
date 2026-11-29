@@ -49,7 +49,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:fontFamily="@font/poppins"
-            android:text="Select a reason below to report a service or conduct concern directly to Admin:"
+            android:text="Select a reason below to submit a conduct or service concern to AquaTech Support:"
             android:textColor="#64748B"
             android:textSize="12sp" />
 
@@ -134,7 +134,7 @@
             android:layout_marginTop="16dp"
             android:backgroundTint="#EF4444"
             android:fontFamily="@font/poppins"
-            android:text="Submit Report to Admin"
+            android:text="Submit Service Report"
             android:textColor="@color/white"
             android:textSize="14sp"
             android:textStyle="bold"
