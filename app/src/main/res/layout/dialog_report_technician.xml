@@ -49,7 +49,7 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:fontFamily="@font/poppins"
-            android:text="Please select a reason below to submit a conduct or service report to Dispatch Admin:"
+            android:text="Select a reason below to report a service or conduct concern directly to Admin:"
             android:textColor="#64748B"
             android:textSize="12sp" />
 
