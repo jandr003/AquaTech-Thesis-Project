@@ -39,7 +39,7 @@
                 android:contentDescription="Close"
                 android:focusable="true"
                 android:padding="6dp"
-                android:src="@drawable/exit"
+                android:src="@drawable/ic_close"
                 app:tint="#64748B" />
 
         </RelativeLayout>
