@@ -26,12 +26,9 @@
                 android:orientation="horizontal">
 
                 <ImageView
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:background="@drawable/circle_blue"
-                    android:backgroundTint="#FEF2F2"
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
                     android:contentDescription="Report Icon"
-                    android:padding="6dp"
                     android:src="@drawable/ic_info_circle"
                     app:tint="#EF4444" />
 
