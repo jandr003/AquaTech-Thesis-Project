@@ -23,7 +23,7 @@
             android:layout_height="match_parent"
             android:contentDescription="Shared Media Thumbnail"
             android:scaleType="centerCrop"
-            tools:src="@drawable/ic_gallery_image_vector" />
+            tools:src="@drawable/maintenance_technician1" />
 
         <LinearLayout
             android:id="@+id/sharedMediaDocOverlay"
