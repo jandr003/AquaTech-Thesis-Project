@@ -204,7 +204,10 @@ public class CustomerDetailActivity extends AppCompatActivity {
 
         View.OnClickListener openFullSharedMedia = v -> {
             String myUid = FirebaseAuth.getInstance().getUid();
-            String chatId = (myUid != null && customerId != null) ? myUid + "_" + customerId : null;
+            String chatId = null;
+            if (myUid != null && customerId != null) {
+                chatId = myUid + "_" + customerId;
+            }
 
             Intent intent = new Intent(CustomerDetailActivity.this, GroupSharedMediaActivity.class);
             if (chatId != null) {
