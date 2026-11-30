@@ -273,12 +273,22 @@ public class CustomerDetailActivity extends AppCompatActivity {
                                 }
                             }
 
-                            if (tvEmptySharedMedia != null && sharedMediaList != null) {
-                                tvEmptySharedMedia.setVisibility(sharedMediaList.isEmpty() ? View.VISIBLE : View.GONE);
+                            boolean hasItems = sharedMediaList != null && !sharedMediaList.isEmpty();
+
+                            if (tvEmptySharedMedia != null) {
+                                if (hasItems) {
+                                    tvEmptySharedMedia.setVisibility(View.GONE);
+                                } else {
+                                    tvEmptySharedMedia.setVisibility(View.VISIBLE);
+                                }
                             }
 
-                            if (rvSharedMedia != null && sharedMediaList != null) {
-                                rvSharedMedia.setVisibility(sharedMediaList.isEmpty() ? View.GONE : View.VISIBLE);
+                            if (rvSharedMedia != null) {
+                                if (hasItems) {
+                                    rvSharedMedia.setVisibility(View.VISIBLE);
+                                } else {
+                                    rvSharedMedia.setVisibility(View.GONE);
+                                }
                             }
 
                             if (sharedMediaAdapter != null) {
@@ -291,12 +301,22 @@ public class CustomerDetailActivity extends AppCompatActivity {
                         }
                     });
                 } else {
-                    if (tvEmptySharedMedia != null && sharedMediaList != null) {
-                        tvEmptySharedMedia.setVisibility(sharedMediaList.isEmpty() ? View.VISIBLE : View.GONE);
+                    boolean hasItems = sharedMediaList != null && !sharedMediaList.isEmpty();
+
+                    if (tvEmptySharedMedia != null) {
+                        if (hasItems) {
+                            tvEmptySharedMedia.setVisibility(View.GONE);
+                        } else {
+                            tvEmptySharedMedia.setVisibility(View.VISIBLE);
+                        }
                     }
 
-                    if (rvSharedMedia != null && sharedMediaList != null) {
-                        rvSharedMedia.setVisibility(sharedMediaList.isEmpty() ? View.GONE : View.VISIBLE);
+                    if (rvSharedMedia != null) {
+                        if (hasItems) {
+                            rvSharedMedia.setVisibility(View.VISIBLE);
+                        } else {
+                            rvSharedMedia.setVisibility(View.GONE);
+                        }
                     }
 
                     if (sharedMediaAdapter != null) {
