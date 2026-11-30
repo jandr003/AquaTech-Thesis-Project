@@ -476,20 +476,28 @@ public class CustomerDashboardActivity extends AppCompatActivity {
 
     private void setupClickListeners() {
         if (customerIcon != null) {
-            customerIcon.setOnClickListener(v -> showProfileMenu());
+            customerIcon.setOnClickListener(v -> {
+                showProfileMenu();
+            });
         }
 
         if (settingIcon != null) {
-            settingIcon.setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
+            settingIcon.setOnClickListener(v -> {
+                startActivity(new Intent(this, SettingsActivity.class));
+            });
         }
 
         if (notificationIcon != null) {
-            notificationIcon.setOnClickListener(v -> startActivity(new Intent(this, NotificationActivity.class)));
+            notificationIcon.setOnClickListener(v -> {
+                startActivity(new Intent(this, NotificationActivity.class));
+            });
         }
 
         View btnChangeUnit = findViewById(R.id.changeUnitButton);
         if (btnChangeUnit != null) {
-            btnChangeUnit.setOnClickListener(v -> unitSelectionLauncher.launch(new Intent(this, UnitSelectionActivity.class)));
+            btnChangeUnit.setOnClickListener(v -> {
+                unitSelectionLauncher.launch(new Intent(this, UnitSelectionActivity.class));
+            });
         }
 
         View btnReq = findViewById(R.id.requestButton);
@@ -505,7 +513,9 @@ public class CustomerDashboardActivity extends AppCompatActivity {
 
         View btnAssistance = findViewById(R.id.requestAssistanceButton);
         if (btnAssistance != null) {
-            btnAssistance.setOnClickListener(v -> startActivity(new Intent(this, AquaBuddyActivity.class)));
+            btnAssistance.setOnClickListener(v -> {
+                startActivity(new Intent(this, AquaBuddyActivity.class));
+            });
         }
     }
 
