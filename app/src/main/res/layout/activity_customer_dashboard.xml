@@ -91,7 +91,7 @@
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                app:cardBackgroundColor="@android:color/transparent"
+                app:cardBackgroundColor="#2196F3"
                 app:cardCornerRadius="24dp"
                 app:cardElevation="6dp"
                 app:strokeColor="@android:color/transparent"
@@ -104,7 +104,6 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/bg_blue_card_gradient"
                     android:padding="20dp">
 
                     <TextView
@@ -254,7 +253,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardBackgroundColor="@android:color/transparent"
+                app:cardBackgroundColor="#2196F3"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="4dp"
                 app:strokeColor="@android:color/transparent"
@@ -264,7 +263,6 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/bg_blue_card_gradient"
                     android:paddingHorizontal="16dp"
                     android:paddingVertical="12dp">
 
@@ -302,7 +300,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardBackgroundColor="@android:color/transparent"
+                app:cardBackgroundColor="#2196F3"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="4dp"
                 app:strokeColor="@android:color/transparent"
@@ -312,7 +310,6 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/bg_blue_card_gradient"
                     android:paddingHorizontal="16dp"
                     android:paddingVertical="12dp">
 
@@ -368,7 +365,7 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardBackgroundColor="@android:color/transparent"
+                app:cardBackgroundColor="#2196F3"
                 app:cardCornerRadius="20dp"
                 app:cardElevation="4dp"
                 app:strokeColor="@android:color/transparent"
@@ -378,7 +375,6 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/bg_blue_card_gradient"
                     android:paddingHorizontal="16dp"
                     android:paddingVertical="12dp">
 
