@@ -152,16 +152,13 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:background="@drawable/bg_glass_pill"
                         android:fontFamily="@font/poppins_black_ttf"
-                        android:paddingHorizontal="10dp"
-                        android:paddingVertical="3dp"
                         android:textColor="#FFFFFF"
-                        android:textSize="14sp"
+                        android:textSize="15sp"
                         android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/refNumber"
-                        tools:text="ASC2026-0819" />
+                        tools:text="SRO-2026-00000001" />
 
                     <TextView
                         android:id="@+id/unitLabel"
@@ -208,15 +205,12 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
-                        android:background="@drawable/bg_glass_pill"
                         android:fontFamily="@font/poppins"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="2dp"
                         android:textColor="#F0F9FF"
-                        android:textSize="10sp"
+                        android:textSize="11sp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/imgDispenser"
-                        tools:text="Serial: WL-2026-X819" />
+                        tools:text="Serial No." />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
