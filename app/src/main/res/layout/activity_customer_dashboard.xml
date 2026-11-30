@@ -244,12 +244,14 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:padding="12dp">
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp">
 
                     <ImageView
                         android:id="@+id/customerSend"
-                        android:layout_width="50dp"
-                        android:layout_height="50dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="Submit Request Icon"
                         android:src="@drawable/send_1"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
@@ -262,7 +264,7 @@
                         android:fontFamily="@font/poppins_black_ttf"
                         android:text="SUBMIT SERVICE REQUEST"
                         android:textColor="#FFFFFF"
-                        android:textSize="18sp"
+                        android:textSize="17.5sp"
                         android:textStyle="bold"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
@@ -287,12 +289,14 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:padding="12dp">
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp">
 
                     <ImageView
                         android:id="@+id/callCenter"
-                        android:layout_width="60dp"
-                        android:layout_height="60dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="Ask AquaBuddy Icon"
                         android:src="@drawable/robot_icon_new"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
@@ -315,7 +319,7 @@
                             android:fontFamily="@font/poppins_black_ttf"
                             android:text="REQUEST FOR ASSISTANCE"
                             android:textColor="#FFFFFF"
-                            android:textSize="18sp"
+                            android:textSize="17sp"
                             android:textStyle="bold" />
 
                         <TextView
@@ -323,11 +327,11 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:ellipsize="end"
-                            android:fontFamily="@font/poppins_black_ttf"
+                            android:fontFamily="@font/poppins"
                             android:maxLines="1"
                             android:text="Need help? Ask AquaBuddy."
-                            android:textColor="#FFFFFF"
-                            android:textSize="12sp" />
+                            android:textColor="#E0F2FE"
+                            android:textSize="11.5sp" />
 
                     </LinearLayout>
                 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -348,7 +352,8 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:padding="12dp">
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="12dp">
 
                     <ImageView
                         android:id="@+id/iconChangeUnit"
@@ -364,7 +369,7 @@
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
+                        android:layout_marginStart="16dp"
                         android:orientation="vertical"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
