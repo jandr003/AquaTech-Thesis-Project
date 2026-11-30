@@ -71,27 +71,34 @@ public class CustomerDashboardActivity extends AppCompatActivity {
     private boolean isActivityInForeground = false;
     private boolean hasRated = false;
 
-    private final String DB_URL = "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
+    private final String DB_URL =
+            "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
 
     private final ActivityResultLauncher<Intent> unitSelectionLauncher =
-            registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
-                if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                    Intent data = result.getData();
-                    String uName = data.getStringExtra("unit_name");
-                    String serial = data.getStringExtra("serial_no");
-                    int unitImg = data.getIntExtra("image_res", R.drawable.titled_design1);
-                    if (unitValue != null) {
-                        unitValue.setText(uName);
+            registerForActivityResult(
+                    new ActivityResultContracts.StartActivityForResult(),
+                    result -> {
+                        if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+                            Intent data = result.getData();
+                            if (data != null) {
+                                String uName = data.getStringExtra("unit_name");
+                                String serial = data.getStringExtra("serial_no");
+                                int unitImg = data.getIntExtra("image_res", R.drawable.titled_design1);
+
+                                if (unitValue != null) {
+                                    unitValue.setText(uName);
+                                }
+                                if (unitName != null) {
+                                    unitName.setText(serial);
+                                }
+                                if (imgDispenser != null) {
+                                    imgDispenser.setImageResource(unitImg);
+                                }
+                                saveUnitToFirebase(uName, serial);
+                            }
+                        }
                     }
-                    if (unitName != null) {
-                        unitName.setText(serial);
-                    }
-                    if (imgDispenser != null) {
-                        imgDispenser.setImageResource(unitImg);
-                    }
-                    saveUnitToFirebase(uName, serial);
-                }
-            });
+            );
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
