@@ -86,14 +86,16 @@
                 app:layout_constraintStart_toStartOf="@id/gStart"
                 app:layout_constraintTop_toBottomOf="@id/AquaLogo" />
 
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/blueCard"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
-                app:cardBackgroundColor="#4B91C6"
+                app:cardBackgroundColor="@android:color/transparent"
                 app:cardCornerRadius="24dp"
-                app:cardElevation="8dp"
+                app:cardElevation="6dp"
+                app:strokeColor="@android:color/transparent"
+                app:strokeWidth="0dp"
                 app:layout_constraintEnd_toEndOf="@id/gEnd"
                 app:layout_constraintStart_toStartOf="@id/gStart"
                 app:layout_constraintTop_toBottomOf="@id/textView"
@@ -102,27 +104,33 @@
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:background="@drawable/bg_blue_card_gradient"
                     android:padding="20dp">
 
                     <TextView
                         android:id="@+id/customerUserName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_black_ttf"
-                        android:text="Customer Name"
-                        android:textColor="#FFFFFF"
-                        android:textSize="12sp"
+                        android:fontFamily="@font/poppins"
+                        android:text="REGISTERED CUSTOMER"
+                        android:textColor="#E0F2FE"
+                        android:textSize="10.5sp"
+                        android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
                         android:id="@+id/CustomerName"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_black_ttf"
+                        android:layout_marginTop="2dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins"
+                        android:maxLines="1"
                         android:textColor="#FFFFFF"
-                        android:textSize="18sp"
+                        android:textSize="19sp"
                         android:textStyle="bold"
+                        app:layout_constraintEnd_toStartOf="@id/imgDispenser"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/customerUserName"
                         tools:text="Customer Full Name" />
@@ -131,11 +139,12 @@
                         android:id="@+id/refNumber"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:fontFamily="@font/poppins_black_ttf"
-                        android:text="Ref No."
-                        android:textColor="#FFFFFF"
-                        android:textSize="12sp"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/poppins"
+                        android:text="REF SRO CODE"
+                        android:textColor="#E0F2FE"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/CustomerName" />
 
@@ -143,23 +152,28 @@
                         android:id="@+id/refValue"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:background="@drawable/bg_glass_pill"
                         android:fontFamily="@font/poppins_black_ttf"
+                        android:paddingHorizontal="10dp"
+                        android:paddingVertical="3dp"
                         android:textColor="#FFFFFF"
-                        android:textSize="16sp"
+                        android:textSize="14sp"
                         android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/refNumber"
-                        tools:text="Reference SRO No." />
+                        tools:text="ASC2026-0819" />
 
                     <TextView
                         android:id="@+id/unitLabel"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:fontFamily="@font/poppins_black_ttf"
-                        android:text="Unit Name"
-                        android:textColor="#FFFFFF"
-                        android:textSize="12sp"
+                        android:layout_marginTop="14dp"
+                        android:fontFamily="@font/poppins"
+                        android:text="REGISTERED UNIT"
+                        android:textColor="#E0F2FE"
+                        android:textSize="10sp"
+                        android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/refValue" />
 
@@ -167,21 +181,22 @@
                         android:id="@+id/unitValue"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
                         android:ellipsize="end"
-                        android:fontFamily="@font/poppins_black_ttf"
+                        android:fontFamily="@font/poppins"
                         android:maxLines="2"
                         android:textColor="#FFFFFF"
-                        android:textSize="16sp"
+                        android:textSize="15.5sp"
                         android:textStyle="bold"
                         app:layout_constraintEnd_toStartOf="@+id/imgDispenser"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/unitLabel"
-                        tools:text="Registered Unit Name" />
+                        tools:text="WL Cube Firewall Unit" />
 
                     <ImageView
                         android:id="@+id/imgDispenser"
-                        android:layout_width="120dp"
-                        android:layout_height="120dp"
+                        android:layout_width="125dp"
+                        android:layout_height="125dp"
                         android:adjustViewBounds="true"
                         android:scaleType="fitCenter"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -193,16 +208,19 @@
                         android:id="@+id/unitName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:fontFamily="@font/poppins_black_ttf"
-                        android:textColor="#E0E0E0"
+                        android:layout_marginTop="4dp"
+                        android:background="@drawable/bg_glass_pill"
+                        android:fontFamily="@font/poppins"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="2dp"
+                        android:textColor="#F0F9FF"
                         android:textSize="10sp"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/imgDispenser"
-                        tools:text="Unit Serial Code" />
+                        tools:text="Serial: WL-2026-X819" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/ListService"
