@@ -68,7 +68,11 @@ public class CustomerSharedMediaAdapter extends RecyclerView.Adapter<CustomerSha
                 holder.docOverlay.setVisibility(View.VISIBLE);
             }
             if (holder.tvName != null) {
-                holder.tvName.setText(name != null ? name : "Attachment.pdf");
+                if (name != null && !name.isEmpty()) {
+                    holder.tvName.setText(name);
+                } else {
+                    holder.tvName.setText("Attachment.pdf");
+                }
             }
         } else {
             if (holder.docOverlay != null) {
@@ -137,15 +141,19 @@ public class CustomerSharedMediaAdapter extends RecyclerView.Adapter<CustomerSha
         closeParams.gravity = Gravity.TOP | Gravity.END;
         closeParams.setMargins(margin, margin + 24, margin, margin);
         btnClose.setLayoutParams(closeParams);
-        btnClose.setImageResource(R.drawable.exit);
+        btnClose.setImageResource(R.drawable.ic_close);
         btnClose.setColorFilter(Color.WHITE);
         btnClose.setPadding(8, 8, 8, 8);
-        btnClose.setOnClickListener(v -> dialog.dismiss());
+        btnClose.setOnClickListener(v -> {
+            dialog.dismiss();
+        });
 
         layout.addView(imageView);
         layout.addView(btnClose);
 
-        imageView.setOnClickListener(v -> dialog.dismiss());
+        imageView.setOnClickListener(v -> {
+            dialog.dismiss();
+        });
 
         dialog.setContentView(layout);
         if (dialog.getWindow() != null) {
