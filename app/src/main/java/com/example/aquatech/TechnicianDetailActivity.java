@@ -15,7 +15,6 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -31,10 +30,8 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.HashMap;
-import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class TechnicianDetailActivity extends AppCompatActivity {
 
@@ -215,7 +212,10 @@ public class TechnicianDetailActivity extends AppCompatActivity {
         View.OnClickListener openFullSharedMedia = v -> {
             String techId = getIntent().getStringExtra("TECH_ID");
             String myUid = FirebaseAuth.getInstance().getUid();
-            String chatId = (techId != null && myUid != null) ? techId + "_" + myUid : null;
+            String chatId = null;
+            if (techId != null && myUid != null) {
+                chatId = techId + "_" + myUid;
+            }
 
             Intent intent = new Intent(TechnicianDetailActivity.this, GroupSharedMediaActivity.class);
             if (chatId != null) {
@@ -268,11 +268,19 @@ public class TechnicianDetailActivity extends AppCompatActivity {
                 }
 
                 if (tvEmptySharedMedia != null && sharedMediaList != null) {
-                    tvEmptySharedMedia.setVisibility(sharedMediaList.isEmpty() ? View.VISIBLE : View.GONE);
+                    if (sharedMediaList.isEmpty()) {
+                        tvEmptySharedMedia.setVisibility(View.VISIBLE);
+                    } else {
+                        tvEmptySharedMedia.setVisibility(View.GONE);
+                    }
                 }
 
                 if (rvSharedMedia != null && sharedMediaList != null) {
-                    rvSharedMedia.setVisibility(sharedMediaList.isEmpty() ? View.GONE : View.VISIBLE);
+                    if (sharedMediaList.isEmpty()) {
+                        rvSharedMedia.setVisibility(View.GONE);
+                    } else {
+                        rvSharedMedia.setVisibility(View.VISIBLE);
+                    }
                 }
 
                 if (sharedMediaAdapter != null) {
@@ -298,7 +306,9 @@ public class TechnicianDetailActivity extends AppCompatActivity {
 
         View btnClose = d.findViewById(R.id.btnCloseReportDialog);
         if (btnClose != null) {
-            btnClose.setOnClickListener(v -> d.dismiss());
+            btnClose.setOnClickListener(v -> {
+                d.dismiss();
+            });
         }
 
         View btnSubmit = d.findViewById(R.id.btnSubmitReport);
