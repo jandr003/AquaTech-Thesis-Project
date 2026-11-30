@@ -378,20 +378,19 @@
 
                     <ImageView
                         android:id="@+id/callCenter"
-                        android:layout_width="52dp"
-                        android:layout_height="52dp"
-                        android:layout_marginStart="-2dp"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
                         android:contentDescription="Ask AquaBuddy Icon"
-                        android:scaleType="fitCenter"
-                        android:src="@drawable/robot_icon_new"
+                        android:src="@drawable/ic_aquabuddy_mascot_vector"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:tint="#FFFFFF" />
 
                     <LinearLayout
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
-                        android:layout_marginStart="14dp"
+                        android:layout_marginStart="16dp"
                         android:orientation="vertical"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"

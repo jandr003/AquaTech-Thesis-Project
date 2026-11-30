@@ -1,0 +1,49 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+
+    <!-- Exact 1:1 Vector Replica of AquaBuddy Mascot Icon -->
+
+    <!-- Top Left Water Drop (Big) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 12.5,4.5 C 9.5,9.5 7,11.5 7,14.5 C 7,17.5 9.5,20 12.5,20 C 15.5,20 18,17.5 18,14.5 C 18,11.5 15.5,9.5 12.5,4.5 Z" />
+
+    <!-- Top Small Water Bubble -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 19,4 C 17.6,4 16.5,5.1 16.5,6.5 C 16.5,7.9 17.6,9 19,9 C 20.4,9 21.5,7.9 21.5,6.5 C 21.5,5.1 20.4,4 19,4 Z" />
+
+    <!-- Outer Thick Helmet Ring -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 25,12 C 15.6,12 8,19.6 8,29 C 8,38.4 15.6,46 25,46 C 34.4,46 42,38.4 42,29 C 42,19.6 34.4,12 25,12 Z M 25,41 C 18.4,41 13,35.6 13,29 C 13,22.4 18.4,17 25,17 C 31.6,17 37,22.4 37,29 C 37,35.6 31.6,41 25,41 Z" />
+
+    <!-- Top Antenna Cap Knob -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 21.5,9.5 H 28.5 V 13.5 H 21.5 Z" />
+
+    <!-- Left Ear Headset Pad -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 4,25 H 9 V 33 H 4 C 2.9,33 2,32.1 2,31 V 27 C 2,25.9 2.9,25 4,25 Z" />
+
+    <!-- Right Ear Headset Pad -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 41,25 H 46 C 47.1,25 48,25.9 48,27 V 31 C 48,32.1 47.1,33 46,33 H 41 V 25 Z" />
+
+    <!-- Left Smiling Eye Arch (Inverted U Curve) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 18,28 C 18,25.5 21.5,25.5 21.5,28 C 21.5,27.2 20.2,26.2 19.75,26.2 C 19.3,26.2 18,27.2 18,28 Z" />
+
+    <!-- Right Smiling Eye Arch (Inverted U Curve) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 28.5,28 C 28.5,25.5 32,25.5 32,28 C 32,27.2 30.7,26.2 30.25,26.2 C 29.8,26.2 28.5,27.2 28.5,28 Z" />
+
+</vector>
