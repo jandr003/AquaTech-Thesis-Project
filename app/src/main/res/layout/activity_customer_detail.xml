@@ -73,12 +73,13 @@
 
                     <com.google.android.material.imageview.ShapeableImageView
                         android:id="@+id/ivCustDetailAvatar"
-                        android:layout_width="90dp"
-                        android:layout_height="90dp"
+                        android:layout_width="92dp"
+                        android:layout_height="92dp"
                         android:contentDescription="Customer Avatar"
                         android:scaleType="centerCrop"
                         android:src="@drawable/customer_avatar1"
-                        app:shapeAppearanceOverlay="@style/CircleImage" />
+                        app:shapeAppearanceOverlay="@style/CircleImage"
+                        app:strokeWidth="0dp" />
 
                     <TextView
                         android:id="@+id/tvCustDetailName"
