@@ -75,7 +75,7 @@ public class AdminSettingsActivity extends AppCompatActivity {
         View btnLanguage = findViewById(R.id.btnLanguage);
         if (btnLanguage != null) {
             btnLanguage.setOnClickListener(v -> {
-                Toast.makeText(this, "App language is set to English (System Default)", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(this, LanguageSettingsActivity.class));
             });
         }
 
