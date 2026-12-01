@@ -57,10 +57,11 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="12dp"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="3dp"
+                app:cardElevation="2dp"
+                app:cardUseCompatPadding="true"
                 app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
 
@@ -95,10 +96,11 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="16dp"
+                android:layout_marginBottom="12dp"
                 app:cardBackgroundColor="@color/white"
                 app:cardCornerRadius="20dp"
-                app:cardElevation="3dp"
+                app:cardElevation="2dp"
+                app:cardUseCompatPadding="true"
                 app:strokeColor="#E2E8F0"
                 app:strokeWidth="1dp">
 
