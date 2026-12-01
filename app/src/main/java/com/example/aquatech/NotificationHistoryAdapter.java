@@ -51,6 +51,8 @@ public class NotificationHistoryAdapter extends RecyclerView.Adapter<Notificatio
                 holder.tvTitle.setText("Service Completed");
             } else if ("AQUABUDDY".equalsIgnoreCase(type) || "AI".equalsIgnoreCase(type)) {
                 holder.tvTitle.setText("AquaBuddy Assistant");
+            } else if ("ASSIGNED".equalsIgnoreCase(type) || "IN_PROGRESS".equalsIgnoreCase(type) || "DISPATCH".equalsIgnoreCase(type)) {
+                holder.tvTitle.setText("Dispatch Status");
             } else {
                 holder.tvTitle.setText("AquaTech Notification");
             }
