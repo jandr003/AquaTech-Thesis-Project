@@ -44,6 +44,7 @@ public class NotificationHistoryAdapter extends RecyclerView.Adapter<Notificatio
         if (holder.tvTitle != null) {
             String type = model.getType() != null ? model.getType().toUpperCase() : "";
             String sender = model.getSenderName();
+            String ticket = model.getTicketId();
 
             if ("CHAT".equalsIgnoreCase(type) || "MESSAGE".equalsIgnoreCase(type)) {
                 if (sender != null && !sender.isEmpty()) {
@@ -58,13 +59,31 @@ public class NotificationHistoryAdapter extends RecyclerView.Adapter<Notificatio
                     holder.tvTitle.setText("Voice Call Alert");
                 }
             } else if ("COMPLETED".equalsIgnoreCase(type)) {
-                holder.tvTitle.setText("Service Completed");
+                if (ticket != null && !ticket.isEmpty()) {
+                    String cleanRef = ticket.startsWith("SRO-") ? ticket.substring(4) : ticket;
+                    holder.tvTitle.setText("Completed Ticket " + cleanRef);
+                } else {
+                    holder.tvTitle.setText("Service Completed");
+                }
             } else if ("AQUABUDDY".equalsIgnoreCase(type) || "AI".equalsIgnoreCase(type)) {
                 holder.tvTitle.setText("AquaBuddy Assistant");
             } else if ("ASSIGNED".equalsIgnoreCase(type) || "IN_PROGRESS".equalsIgnoreCase(type) || "DISPATCH".equalsIgnoreCase(type)) {
-                holder.tvTitle.setText("Dispatch Status");
+                if (sender != null && !sender.isEmpty()) {
+                    holder.tvTitle.setText("Assigned Tech: " + sender);
+                } else if (ticket != null && !ticket.isEmpty()) {
+                    String cleanRef = ticket.startsWith("SRO-") ? ticket.substring(4) : ticket;
+                    holder.tvTitle.setText("Dispatch Ticket " + cleanRef);
+                } else {
+                    holder.tvTitle.setText("Dispatch Status");
+                }
+            } else if ("RESCHEDULED".equalsIgnoreCase(type) || "SCHEDULE".equalsIgnoreCase(type)) {
+                holder.tvTitle.setText("Service Schedule Update");
             } else {
-                holder.tvTitle.setText("AquaTech Notification");
+                if (sender != null && !sender.isEmpty()) {
+                    holder.tvTitle.setText("Notification from " + sender);
+                } else {
+                    holder.tvTitle.setText("AquaTech Notification");
+                }
             }
         }
 
