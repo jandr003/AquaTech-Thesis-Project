@@ -61,7 +61,12 @@ public class NotificationHistoryAdapter extends RecyclerView.Adapter<Notificatio
         }
 
         if (holder.tvTime != null) {
-            holder.tvTime.setText(model.getTimeAgo() != null ? model.getTimeAgo() : "");
+            String timeAgo = model.getTimeAgo();
+            if (timeAgo != null && !timeAgo.isEmpty()) {
+                holder.tvTime.setText(timeAgo);
+            } else {
+                holder.tvTime.setText("Just now");
+            }
         }
 
         int resId = model.getIconResId();
