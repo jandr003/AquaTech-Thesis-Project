@@ -1,6 +1,7 @@
 package com.example.aquatech;
 
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.Html;
@@ -102,44 +103,39 @@ public class TechnicianNotificationActivity extends AppCompatActivity {
     }
 
     private void setupFilterClickListeners() {
-        View.OnClickListener filterListener = v -> {
-            if (chipAll != null) {
-                chipAll.setSelected(false);
-            }
-
-            if (chipReminders != null) {
-                chipReminders.setSelected(false);
-            }
-
-            if (chipPayment != null) {
-                chipPayment.setSelected(false);
-            }
-
-            if (chipBooking != null) {
-                chipBooking.setSelected(false);
-            }
-
-            if (v != null) {
-                v.setSelected(true);
-            }
-
-            Toast.makeText(this, "Filtering...", Toast.LENGTH_SHORT).show();
-        };
-
         if (chipAll != null) {
-            chipAll.setOnClickListener(filterListener);
+            chipAll.setOnClickListener(v -> updateTechFilterChipUi(chipAll));
         }
 
         if (chipReminders != null) {
-            chipReminders.setOnClickListener(filterListener);
+            chipReminders.setOnClickListener(v -> updateTechFilterChipUi(chipReminders));
         }
 
         if (chipPayment != null) {
-            chipPayment.setOnClickListener(filterListener);
+            chipPayment.setOnClickListener(v -> updateTechFilterChipUi(chipPayment));
         }
 
         if (chipBooking != null) {
-            chipBooking.setOnClickListener(filterListener);
+            chipBooking.setOnClickListener(v -> updateTechFilterChipUi(chipBooking));
+        }
+
+        updateTechFilterChipUi(chipAll);
+    }
+
+    private void updateTechFilterChipUi(View activeChip) {
+        TextView[] chips = {chipAll, chipReminders, chipPayment, chipBooking};
+        for (TextView chip : chips) {
+            if (chip != null) {
+                if (chip == activeChip) {
+                    chip.setBackgroundResource(R.drawable.bg_solid_blue_pill);
+                    chip.setTextColor(Color.WHITE);
+                    chip.setTypeface(null, Typeface.BOLD);
+                } else {
+                    chip.setBackgroundResource(R.drawable.bg_filter_chip);
+                    chip.setTextColor(Color.parseColor("#64748B"));
+                    chip.setTypeface(null, Typeface.NORMAL);
+                }
+            }
         }
     }
 
