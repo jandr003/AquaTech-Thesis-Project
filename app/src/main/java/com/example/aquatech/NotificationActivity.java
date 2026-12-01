@@ -6,6 +6,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -77,9 +78,16 @@ public class NotificationActivity extends AppCompatActivity {
             return;
         }
 
+        TextView tvBadge = findViewById(R.id.tvNotifCountBadge);
+        TextView tvEmpty = findViewById(R.id.tvEmptyNotifications);
+
         dbRef.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+
                 if (notificationList != null) {
                     notificationList.clear();
                     for (DataSnapshot ds : snapshot.getChildren()) {
@@ -89,6 +97,19 @@ public class NotificationActivity extends AppCompatActivity {
                         }
                     }
                     Collections.sort(notificationList, (o1, o2) -> Long.compare(o2.getTimestamp(), o1.getTimestamp()));
+                }
+
+                int count = notificationList != null ? notificationList.size() : 0;
+                if (tvBadge != null) {
+                    tvBadge.setText(count + " Alerts");
+                }
+
+                if (tvEmpty != null) {
+                    if (count == 0) {
+                        tvEmpty.setVisibility(View.VISIBLE);
+                    } else {
+                        tvEmpty.setVisibility(View.GONE);
+                    }
                 }
 
                 if (adapter != null) {
