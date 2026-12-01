@@ -66,7 +66,7 @@ public class SettingsActivity extends AppCompatActivity {
         });
 
         setupClick(R.id.yourLanguage, R.id.arrowUp03, () -> {
-            Toast.makeText(this, "App language is set to English (System Default)", Toast.LENGTH_SHORT).show();
+            startActivity(new Intent(this, LanguageSettingsActivity.class));
         });
 
         setupClick(R.id.yourDisplay, R.id.arrowUp04, () -> {
