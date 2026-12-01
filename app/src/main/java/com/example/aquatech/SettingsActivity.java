@@ -197,11 +197,35 @@ public class SettingsActivity extends AppCompatActivity {
         }
 
         View btnEnglish = dialog.findViewById(R.id.btnLangEnglish);
+        View btnTaglish = dialog.findViewById(R.id.btnLangTaglish);
+        View btnFilipino = dialog.findViewById(R.id.btnLangFilipino);
+
         if (btnEnglish != null) {
             btnEnglish.setOnClickListener(v -> {
                 if (prefs != null) {
                     prefs.edit().putString("app_language", "en").apply();
                 }
+                Toast.makeText(this, "Language set to English", Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+            });
+        }
+
+        if (btnTaglish != null) {
+            btnTaglish.setOnClickListener(v -> {
+                if (prefs != null) {
+                    prefs.edit().putString("app_language", "taglish").apply();
+                }
+                Toast.makeText(this, "Language set to Taglish", Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+            });
+        }
+
+        if (btnFilipino != null) {
+            btnFilipino.setOnClickListener(v -> {
+                if (prefs != null) {
+                    prefs.edit().putString("app_language", "fil").apply();
+                }
+                Toast.makeText(this, "Language set to Filipino", Toast.LENGTH_SHORT).show();
                 dialog.dismiss();
             });
         }
