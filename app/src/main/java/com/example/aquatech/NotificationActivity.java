@@ -52,7 +52,9 @@ public class NotificationActivity extends AppCompatActivity {
 
         ImageView btnBack = findViewById(R.id.btnBack);
         if (btnBack != null) {
-            btnBack.setOnClickListener(v -> finish());
+            btnBack.setOnClickListener(v -> {
+                finish();
+            });
         }
 
         if (mAuth.getCurrentUser() != null) {
