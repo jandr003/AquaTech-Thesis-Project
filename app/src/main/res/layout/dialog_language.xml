@@ -47,7 +47,7 @@
             <ImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:src="@android:drawable/ic_menu_myplaces"
+                android:src="@drawable/ic_info_circle"
                 app:tint="@color/aqua_primary" />
             <TextView
                 android:layout_width="wrap_content"
@@ -75,7 +75,7 @@
             <ImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:src="@android:drawable/ic_menu_myplaces"
+                android:src="@drawable/ic_info_circle"
                 app:tint="@color/aqua_primary" />
             <TextView
                 android:layout_width="wrap_content"
@@ -104,7 +104,7 @@
             <ImageView
                 android:layout_width="24dp"
                 android:layout_height="24dp"
-                android:src="@android:drawable/ic_menu_myplaces"
+                android:src="@drawable/ic_info_circle"
                 app:tint="@color/aqua_primary" />
             <TextView
                 android:layout_width="wrap_content"
