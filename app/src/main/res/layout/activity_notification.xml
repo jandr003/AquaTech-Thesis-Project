@@ -73,12 +73,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginEnd="8dp"
-            android:background="@drawable/bg_filter_chip"
+            android:background="@drawable/bg_solid_blue_pill"
             android:fontFamily="@font/poppins"
             android:paddingHorizontal="16dp"
             android:paddingVertical="5dp"
             android:text="All"
-            android:textColor="#2196F3"
+            android:textColor="@color/white"
             android:textSize="12.5sp"
             android:textStyle="bold" />
 

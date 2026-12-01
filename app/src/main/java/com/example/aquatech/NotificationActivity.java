@@ -94,17 +94,28 @@ public class NotificationActivity extends AppCompatActivity {
     }
 
     private void updateFilterChipUi() {
-        int activeColor = Color.parseColor("#2196F3");
-        int inactiveColor = Color.parseColor("#64748B");
-
         if (chipAll != null) {
-            chipAll.setTextColor(currentFilterMode == 0 ? activeColor : inactiveColor);
-            chipAll.setTypeface(null, currentFilterMode == 0 ? Typeface.BOLD : Typeface.NORMAL);
+            if (currentFilterMode == 0) {
+                chipAll.setBackgroundResource(R.drawable.bg_solid_blue_pill);
+                chipAll.setTextColor(Color.WHITE);
+                chipAll.setTypeface(null, Typeface.BOLD);
+            } else {
+                chipAll.setBackgroundResource(R.drawable.bg_filter_chip);
+                chipAll.setTextColor(Color.parseColor("#64748B"));
+                chipAll.setTypeface(null, Typeface.NORMAL);
+            }
         }
 
         if (chipNew != null) {
-            chipNew.setTextColor(currentFilterMode == 1 ? activeColor : inactiveColor);
-            chipNew.setTypeface(null, currentFilterMode == 1 ? Typeface.BOLD : Typeface.NORMAL);
+            if (currentFilterMode == 1) {
+                chipNew.setBackgroundResource(R.drawable.bg_solid_blue_pill);
+                chipNew.setTextColor(Color.WHITE);
+                chipNew.setTypeface(null, Typeface.BOLD);
+            } else {
+                chipNew.setBackgroundResource(R.drawable.bg_filter_chip);
+                chipNew.setTextColor(Color.parseColor("#64748B"));
+                chipNew.setTypeface(null, Typeface.NORMAL);
+            }
         }
     }
 
