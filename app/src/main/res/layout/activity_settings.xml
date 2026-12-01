@@ -491,42 +491,6 @@
                             app:tint="#94A3B8" />
 
                     </RelativeLayout>
-
-                    <View
-                        android:id="@+id/accountDivider09"
-                        android:layout_width="match_parent"
-                        android:layout_height="1dp"
-                        android:background="#E2E8F0" />
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:background="?attr/selectableItemBackground"
-                        android:paddingVertical="14dp">
-
-                        <TextView
-                            android:id="@+id/yourAccDelete"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_alignParentStart="true"
-                            android:layout_centerVertical="true"
-                            android:fontFamily="@font/poppins"
-                            android:text="Account Deletion"
-                            android:textColor="#EF4444"
-                            android:textSize="14.5sp"
-                            android:textStyle="bold" />
-
-                        <ImageView
-                            android:id="@+id/arrowUp10"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:layout_alignParentEnd="true"
-                            android:layout_centerVertical="true"
-                            android:contentDescription="Next"
-                            android:src="@drawable/arrow_forward"
-                            app:tint="#EF4444" />
-
-                    </RelativeLayout>
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

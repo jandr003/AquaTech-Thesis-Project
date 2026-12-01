@@ -94,10 +94,6 @@ public class SettingsActivity extends AppCompatActivity {
             startActivity(new Intent(this, TermsAndConditionActivity.class));
         });
 
-        setupClick(R.id.yourAccDelete, R.id.arrowUp10, () -> {
-            startActivity(new Intent(this, AccountDeletionActivity.class));
-        });
-
         setupClick(R.id.youAboutInfo, R.id.arrowUp11, () -> {
             startActivity(new Intent(this, AboutActivity.class));
         });
