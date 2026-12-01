@@ -53,7 +53,7 @@
                     android:textColor="#0284C7"
                     android:textSize="13sp"
                     android:textStyle="bold"
-                    tools:text="AquaTech Alert" />
+                    tools:text="Technician Message" />
 
                 <TextView
                     android:id="@+id/tvNotifTime"
