@@ -70,7 +70,7 @@ public class SettingsActivity extends AppCompatActivity {
         });
 
         setupClick(R.id.yourDisplay, R.id.arrowUp04, () -> {
-            showDisplayDialog();
+            startActivity(new Intent(this, DisplaySettingsActivity.class));
         });
 
         setupClick(R.id.yourPrivacySettings, R.id.arrowUp05, () -> {
@@ -88,56 +88,6 @@ public class SettingsActivity extends AppCompatActivity {
         setupClick(R.id.youAboutInfo, R.id.arrowUp11, () -> {
             startActivity(new Intent(this, AboutActivity.class));
         });
-    }
-
-    private void showDisplayDialog() {
-        final Dialog dialog = new Dialog(this);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(R.layout.dialog_display);
-
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        }
-
-        Slider sliderFont = dialog.findViewById(R.id.sliderFontSize);
-        SwitchMaterial swSerial = dialog.findViewById(R.id.switchShowSerial);
-        SwitchMaterial swTicket = dialog.findViewById(R.id.switchTicketID);
-        SwitchMaterial swDistance = dialog.findViewById(R.id.switchTechDistance);
-
-        if (sliderFont != null && prefs != null) {
-            sliderFont.setValue(prefs.getFloat("display_font_size", 1.0f));
-        }
-
-        if (swSerial != null && prefs != null) {
-            swSerial.setChecked(prefs.getBoolean("display_show_serial", true));
-        }
-
-        if (swTicket != null && prefs != null) {
-            swTicket.setChecked(prefs.getBoolean("display_show_ticket", true));
-        }
-
-        if (swDistance != null && prefs != null) {
-            swDistance.setChecked(prefs.getBoolean("display_show_distance", true));
-        }
-
-        View btnDone = dialog.findViewById(R.id.btnDoneDisplay);
-        if (btnDone != null) {
-            btnDone.setOnClickListener(v -> {
-                if (prefs != null) {
-                    prefs.edit()
-                            .putFloat("display_font_size", sliderFont != null ? sliderFont.getValue() : 1.0f)
-                            .putBoolean("display_show_serial", swSerial != null && swSerial.isChecked())
-                            .putBoolean("display_show_ticket", swTicket != null && swTicket.isChecked())
-                            .putBoolean("display_show_distance", swDistance != null && swDistance.isChecked())
-                            .apply();
-                }
-
-                Toast.makeText(this, "Display settings saved!", Toast.LENGTH_SHORT).show();
-                dialog.dismiss();
-            });
-        }
-
-        dialog.show();
     }
 
     private void showPrivacyDialog() {
