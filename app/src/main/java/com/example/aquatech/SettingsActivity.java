@@ -9,24 +9,16 @@ import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
 import android.view.Window;
-import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.slider.Slider;
 import com.google.android.material.switchmaterial.SwitchMaterial;
-import com.google.firebase.auth.FirebaseAuth;
-import com.google.firebase.auth.FirebaseUser;
-
-import java.text.SimpleDateFormat;
-import java.util.Date;
-import java.util.Locale;
 
 public class SettingsActivity extends AppCompatActivity {
 
     private SharedPreferences prefs;
-    private FirebaseAuth mAuth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,7 +26,6 @@ public class SettingsActivity extends AppCompatActivity {
         setContentView(R.layout.activity_settings);
 
         prefs = getSharedPreferences("AquaTechPrefs", MODE_PRIVATE);
-        mAuth = FirebaseAuth.getInstance();
 
         setupStatusBar();
         initializeViews();
@@ -75,7 +66,7 @@ public class SettingsActivity extends AppCompatActivity {
         });
 
         setupClick(R.id.yourLanguage, R.id.arrowUp03, () -> {
-            showLanguageDialog();
+            Toast.makeText(this, "App language is set to English (System Default)", Toast.LENGTH_SHORT).show();
         });
 
         setupClick(R.id.yourDisplay, R.id.arrowUp04, () -> {
@@ -187,59 +178,6 @@ public class SettingsActivity extends AppCompatActivity {
         dialog.show();
     }
 
-    private void showLanguageDialog() {
-        final Dialog dialog = new Dialog(this);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(R.layout.dialog_language);
-
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        }
-
-        View btnEnglish = dialog.findViewById(R.id.btnLangEnglish);
-        View btnTaglish = dialog.findViewById(R.id.btnLangTaglish);
-        View btnFilipino = dialog.findViewById(R.id.btnLangFilipino);
-
-        if (btnEnglish != null) {
-            btnEnglish.setOnClickListener(v -> {
-                if (prefs != null) {
-                    prefs.edit().putString("app_language", "en").apply();
-                }
-                Toast.makeText(this, "Language set to English", Toast.LENGTH_SHORT).show();
-                dialog.dismiss();
-            });
-        }
-
-        if (btnTaglish != null) {
-            btnTaglish.setOnClickListener(v -> {
-                if (prefs != null) {
-                    prefs.edit().putString("app_language", "taglish").apply();
-                }
-                Toast.makeText(this, "Language set to Taglish", Toast.LENGTH_SHORT).show();
-                dialog.dismiss();
-            });
-        }
-
-        if (btnFilipino != null) {
-            btnFilipino.setOnClickListener(v -> {
-                if (prefs != null) {
-                    prefs.edit().putString("app_language", "fil").apply();
-                }
-                Toast.makeText(this, "Language set to Filipino", Toast.LENGTH_SHORT).show();
-                dialog.dismiss();
-            });
-        }
-
-        View btnCancel = dialog.findViewById(R.id.btnCancelLang);
-        if (btnCancel != null) {
-            btnCancel.setOnClickListener(v -> {
-                dialog.dismiss();
-            });
-        }
-
-        dialog.show();
-    }
-
     private void setupClick(int labelId, int arrowId, Runnable action) {
         View label = findViewById(labelId);
         View arrow = findViewById(arrowId);
@@ -257,9 +195,5 @@ public class SettingsActivity extends AppCompatActivity {
         if (arrow != null) {
             arrow.setOnClickListener(listener);
         }
-    }
-
-    private void showToast(String msg) {
-        Toast.makeText(this, "Opening " + msg + "...", Toast.LENGTH_SHORT).show();
     }
 }

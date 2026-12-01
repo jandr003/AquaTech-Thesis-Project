@@ -74,7 +74,9 @@ public class AdminSettingsActivity extends AppCompatActivity {
 
         View btnLanguage = findViewById(R.id.btnLanguage);
         if (btnLanguage != null) {
-            btnLanguage.setOnClickListener(v -> showLanguageDialog());
+            btnLanguage.setOnClickListener(v -> {
+                Toast.makeText(this, "App language is set to English (System Default)", Toast.LENGTH_SHORT).show();
+            });
         }
 
         View btnDisplay = findViewById(R.id.btnDisplay);
@@ -106,32 +108,5 @@ public class AdminSettingsActivity extends AppCompatActivity {
                 Toast.makeText(this, "Profile management coming soon", Toast.LENGTH_SHORT).show();
             });
         }
-    }
-
-    private void showLanguageDialog() {
-        final Dialog dialog = new Dialog(this);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(R.layout.dialog_language);
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        }
-
-        View btnEng = dialog.findViewById(R.id.btnLangEnglish);
-        if (btnEng != null) {
-            btnEng.setOnClickListener(v -> {
-                if (prefs != null) {
-                    prefs.edit().putString("app_language", "en").apply();
-                }
-                dialog.dismiss();
-                Toast.makeText(this, "Language set to English", Toast.LENGTH_SHORT).show();
-            });
-        }
-
-        View btnCancel = dialog.findViewById(R.id.btnCancelLang);
-        if (btnCancel != null) {
-            btnCancel.setOnClickListener(v -> dialog.dismiss());
-        }
-
-        dialog.show();
     }
 }
