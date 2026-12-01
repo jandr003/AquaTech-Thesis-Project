@@ -59,7 +59,7 @@ public class SettingsActivity extends AppCompatActivity {
         }
 
         setupClick(R.id.yourAccSec, R.id.arrowUp, () -> {
-            showAccountSecurityDialog();
+            startActivity(new Intent(this, CustomerAccountSecurityActivity.class));
         });
 
         setupClick(R.id.yourChat, R.id.arrowUp06, () -> {
@@ -101,65 +101,6 @@ public class SettingsActivity extends AppCompatActivity {
         setupClick(R.id.youAboutInfo, R.id.arrowUp11, () -> {
             startActivity(new Intent(this, AboutActivity.class));
         });
-    }
-
-    private void showAccountSecurityDialog() {
-        final Dialog dialog = new Dialog(this);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(R.layout.dialog_account_security);
-
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        }
-
-        TextView tvUID = dialog.findViewById(R.id.tvUserUID);
-        TextView tvPhone = dialog.findViewById(R.id.tvUserPhone);
-        TextView tvMemberSince = dialog.findViewById(R.id.tvMemberSince);
-
-        if (mAuth != null) {
-            FirebaseUser user = mAuth.getCurrentUser();
-            if (user != null) {
-                String uid = user.getUid();
-                String numericPart = uid.replaceAll("[^0-9]", "");
-                if (numericPart.length() < 4) {
-                    numericPart = (uid.hashCode() + "0000").substring(0, 4);
-                }
-
-                if (tvUID != null) {
-                    tvUID.setText("ASC-C" + numericPart.substring(0, 4));
-                }
-
-                String phone = user.getPhoneNumber();
-                if (tvPhone != null) {
-                    tvPhone.setText(phone != null && !phone.isEmpty() ? phone : "No phone linked");
-                }
-
-                if (user.getMetadata() != null) {
-                    long creationTimestamp = user.getMetadata().getCreationTimestamp();
-                    if (creationTimestamp > 0 && tvMemberSince != null) {
-                        SimpleDateFormat sdf = new SimpleDateFormat("MMMM yyyy", Locale.getDefault());
-                        tvMemberSince.setText(sdf.format(new Date(creationTimestamp)));
-                    }
-                }
-            }
-        }
-
-        View layoutPass = dialog.findViewById(R.id.layoutChangePasswordInSec);
-        if (layoutPass != null) {
-            layoutPass.setOnClickListener(v -> {
-                dialog.dismiss();
-                startActivity(new Intent(this, ConfirmPasswordActivity.class));
-            });
-        }
-
-        View btnDone = dialog.findViewById(R.id.btnDoneSecurity);
-        if (btnDone != null) {
-            btnDone.setOnClickListener(v -> {
-                dialog.dismiss();
-            });
-        }
-
-        dialog.show();
     }
 
     private void showDisplayDialog() {
