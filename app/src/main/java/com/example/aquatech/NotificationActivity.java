@@ -1,6 +1,7 @@
 package com.example.aquatech;
 
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -30,8 +31,12 @@ public class NotificationActivity extends AppCompatActivity {
     private RecyclerView recyclerView;
     private NotificationHistoryAdapter adapter;
     private List<NotificationModel> notificationList;
+    private final List<NotificationModel> masterNotificationList = new ArrayList<>();
     private DatabaseReference dbRef;
     private FirebaseAuth mAuth;
+
+    private TextView chipAll, chipNew;
+    private int currentFilterMode = 0;
 
     private static final String DB_URL = "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
 
@@ -58,10 +63,78 @@ public class NotificationActivity extends AppCompatActivity {
             });
         }
 
+        setupFilterChips();
+
         if (mAuth.getCurrentUser() != null) {
             dbRef = FirebaseDatabase.getInstance(DB_URL).getReference("CustomerNotifications")
                     .child(mAuth.getCurrentUser().getUid());
             loadNotifications();
+        }
+    }
+
+    private void setupFilterChips() {
+        chipAll = findViewById(R.id.chipAllNotif);
+        chipNew = findViewById(R.id.chipNewNotif);
+
+        if (chipAll != null) {
+            chipAll.setOnClickListener(v -> {
+                currentFilterMode = 0;
+                updateFilterChipUi();
+                filterNotifications();
+            });
+        }
+
+        if (chipNew != null) {
+            chipNew.setOnClickListener(v -> {
+                currentFilterMode = 1;
+                updateFilterChipUi();
+                filterNotifications();
+            });
+        }
+    }
+
+    private void updateFilterChipUi() {
+        int activeColor = Color.parseColor("#2196F3");
+        int inactiveColor = Color.parseColor("#64748B");
+
+        if (chipAll != null) {
+            chipAll.setTextColor(currentFilterMode == 0 ? activeColor : inactiveColor);
+            chipAll.setTypeface(null, currentFilterMode == 0 ? Typeface.BOLD : Typeface.NORMAL);
+        }
+
+        if (chipNew != null) {
+            chipNew.setTextColor(currentFilterMode == 1 ? activeColor : inactiveColor);
+            chipNew.setTypeface(null, currentFilterMode == 1 ? Typeface.BOLD : Typeface.NORMAL);
+        }
+    }
+
+    private void filterNotifications() {
+        if (notificationList == null) {
+            return;
+        }
+
+        notificationList.clear();
+        if (currentFilterMode == 1) {
+            for (NotificationModel n : masterNotificationList) {
+                if (!n.isRead()) {
+                    notificationList.add(n);
+                }
+            }
+        } else {
+            notificationList.addAll(masterNotificationList);
+        }
+
+        TextView tvEmpty = findViewById(R.id.tvEmptyNotifications);
+        if (tvEmpty != null) {
+            if (notificationList.isEmpty()) {
+                tvEmpty.setVisibility(View.VISIBLE);
+            } else {
+                tvEmpty.setVisibility(View.GONE);
+            }
+        }
+
+        if (adapter != null) {
+            adapter.notifyDataSetChanged();
         }
     }
 
@@ -79,7 +152,6 @@ public class NotificationActivity extends AppCompatActivity {
         }
 
         TextView tvBadge = findViewById(R.id.tvNotifCountBadge);
-        TextView tvEmpty = findViewById(R.id.tvEmptyNotifications);
 
         dbRef.addValueEventListener(new ValueEventListener() {
             @Override
@@ -88,33 +160,21 @@ public class NotificationActivity extends AppCompatActivity {
                     return;
                 }
 
-                if (notificationList != null) {
-                    notificationList.clear();
-                    for (DataSnapshot ds : snapshot.getChildren()) {
-                        NotificationModel model = ds.getValue(NotificationModel.class);
-                        if (model != null) {
-                            notificationList.add(model);
-                        }
+                masterNotificationList.clear();
+                for (DataSnapshot ds : snapshot.getChildren()) {
+                    NotificationModel model = ds.getValue(NotificationModel.class);
+                    if (model != null) {
+                        masterNotificationList.add(model);
                     }
-                    Collections.sort(notificationList, (o1, o2) -> Long.compare(o2.getTimestamp(), o1.getTimestamp()));
                 }
+                Collections.sort(masterNotificationList, (o1, o2) -> Long.compare(o2.getTimestamp(), o1.getTimestamp()));
 
-                int count = notificationList != null ? notificationList.size() : 0;
+                int count = masterNotificationList.size();
                 if (tvBadge != null) {
                     tvBadge.setText(count + " Alerts");
                 }
 
-                if (tvEmpty != null) {
-                    if (count == 0) {
-                        tvEmpty.setVisibility(View.VISIBLE);
-                    } else {
-                        tvEmpty.setVisibility(View.GONE);
-                    }
-                }
-
-                if (adapter != null) {
-                    adapter.notifyDataSetChanged();
-                }
+                filterNotifications();
             }
 
             @Override

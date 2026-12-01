@@ -59,6 +59,43 @@
 
     </RelativeLayout>
 
+    <LinearLayout
+        android:id="@+id/notifFilterBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingHorizontal="16dp"
+        android:paddingTop="12dp"
+        app:layout_constraintTop_toBottomOf="@id/notifHeader">
+
+        <TextView
+            android:id="@+id/chipAllNotif"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:background="@drawable/bg_filter_chip"
+            android:fontFamily="@font/poppins"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="5dp"
+            android:text="All"
+            android:textColor="#2196F3"
+            android:textSize="12.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/chipNewNotif"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_filter_chip"
+            android:fontFamily="@font/poppins"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="5dp"
+            android:text="New &amp; Unread"
+            android:textColor="#64748B"
+            android:textSize="12.5sp" />
+
+    </LinearLayout>
+
     <TextView
         android:id="@+id/tvEmptyNotifications"
         android:layout_width="wrap_content"
@@ -71,7 +108,7 @@
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/notifHeader" />
+        app:layout_constraintTop_toBottomOf="@id/notifFilterBar" />
 
     <androidx.recyclerview.widget.RecyclerView
         android:id="@+id/notificationsRecyclerView"
@@ -80,10 +117,10 @@
         android:clipToPadding="false"
         android:overScrollMode="never"
         android:paddingHorizontal="16dp"
-        android:paddingTop="16dp"
+        android:paddingTop="12dp"
         android:paddingBottom="24dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/notifHeader"
+        app:layout_constraintTop_toBottomOf="@id/notifFilterBar"
         tools:listitem="@layout/item_notification_history" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>
