@@ -43,10 +43,20 @@ public class NotificationHistoryAdapter extends RecyclerView.Adapter<Notificatio
 
         if (holder.tvTitle != null) {
             String type = model.getType() != null ? model.getType().toUpperCase() : "";
+            String sender = model.getSenderName();
+
             if ("CHAT".equalsIgnoreCase(type) || "MESSAGE".equalsIgnoreCase(type)) {
-                holder.tvTitle.setText("Technician Message");
+                if (sender != null && !sender.isEmpty()) {
+                    holder.tvTitle.setText("Message from " + sender);
+                } else {
+                    holder.tvTitle.setText("Technician Message");
+                }
             } else if ("CALL".equalsIgnoreCase(type)) {
-                holder.tvTitle.setText("Voice Call Alert");
+                if (sender != null && !sender.isEmpty()) {
+                    holder.tvTitle.setText("Incoming Call: " + sender);
+                } else {
+                    holder.tvTitle.setText("Voice Call Alert");
+                }
             } else if ("COMPLETED".equalsIgnoreCase(type)) {
                 holder.tvTitle.setText("Service Completed");
             } else if ("AQUABUDDY".equalsIgnoreCase(type) || "AI".equalsIgnoreCase(type)) {

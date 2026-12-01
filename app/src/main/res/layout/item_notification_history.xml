@@ -25,7 +25,7 @@
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:src="@drawable/message_notification_1" />
+            tools:src="@drawable/friendlybot_icon_new" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -53,7 +53,7 @@
                     android:textColor="#0284C7"
                     android:textSize="13sp"
                     android:textStyle="bold"
-                    tools:text="Technician Message" />
+                    tools:text="AquaBuddy Assistant" />
 
                 <TextView
                     android:id="@+id/tvNotifTime"
@@ -75,7 +75,7 @@
                 android:fontFamily="@font/poppins"
                 android:textColor="#1E293B"
                 android:textSize="13sp"
-                tools:text="Your technician Jonnifer Iglesias is on the way to your address." />
+                tools:text="AquaBuddy sent you a receipt for your recent service request." />
 
         </LinearLayout>
 
