@@ -41,6 +41,21 @@ public class NotificationHistoryAdapter extends RecyclerView.Adapter<Notificatio
             return;
         }
 
+        if (holder.tvTitle != null) {
+            String type = model.getType() != null ? model.getType().toUpperCase() : "";
+            if ("CHAT".equalsIgnoreCase(type) || "MESSAGE".equalsIgnoreCase(type)) {
+                holder.tvTitle.setText("Technician Message");
+            } else if ("CALL".equalsIgnoreCase(type)) {
+                holder.tvTitle.setText("Voice Call Alert");
+            } else if ("COMPLETED".equalsIgnoreCase(type)) {
+                holder.tvTitle.setText("Service Completed");
+            } else if ("AQUABUDDY".equalsIgnoreCase(type) || "AI".equalsIgnoreCase(type)) {
+                holder.tvTitle.setText("AquaBuddy Assistant");
+            } else {
+                holder.tvTitle.setText("AquaTech Notification");
+            }
+        }
+
         if (holder.tvMessage != null && model.getMessage() != null) {
             holder.tvMessage.setText(Html.fromHtml(model.getMessage(), Html.FROM_HTML_MODE_LEGACY));
         }
@@ -120,11 +135,12 @@ public class NotificationHistoryAdapter extends RecyclerView.Adapter<Notificatio
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
         ImageView ivIcon;
-        TextView tvMessage, tvTime;
+        TextView tvTitle, tvMessage, tvTime;
 
         public ViewHolder(@NonNull View itemView) {
             super(itemView);
             ivIcon = itemView.findViewById(R.id.ivNotifIcon);
+            tvTitle = itemView.findViewById(R.id.tvNotifTitle);
             tvMessage = itemView.findViewById(R.id.tvNotifMessage);
             tvTime = itemView.findViewById(R.id.tvNotifTime);
         }
