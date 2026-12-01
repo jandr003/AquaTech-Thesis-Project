@@ -42,7 +42,6 @@
                 android:layout_marginTop="20dp"
                 android:background="#F0F0F0" />
 
-
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -75,6 +74,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:orientation="horizontal">
+
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
@@ -83,6 +83,7 @@
                         android:text="Small"
                         android:textColor="#999999"
                         android:textSize="10sp" />
+
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -90,16 +91,19 @@
                         android:text="Normal"
                         android:textColor="#999999"
                         android:textSize="10sp" />
+
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:gravity="end"
                         android:fontFamily="@font/poppins"
+                        android:gravity="end"
                         android:text="Large"
                         android:textColor="#999999"
                         android:textSize="10sp" />
+
                 </LinearLayout>
+
             </LinearLayout>
 
             <LinearLayout
@@ -112,6 +116,7 @@
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
+                    android:contentDescription="Search Icon"
                     android:src="@android:drawable/ic_menu_search"
                     app:tint="@color/aqua_primary" />
 
@@ -138,6 +143,7 @@
                         android:text="Display unit serials on dashboard"
                         android:textColor="#999999"
                         android:textSize="11sp" />
+
                 </LinearLayout>
 
                 <com.google.android.material.switchmaterial.SwitchMaterial
@@ -147,8 +153,8 @@
                     android:checked="true"
                     app:thumbTint="@color/aqua_primary"
                     app:trackTint="@color/aqua_secondary" />
-            </LinearLayout>
 
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -160,6 +166,7 @@
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
+                    android:contentDescription="Agenda Icon"
                     android:src="@android:drawable/ic_menu_agenda"
                     app:tint="@color/aqua_primary" />
 
@@ -186,6 +193,7 @@
                         android:text="Show/hide #ASC codes on unit cards"
                         android:textColor="#999999"
                         android:textSize="11sp" />
+
                 </LinearLayout>
 
                 <com.google.android.material.switchmaterial.SwitchMaterial
@@ -195,8 +203,8 @@
                     android:checked="true"
                     app:thumbTint="@color/aqua_primary"
                     app:trackTint="@color/aqua_secondary" />
-            </LinearLayout>
 
+            </LinearLayout>
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -208,6 +216,7 @@
                 <ImageView
                     android:layout_width="24dp"
                     android:layout_height="24dp"
+                    android:contentDescription="Location Marker Icon"
                     android:src="@drawable/location_marker_png"
                     app:tint="@color/aqua_primary" />
 
@@ -234,6 +243,7 @@
                         android:text="Show distance (KM) on tracking"
                         android:textColor="#999999"
                         android:textSize="11sp" />
+
                 </LinearLayout>
 
                 <com.google.android.material.switchmaterial.SwitchMaterial
@@ -243,6 +253,7 @@
                     android:checked="true"
                     app:thumbTint="@color/aqua_primary"
                     app:trackTint="@color/aqua_secondary" />
+
             </LinearLayout>
 
             <com.google.android.material.button.MaterialButton
@@ -260,5 +271,7 @@
                 app:cornerRadius="12dp" />
 
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
+
 </com.google.android.material.card.MaterialCardView>
