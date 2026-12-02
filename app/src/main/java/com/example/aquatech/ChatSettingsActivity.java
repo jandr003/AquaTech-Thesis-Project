@@ -1,6 +1,5 @@
 package com.example.aquatech;
 
-import android.app.AlertDialog;
 import android.app.Dialog;
 import android.content.Intent;
 import android.content.SharedPreferences;
@@ -16,8 +15,12 @@ import android.widget.RadioGroup;
 import android.widget.TextView;
 import android.widget.Toast;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.SwitchCompat;
+
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.database.FirebaseDatabase;
 
 public class ChatSettingsActivity extends AppCompatActivity {
 
@@ -109,10 +112,17 @@ public class ChatSettingsActivity extends AppCompatActivity {
         if (btnClearBotChat != null) {
             btnClearBotChat.setOnClickListener(v -> {
                 new AlertDialog.Builder(this)
-                        .setTitle("Clear Chat?")
-                        .setMessage("Delete all AquaBuddy history?")
+                        .setTitle("Clear AquaBuddy History?")
+                        .setMessage("Are you sure you want to delete all past conversation messages with AquaBuddy AI Assistant?")
                         .setPositiveButton("Clear", (dialog, which) -> {
-                            Toast.makeText(this, "Chat history cleared!", Toast.LENGTH_SHORT).show();
+                            if (FirebaseAuth.getInstance().getCurrentUser() != null) {
+                                String uid = FirebaseAuth.getInstance().getCurrentUser().getUid();
+                                FirebaseDatabase.getInstance("https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/")
+                                        .getReference("ChatBotHistory")
+                                        .child(uid)
+                                        .removeValue();
+                            }
+                            Toast.makeText(this, "AquaBuddy chat history cleared!", Toast.LENGTH_SHORT).show();
                         })
                         .setNegativeButton("Cancel", null)
                         .show();
