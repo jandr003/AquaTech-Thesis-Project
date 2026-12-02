@@ -7,21 +7,42 @@
     android:layout_margin="20dp"
     app:cardBackgroundColor="@color/white"
     app:cardCornerRadius="24dp"
-    app:cardElevation="12dp"
+    app:cardElevation="8dp"
     app:strokeColor="#E2E8F0"
     app:strokeWidth="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
         android:orientation="vertical"
         android:padding="24dp">
+
+        <com.google.android.material.card.MaterialCardView
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            app:cardBackgroundColor="#2196F3"
+            app:cardCornerRadius="30dp"
+            app:cardElevation="3dp"
+            app:strokeWidth="0dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="Mute Icon"
+                android:padding="14dp"
+                android:src="@android:drawable/ic_lock_silent_mode"
+                app:tint="#FFFFFF" />
+
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/poppins"
-            android:text="Mute notifications"
+            android:layout_marginTop="16dp"
+            android:fontFamily="@font/poppins_black_ttf"
+            android:gravity="center"
+            android:text="Mute Group Notifications"
             android:textColor="#0F172A"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -29,9 +50,11 @@
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
+            android:layout_marginTop="4dp"
             android:fontFamily="@font/poppins"
-            android:text="Mute notifications for Technicians Team Chat"
+            android:gravity="center"
+            android:lineSpacingExtra="2dp"
+            android:text="Silence incoming chat alerts for this group conversation."
             android:textColor="#64748B"
             android:textSize="12.5sp" />
 
@@ -39,7 +62,7 @@
             android:layout_width="match_parent"
             android:layout_height="1dp"
             android:layout_marginTop="16dp"
-            android:background="#E2E8F0" />
+            android:background="#F1F5F9" />
 
         <RadioGroup
             android:id="@+id/rgMuteDuration"
@@ -50,53 +73,53 @@
             <RadioButton
                 android:id="@+id/rbMute15Min"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="42dp"
                 android:buttonTint="#2196F3"
                 android:fontFamily="@font/poppins"
                 android:text="For 15 minutes"
-                android:textColor="#0F172A"
-                android:textSize="14sp" />
+                android:textColor="#1E293B"
+                android:textSize="13.5sp" />
 
             <RadioButton
                 android:id="@+id/rbMute1Hour"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="42dp"
                 android:buttonTint="#2196F3"
                 android:fontFamily="@font/poppins"
                 android:text="For 1 hour"
-                android:textColor="#0F172A"
-                android:textSize="14sp" />
+                android:textColor="#1E293B"
+                android:textSize="13.5sp" />
 
             <RadioButton
                 android:id="@+id/rbMute8Hours"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="42dp"
                 android:buttonTint="#2196F3"
                 android:fontFamily="@font/poppins"
                 android:text="For 8 hours"
-                android:textColor="#0F172A"
-                android:textSize="14sp" />
+                android:textColor="#1E293B"
+                android:textSize="13.5sp" />
 
             <RadioButton
                 android:id="@+id/rbMute24Hours"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="42dp"
                 android:buttonTint="#2196F3"
                 android:fontFamily="@font/poppins"
                 android:text="For 24 hours"
-                android:textColor="#0F172A"
-                android:textSize="14sp" />
+                android:textColor="#1E293B"
+                android:textSize="13.5sp" />
 
             <RadioButton
                 android:id="@+id/rbMuteUntilOn"
                 android:layout_width="match_parent"
-                android:layout_height="44dp"
+                android:layout_height="42dp"
                 android:buttonTint="#2196F3"
                 android:checked="true"
                 android:fontFamily="@font/poppins"
                 android:text="Until I turn it back on"
-                android:textColor="#0F172A"
-                android:textSize="14sp"
+                android:textColor="#1E293B"
+                android:textSize="13.5sp"
                 android:textStyle="bold" />
 
         </RadioGroup>
@@ -105,30 +128,32 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:gravity="end"
+            android:gravity="center"
             android:orientation="horizontal">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnCancelMute"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
                 android:layout_marginEnd="8dp"
+                android:layout_weight="1"
                 android:fontFamily="@font/poppins"
                 android:text="Cancel"
                 android:textColor="#64748B"
-                android:textSize="13.5sp"
-                android:textStyle="bold"
+                android:textSize="14sp"
                 app:cornerRadius="12dp" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnConfirmMute"
-                android:layout_width="wrap_content"
-                android:layout_height="46dp"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
                 android:backgroundTint="#2196F3"
                 android:fontFamily="@font/poppins"
-                android:paddingHorizontal="20dp"
-                android:text="Mute"
+                android:text="Mute Chat"
+                android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="14sp"
                 android:textStyle="bold"
