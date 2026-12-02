@@ -1,6 +1,7 @@
 package com.example.aquatech;
 
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Build;
 import android.os.Bundle;
@@ -162,9 +163,13 @@ public class CustomerDetailActivity extends AppCompatActivity {
                             refNo = ds.getKey();
                         }
 
+                        SharedPreferences prefs = getSharedPreferences("AquaTechPrefs", MODE_PRIVATE);
+                        boolean showTicket = prefs.getBoolean("display_show_ticket", true);
+
                         if (refNo != null && tvCustTicketId != null) {
                             String cleanRef = refNo.startsWith("SRO-") ? refNo.substring(4) : refNo;
                             tvCustTicketId.setText(cleanRef);
+                            tvCustTicketId.setVisibility(showTicket ? View.VISIBLE : View.GONE);
                         }
 
                         String unitModel = ds.child("unitModel").getValue(String.class);
