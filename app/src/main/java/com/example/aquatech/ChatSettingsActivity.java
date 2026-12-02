@@ -30,7 +30,7 @@ public class ChatSettingsActivity extends AppCompatActivity {
     private TextView tvCurrentLanguage;
 
     private SharedPreferences sharedPreferences;
-    private static final String PREFS_NAME = "AquaTechChatSettings";
+    private static final String PREFS_NAME = "AquaTechPrefs";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

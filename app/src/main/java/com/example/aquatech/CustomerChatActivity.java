@@ -2,6 +2,7 @@ package com.example.aquatech;
 
 import android.app.Dialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.database.Cursor;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
@@ -501,7 +502,38 @@ public class CustomerChatActivity extends AppCompatActivity {
 
         String otherUserId = myId.equals(techId) ? customerId : techId;
         String notifType = myId.equals(techId) ? "CHAT_FROM_TECH" : "CHAT_FROM_CUST";
-        NotificationActivity.addNotification(otherUserId, "You have a new message", notifType, customerId);
+
+        SharedPreferences prefs = getSharedPreferences("AquaTechPrefs", MODE_PRIVATE);
+        boolean techNotifEnabled = prefs.getBoolean("tech_notif", true);
+        if (techNotifEnabled) {
+            NotificationActivity.addNotification(otherUserId, "You have a new message", notifType, customerId);
+        }
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        updateUserActiveStatus(true);
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        updateUserActiveStatus(false);
+    }
+
+    private void updateUserActiveStatus(boolean isOnline) {
+        if (myId == null) {
+            return;
+        }
+
+        SharedPreferences prefs = getSharedPreferences("AquaTechPrefs", MODE_PRIVATE);
+        boolean allowActiveStatus = prefs.getBoolean("active_status", true);
+
+        DatabaseReference userRef = FirebaseDatabase.getInstance(DB_URL).getReference("Users").child(myId);
+        Map<String, Object> map = new HashMap<>();
+        map.put("activeStatus", (isOnline && allowActiveStatus) ? "online" : "offline");
+        userRef.updateChildren(map);
     }
 
     private void setupClickListeners() {
