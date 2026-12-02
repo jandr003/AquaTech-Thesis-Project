@@ -87,7 +87,7 @@ public class ChatSettingsActivity extends AppCompatActivity {
         }
 
         if (btnBotLanguage != null) {
-            btnBotLanguage.setOnClickListener(v -> showLanguageDialog());
+            btnBotLanguage.setOnClickListener(v -> startActivity(new Intent(this, LanguageSettingsActivity.class)));
         }
 
         if (switchTechNotif != null) {
@@ -118,47 +118,6 @@ public class ChatSettingsActivity extends AppCompatActivity {
                         .show();
             });
         }
-    }
-
-    private void showLanguageDialog() {
-        final Dialog dialog = new Dialog(this);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(R.layout.dialog_select_language);
-
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        }
-
-        RadioGroup rgLanguages = dialog.findViewById(R.id.rgLanguages);
-        Button btnSave = dialog.findViewById(R.id.btnSaveLanguage);
-
-        String current = tvCurrentLanguage != null ? tvCurrentLanguage.getText().toString() : "";
-        if (rgLanguages != null) {
-            if ("Tagalog".equals(current)) {
-                rgLanguages.check(R.id.rbTagalog);
-            } else if ("English".equals(current)) {
-                rgLanguages.check(R.id.rbEnglish);
-            } else {
-                rgLanguages.check(R.id.rbTaglish);
-            }
-        }
-
-        if (btnSave != null && rgLanguages != null) {
-            btnSave.setOnClickListener(v -> {
-                int selectedId = rgLanguages.getCheckedRadioButtonId();
-                String lang = "Taglish";
-
-                if (selectedId == R.id.rbTagalog) {
-                    lang = "Tagalog";
-                } else if (selectedId == R.id.rbEnglish) {
-                    lang = "English";
-                }
-
-                updateLanguage(dialog, lang);
-            });
-        }
-
-        dialog.show();
     }
 
     private void updateLanguage(Dialog dialog, String lang) {
