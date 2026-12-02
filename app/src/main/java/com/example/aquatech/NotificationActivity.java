@@ -43,7 +43,8 @@ public class NotificationActivity extends AppCompatActivity {
 
     @Override
     protected void attachBaseContext(Context newBase) {
-        super.attachBaseContext(FontSizeHelper.applyFontSize(newBase));
+        Context langContext = LanguageHelper.applyLanguage(newBase);
+        super.attachBaseContext(FontSizeHelper.applyFontSize(langContext != null ? langContext : newBase));
     }
 
     @Override
