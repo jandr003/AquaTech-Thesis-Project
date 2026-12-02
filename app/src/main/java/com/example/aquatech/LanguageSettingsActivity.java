@@ -87,15 +87,27 @@ public class LanguageSettingsActivity extends AppCompatActivity {
         }
 
         if (checkEnglish != null) {
-            checkEnglish.setVisibility("en".equalsIgnoreCase(langCode) ? View.VISIBLE : View.GONE);
+            if ("en".equalsIgnoreCase(langCode)) {
+                checkEnglish.setVisibility(View.VISIBLE);
+            } else {
+                checkEnglish.setVisibility(View.GONE);
+            }
         }
 
         if (checkTaglish != null) {
-            checkTaglish.setVisibility("taglish".equalsIgnoreCase(langCode) ? View.VISIBLE : View.GONE);
+            if ("taglish".equalsIgnoreCase(langCode)) {
+                checkTaglish.setVisibility(View.VISIBLE);
+            } else {
+                checkTaglish.setVisibility(View.GONE);
+            }
         }
 
         if (checkFilipino != null) {
-            checkFilipino.setVisibility("fil".equalsIgnoreCase(langCode) ? View.VISIBLE : View.GONE);
+            if ("fil".equalsIgnoreCase(langCode)) {
+                checkFilipino.setVisibility(View.VISIBLE);
+            } else {
+                checkFilipino.setVisibility(View.GONE);
+            }
         }
 
         Toast.makeText(this, "App language set to " + langName, Toast.LENGTH_SHORT).show();
@@ -108,15 +120,27 @@ public class LanguageSettingsActivity extends AppCompatActivity {
         }
 
         if (checkEnglish != null) {
-            checkEnglish.setVisibility("en".equalsIgnoreCase(savedLang) ? View.VISIBLE : View.GONE);
+            if ("en".equalsIgnoreCase(savedLang)) {
+                checkEnglish.setVisibility(View.VISIBLE);
+            } else {
+                checkEnglish.setVisibility(View.GONE);
+            }
         }
 
         if (checkTaglish != null) {
-            checkTaglish.setVisibility("taglish".equalsIgnoreCase(savedLang) ? View.VISIBLE : View.GONE);
+            if ("taglish".equalsIgnoreCase(savedLang)) {
+                checkTaglish.setVisibility(View.VISIBLE);
+            } else {
+                checkTaglish.setVisibility(View.GONE);
+            }
         }
 
         if (checkFilipino != null) {
-            checkFilipino.setVisibility("fil".equalsIgnoreCase(savedLang) ? View.VISIBLE : View.GONE);
+            if ("fil".equalsIgnoreCase(savedLang)) {
+                checkFilipino.setVisibility(View.VISIBLE);
+            } else {
+                checkFilipino.setVisibility(View.GONE);
+            }
         }
     }
 }
