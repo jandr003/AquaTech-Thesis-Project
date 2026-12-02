@@ -81,7 +81,7 @@ public class SettingsActivity extends AppCompatActivity {
         });
 
         setupClick(R.id.yourPrivacySettings, R.id.arrowUp05, () -> {
-            showPrivacyDialog();
+            startActivity(new Intent(this, CustomerPrivacyLegalActivity.class));
         });
 
         setupClick(R.id.yourHelp, R.id.arrowUp08, () -> {
@@ -95,44 +95,6 @@ public class SettingsActivity extends AppCompatActivity {
         setupClick(R.id.youAboutInfo, R.id.arrowUp11, () -> {
             startActivity(new Intent(this, AboutActivity.class));
         });
-    }
-
-    private void showPrivacyDialog() {
-        final Dialog dialog = new Dialog(this);
-        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
-        dialog.setContentView(R.layout.dialog_privacy);
-
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        }
-
-        SwitchMaterial swAnalytics = dialog.findViewById(R.id.switchAnalytics);
-        SwitchMaterial swMarketing = dialog.findViewById(R.id.switchMarketing);
-
-        if (swAnalytics != null && prefs != null) {
-            swAnalytics.setChecked(prefs.getBoolean("privacy_analytics", true));
-        }
-
-        if (swMarketing != null && prefs != null) {
-            swMarketing.setChecked(prefs.getBoolean("privacy_marketing", false));
-        }
-
-        View btnDone = dialog.findViewById(R.id.btnDonePrivacy);
-        if (btnDone != null) {
-            btnDone.setOnClickListener(v -> {
-                if (prefs != null) {
-                    prefs.edit()
-                            .putBoolean("privacy_analytics", swAnalytics != null && swAnalytics.isChecked())
-                            .putBoolean("privacy_marketing", swMarketing != null && swMarketing.isChecked())
-                            .apply();
-                }
-
-                Toast.makeText(this, "Privacy settings saved!", Toast.LENGTH_SHORT).show();
-                dialog.dismiss();
-            });
-        }
-
-        dialog.show();
     }
 
     private void setupClick(int labelId, int arrowId, Runnable action) {
