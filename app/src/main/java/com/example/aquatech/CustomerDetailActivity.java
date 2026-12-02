@@ -1,5 +1,6 @@
 package com.example.aquatech;
 
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -37,6 +38,11 @@ public class CustomerDetailActivity extends AppCompatActivity {
     private List<ChatMessage> sharedMediaList;
     private String customerId, techId;
     private final String DB_URL = "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(FontSizeHelper.applyFontSize(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

@@ -1,6 +1,7 @@
 package com.example.aquatech;
 
 import android.app.Dialog;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -19,6 +20,11 @@ import com.google.android.material.switchmaterial.SwitchMaterial;
 public class SettingsActivity extends AppCompatActivity {
 
     private SharedPreferences prefs;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(FontSizeHelper.applyFontSize(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

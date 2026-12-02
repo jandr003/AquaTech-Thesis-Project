@@ -1,6 +1,7 @@
 package com.example.aquatech;
 
 import android.app.Dialog;
+import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
 import android.graphics.Color;
@@ -100,6 +101,11 @@ public class CustomerDashboardActivity extends AppCompatActivity {
                         }
                     }
             );
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(FontSizeHelper.applyFontSize(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

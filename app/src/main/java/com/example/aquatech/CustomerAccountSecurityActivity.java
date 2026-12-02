@@ -1,5 +1,6 @@
 package com.example.aquatech;
 
+import android.content.Context;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -8,6 +9,11 @@ import android.widget.Toast;
 import androidx.appcompat.app.AppCompatActivity;
 
 public class CustomerAccountSecurityActivity extends AppCompatActivity {
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(FontSizeHelper.applyFontSize(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

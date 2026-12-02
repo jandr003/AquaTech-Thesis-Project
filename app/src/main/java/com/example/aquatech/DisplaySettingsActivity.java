@@ -1,5 +1,6 @@
 package com.example.aquatech;
 
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Build;
@@ -18,6 +19,11 @@ public class DisplaySettingsActivity extends AppCompatActivity {
     private SharedPreferences prefs;
     private Slider sliderFont;
     private SwitchMaterial swSerial, swTicket, swDistance;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(FontSizeHelper.applyFontSize(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {

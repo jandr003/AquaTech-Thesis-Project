@@ -1,5 +1,6 @@
 package com.example.aquatech;
 
+import android.content.Context;
 import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.os.Build;
@@ -15,6 +16,11 @@ public class LanguageSettingsActivity extends AppCompatActivity {
 
     private SharedPreferences prefs;
     private ImageView checkEnglish, checkTaglish, checkFilipino;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(FontSizeHelper.applyFontSize(newBase));
+    }
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
