@@ -2,6 +2,7 @@ package com.example.aquatech;
 
 import android.app.Dialog;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
@@ -156,15 +157,25 @@ public class CustomerDashboardActivity extends AppCompatActivity {
                     String rootSerial = snapshot.child("serialNo").getValue(String.class);
                     String rootRef = snapshot.child("referenceNo").getValue(String.class);
 
+                    SharedPreferences prefs = getSharedPreferences("AquaTechPrefs", MODE_PRIVATE);
+                    boolean showSerial = prefs.getBoolean("display_show_serial", true);
+                    boolean showTicket = prefs.getBoolean("display_show_ticket", true);
+
                     if (rootUnit != null) {
                         if (unitValue != null) {
                             unitValue.setText(rootUnit);
                         }
                         if (unitName != null) {
                             unitName.setText(rootSerial != null ? rootSerial : "---");
+                            unitName.setVisibility(showSerial ? View.VISIBLE : View.GONE);
                         }
                         if (refValue != null) {
                             refValue.setText(rootRef != null ? rootRef : "---");
+                            refValue.setVisibility(showTicket ? View.VISIBLE : View.GONE);
+                        }
+                        View refLabel = findViewById(R.id.refNumber);
+                        if (refLabel != null) {
+                            refLabel.setVisibility(showTicket ? View.VISIBLE : View.GONE);
                         }
                         if (imgDispenser != null) {
                             imgDispenser.setImageResource(getImageForUnit(rootUnit));
