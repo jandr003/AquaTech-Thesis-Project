@@ -42,29 +42,32 @@
 
             </RelativeLayout>
 
-            <FrameLayout
-                android:layout_width="88dp"
-                android:layout_height="88dp"
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
                 android:layout_marginTop="4dp"
-                android:background="@drawable/bg_pdf_status_blue_pill"
-                android:padding="6dp">
+                app:cardBackgroundColor="#2196F3"
+                app:cardCornerRadius="36dp"
+                app:cardElevation="3dp"
+                app:strokeWidth="0dp">
 
                 <ImageView
                     android:id="@+id/ivCallCenterIcon"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:background="@drawable/circle_blue"
-                    android:padding="18dp"
-                    android:scaleType="centerInside"
+                    android:contentDescription="Call Icon"
+                    android:padding="16dp"
                     android:src="@drawable/ic_call"
                     app:tint="#FFFFFF" />
-            </FrameLayout>
+
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
                 android:id="@+id/tvRequestTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
+                android:fontFamily="@font/poppins"
                 android:gravity="center"
                 android:text="Start Voice Call?"
                 android:textColor="#1E293B"
@@ -75,6 +78,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
+                android:fontFamily="@font/poppins"
                 android:gravity="center"
                 android:lineSpacingExtra="2dp"
                 android:text="Initiate a direct voice call with your service partner for live updates."
@@ -87,6 +91,7 @@
                 android:layout_height="52dp"
                 android:layout_marginTop="20dp"
                 android:backgroundTint="#2196F3"
+                android:fontFamily="@font/poppins"
                 android:text="START CALL"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
