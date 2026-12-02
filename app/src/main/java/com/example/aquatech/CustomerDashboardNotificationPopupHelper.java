@@ -2,6 +2,7 @@ package com.example.aquatech;
 
 import android.app.Activity;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.LayoutInflater;
@@ -26,6 +27,13 @@ public class CustomerDashboardNotificationPopupHelper {
             String currentTicketId
     ) {
         if (activity == null || activity.isFinishing() || activity.isDestroyed() || notificationContainer == null) {
+            return;
+        }
+
+        SharedPreferences prefs = activity.getSharedPreferences("AquaTechPrefs", Activity.MODE_PRIVATE);
+        boolean serviceStatusEnabled = prefs.getBoolean("cust_service_status", true);
+
+        if (!serviceStatusEnabled) {
             return;
         }
 
