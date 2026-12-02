@@ -20,9 +20,9 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="68dp"
             android:layout_height="68dp"
-            app:cardBackgroundColor="#FEF2F2"
+            app:cardBackgroundColor="#EF4444"
             app:cardCornerRadius="34dp"
-            app:cardElevation="0dp"
+            app:cardElevation="3dp"
             app:strokeWidth="0dp">
 
             <ImageView
@@ -31,7 +31,7 @@
                 android:contentDescription="Delete Warning Icon"
                 android:padding="16dp"
                 android:src="@drawable/ic_overdue"
-                app:tint="#EF4444" />
+                app:tint="#FFFFFF" />
 
         </com.google.android.material.card.MaterialCardView>
 
