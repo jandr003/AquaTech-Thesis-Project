@@ -31,7 +31,7 @@
                 android:layout_height="match_parent"
                 android:contentDescription="Review Icon"
                 android:padding="16dp"
-                android:src="@drawable/ic_completed"
+                android:src="@drawable/ic_check_standalone"
                 app:tint="#FFFFFF" />
 
         </com.google.android.material.card.MaterialCardView>
