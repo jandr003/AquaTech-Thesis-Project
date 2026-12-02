@@ -223,13 +223,11 @@
                         android:gravity="center_vertical">
 
                         <ImageView
-                            android:layout_width="28dp"
-                            android:layout_height="28dp"
-                            android:background="@drawable/circle_blue"
+                            android:layout_width="32dp"
+                            android:layout_height="32dp"
                             android:contentDescription="AquaBuddy Icon"
-                            android:padding="5dp"
-                            android:src="@drawable/ic_person_white"
-                            app:tint="#FFFFFF" />
+                            android:scaleType="fitCenter"
+                            android:src="@drawable/robot_icon_new" />
 
                         <TextView
                             android:layout_width="wrap_content"
