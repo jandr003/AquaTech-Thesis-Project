@@ -95,11 +95,11 @@
                 android:layout_height="wrap_content"
                 android:layout_alignParentEnd="true"
                 android:layout_alignParentTop="true"
-                android:background="@drawable/bg_pdf_status_blue_pill"
+                android:background="@drawable/bg_solid_blue_pill"
                 android:fontFamily="@font/poppins"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="4dp"
-                android:textColor="#2196F3"
+                android:textColor="@color/white"
                 android:textSize="11sp"
                 android:textStyle="bold"
                 tools:text="#ASC2026-99991" />
