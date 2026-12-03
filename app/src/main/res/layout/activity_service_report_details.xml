@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#F8FAFC">
+    android:background="@color/aqua_background">
 
     <RelativeLayout
         android:id="@+id/notifHeader"
@@ -84,7 +84,7 @@
                         android:contentDescription="Proof Of Service"
                         android:padding="52dp"
                         android:scaleType="centerInside"
-                        android:src="@drawable/img_place_holder"
+                        android:src="@drawable/titled_design1"
                         app:tint="#94A3B8" />
 
                     <View
@@ -176,10 +176,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/poppins"
-                        android:text="John Doe"
                         android:textColor="#1E293B"
                         android:textSize="15sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        tools:text="Customer Name" />
 
                     <TextView
                         android:id="@+id/tvCustomerPhoneDetails"
@@ -187,9 +187,9 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/poppins"
-                        android:text="+63 9XX XXX XXXX"
                         android:textColor="#64748B"
-                        android:textSize="12.5sp" />
+                        android:textSize="12.5sp"
+                        tools:text="+63 998 961 9845" />
 
                     <TextView
                         android:id="@+id/tvUnitSroDetails"
@@ -197,9 +197,9 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/poppins"
-                        android:text="SRO-00012060"
                         android:textColor="#64748B"
-                        android:textSize="12.5sp" />
+                        android:textSize="12.5sp"
+                        tools:text="Reference Number: SRO-000000001" />
 
                     <TextView
                         android:id="@+id/tvAddressDetails"
@@ -207,9 +207,9 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/poppins"
-                        android:text="Unit 201 McKinley Hill, BGC Taguig"
                         android:textColor="#64748B"
-                        android:textSize="12.5sp" />
+                        android:textSize="12.5sp"
+                        tools:text="Customer Service Address" />
 
                     <View
                         android:layout_width="match_parent"
@@ -233,10 +233,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/poppins"
-                        android:text="COD"
                         android:textColor="#1E293B"
                         android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        tools:text="COD" />
 
                     <LinearLayout
                         android:id="@+id/layoutBankDetailsDetails"
@@ -260,9 +260,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="BPI"
                             android:textColor="#1E293B"
-                            android:textSize="13sp" />
+                            android:textSize="13sp"
+                            tools:text="BPI" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -278,9 +278,9 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="XXXXXXXX"
                             android:textColor="#1E293B"
-                            android:textSize="13sp" />
+                            android:textSize="13sp"
+                            tools:text="XXXXXXXX" />
 
                     </LinearLayout>
 
@@ -306,10 +306,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:fontFamily="@font/poppins"
-                        android:text="Technician John"
                         android:textColor="#1E293B"
                         android:textSize="14.5sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        tools:text="Technician Name" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -355,10 +355,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/poppins"
-                        android:text="Filter Preventive and Maintenance"
                         android:textColor="#1E293B"
                         android:textSize="13.5sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        tools:text="Service Type Details" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -375,9 +375,9 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/poppins"
-                        android:text="Unit is in good condition after filter replacement. Tested water quality, TDS levels are within safe range."
                         android:textColor="#1E293B"
-                        android:textSize="13sp" />
+                        android:textSize="13sp"
+                        tools:text="Technician Remarks" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
@@ -417,7 +417,7 @@
                         android:isIndicator="true"
                         android:numStars="5"
                         android:progressTint="#F59E0B"
-                        android:rating="4.5" />
+                        tools:rating="5.0" />
 
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
