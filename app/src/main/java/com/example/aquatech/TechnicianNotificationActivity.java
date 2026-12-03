@@ -1,5 +1,6 @@
 package com.example.aquatech;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.graphics.Typeface;
 import android.os.Build;
@@ -81,7 +82,7 @@ public class TechnicianNotificationActivity extends AppCompatActivity {
 
         if (btnSettings != null) {
             btnSettings.setOnClickListener(v -> {
-                Toast.makeText(this, "Settings coming soon", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(this, TechnicianNotificationSettingsActivity.class));
             });
         }
 
