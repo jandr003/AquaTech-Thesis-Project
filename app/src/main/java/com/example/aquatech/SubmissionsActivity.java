@@ -68,7 +68,7 @@ public class SubmissionsActivity extends AppCompatActivity {
 
                 @Override
                 public void onEdit(String ticketId) {
-                    Intent intent = new Intent(SubmissionsActivity.this, ServiceReportDetailsActivity.class);
+                    Intent intent = new Intent(SubmissionsActivity.this, ViewSubmissionReportActivity.class);
                     intent.putExtra("TICKET_ID", ticketId);
                     startActivity(intent);
                 }
