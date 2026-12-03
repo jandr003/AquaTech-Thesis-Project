@@ -210,9 +210,14 @@ public class ViewSubmissionReportActivity extends AppCompatActivity {
         addPartIfQty(ds, "qty_inline", "Inline Filter", parts);
         addPartIfQty(ds, "qty_wayvalve", "1/4 Way Valve", parts);
         addPartIfQty(ds, "qty_uvlamp", "UV Lamp", parts);
+        addPartIfQty(ds, "qty_aquatal", "Aquatal Dispenser Unit", parts);
+        addPartIfQty(ds, "qty_touchpanel", "Touch Panel Board", parts);
+        addPartIfQty(ds, "qty_pbcboard", "PBC Main Board", parts);
+        addPartIfQty(ds, "qty_smsf1", "SMSF-1 Filter", parts);
+        addPartIfQty(ds, "qty_smsf10", "SMSF-10 Filter", parts);
 
         if (parts.isEmpty()) {
-            return "General Inspection & Maintenance (No parts replaced)";
+            return "General Inspection & Maintenance (No replacement parts needed)";
         }
 
         StringBuilder sb = new StringBuilder();
