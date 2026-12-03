@@ -110,7 +110,7 @@ public class ViewSubmissionReportActivity extends AppCompatActivity {
 
                         String refNo = ds.child("referenceNo").getValue(String.class);
                         if (tvRefSro != null) {
-                            tvRefSro.setText("Ref SRO: " + (refNo != null && !refNo.isEmpty() ? refNo : "SRO-" + tId));
+                            tvRefSro.setText("Reference Number: " + (refNo != null && !refNo.isEmpty() ? refNo : "SRO-000000001"));
                         }
 
                         String tech = ds.child("assignedTechName").getValue(String.class);

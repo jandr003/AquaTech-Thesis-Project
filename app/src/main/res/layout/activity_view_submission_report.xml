@@ -107,7 +107,7 @@
                                 android:textColor="#0284C7"
                                 android:textSize="12sp"
                                 android:textStyle="bold"
-                                tools:text="Ref SRO: SRO-2026-00000001" />
+                                tools:text="Reference Number: SRO-000000001" />
 
                         </LinearLayout>
 

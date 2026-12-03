@@ -160,7 +160,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="14dp"
                             android:fontFamily="@font/poppins"
-                            android:text="REF SRO CODE"
+                            android:text="REFERENCE NUMBER"
                             android:textColor="#E0F2FE"
                             android:textSize="10sp"
                             android:textStyle="bold"
@@ -178,7 +178,7 @@
                             android:textStyle="bold"
                             app:layout_constraintStart_toStartOf="parent"
                             app:layout_constraintTop_toBottomOf="@id/refNumber"
-                            tools:text="SRO-2026-00000001" />
+                            tools:text="SRO-000000001" />
 
                         <TextView
                             android:id="@+id/unitLabel"
