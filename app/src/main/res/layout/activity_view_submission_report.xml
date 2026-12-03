@@ -197,13 +197,14 @@
 
                     <TextView
                         android:id="@+id/tvAddressViewReport"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/poppins"
+                        android:lineSpacingExtra="2dp"
                         android:textColor="#64748B"
                         android:textSize="13sp"
-                        tools:text="Address: 123 AquaTech St., Pasig City" />
+                        tools:text="Address: Unit 402, 4th Floor, Tower B, AquaTech Heights Condominium, Block 12 Lot 34, San Juan Subd., Brgy. San Antonio, Pasig City, Metro Manila, 1600" />
 
                     <TextView
                         android:layout_width="wrap_content"
