@@ -814,7 +814,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
     private void proceedToAnimation() {
         Intent intent = new Intent(this, WaterDropFillAnimationActivity.class);
         int currentYear = Calendar.getInstance().get(Calendar.YEAR);
-        String generatedTicketId = "ASC" + currentYear + "-" + String.format(Locale.getDefault(), "%04d", new Random().nextInt(9000) + 1);
+        String generatedTicketId = "#ASC" + currentYear + "-" + String.format(Locale.getDefault(), "%05d", new Random().nextInt(99999) + 1);
         intent.putExtra("TICKET_ID", generatedTicketId);
 
         if (tvCustomerNameValue != null) {

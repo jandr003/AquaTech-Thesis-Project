@@ -27,7 +27,7 @@
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
-            tools:text="SRO-2026-00000001" />
+            tools:text="#ASC2026-99991" />
 
         <TextView
             android:id="@+id/tvSubmitStatus"
