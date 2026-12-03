@@ -161,7 +161,7 @@ public class ViewSubmissionReportActivity extends AppCompatActivity {
                         if (proofUrl != null && !proofUrl.isEmpty() && ivProof != null) {
                             Glide.with(ViewSubmissionReportActivity.this)
                                     .load(proofUrl)
-                                    .placeholder(R.drawable.img_place_holder)
+                                    .placeholder(R.drawable.titled_design1)
                                     .centerCrop()
                                     .into(ivProof);
                         }
