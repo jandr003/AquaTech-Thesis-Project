@@ -22,12 +22,12 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins"
-            android:text="#ASC2026-0542"
             android:textColor="#2196F3"
             android:textSize="15sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent"
+            tools:text="SRO-2026-00000001" />
 
         <TextView
             android:id="@+id/tvSubmitStatus"
@@ -51,12 +51,12 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
             android:fontFamily="@font/poppins"
-            android:text="Submitted by: Technician John"
             android:textColor="#1C4E75"
             android:textSize="13sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvSubmitTicketID" />
+            app:layout_constraintTop_toBottomOf="@id/tvSubmitTicketID"
+            tools:text="Submitted by: Technician" />
 
         <TextView
             android:id="@+id/tvSubmitCustomer"
@@ -64,12 +64,12 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:fontFamily="@font/poppins"
-            android:text="Customer: Mary Dela Torre"
             android:textColor="#1E293B"
             android:textSize="13sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvSubmitTechName" />
+            app:layout_constraintTop_toBottomOf="@id/tvSubmitTechName"
+            tools:text="Customer: Customer Name" />
 
         <TextView
             android:id="@+id/tvSubmitServiceType"
@@ -77,11 +77,11 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:fontFamily="@font/poppins"
-            android:text="Filter Preventive and Parts Replacement"
             android:textColor="#64748B"
             android:textSize="12sp"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/tvSubmitCustomer" />
+            app:layout_constraintTop_toBottomOf="@id/tvSubmitCustomer"
+            tools:text="Service Type Details" />
 
         <View
             android:id="@+id/dividerSub"
