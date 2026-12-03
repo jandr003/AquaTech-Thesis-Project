@@ -62,32 +62,44 @@ public class AdminDashboardActivity extends AppCompatActivity {
 
         View cardOpen = findViewById(R.id.cardOpen);
         if (cardOpen != null) {
-            cardOpen.setOnClickListener(v -> startActivity(new Intent(this, OpenRequestsActivity.class)));
+            cardOpen.setOnClickListener(v -> {
+                startActivity(new Intent(this, OpenRequestsActivity.class));
+            });
         }
 
         View cardInProgress = findViewById(R.id.cardInProgress);
         if (cardInProgress != null) {
-            cardInProgress.setOnClickListener(v -> startActivity(new Intent(this, TrackTechniciansActivity.class)));
+            cardInProgress.setOnClickListener(v -> {
+                startActivity(new Intent(this, TrackTechniciansActivity.class));
+            });
         }
 
         View cardSubmissions = findViewById(R.id.cardSubmissions);
         if (cardSubmissions != null) {
-            cardSubmissions.setOnClickListener(v -> startActivity(new Intent(this, SubmissionsActivity.class)));
+            cardSubmissions.setOnClickListener(v -> {
+                startActivity(new Intent(this, SubmissionsActivity.class));
+            });
         }
 
         View cardCompleted = findViewById(R.id.cardCompleted);
         if (cardCompleted != null) {
-            cardCompleted.setOnClickListener(v -> startActivity(new Intent(this, CompletedRequestsActivity.class)));
+            cardCompleted.setOnClickListener(v -> {
+                startActivity(new Intent(this, CompletedRequestsActivity.class));
+            });
         }
 
         View cardTechPerf = findViewById(R.id.cardActionTechPerf);
         if (cardTechPerf != null) {
-            cardTechPerf.setOnClickListener(v -> startActivity(new Intent(this, TechnicianPerformanceListActivity.class)));
+            cardTechPerf.setOnClickListener(v -> {
+                startActivity(new Intent(this, TechnicianPerformanceListActivity.class));
+            });
         }
 
         View cardLogs = findViewById(R.id.cardActionLogs);
         if (cardLogs != null) {
-            cardLogs.setOnClickListener(v -> startActivity(new Intent(this, AdminLogsActivity.class)));
+            cardLogs.setOnClickListener(v -> {
+                startActivity(new Intent(this, AdminLogsActivity.class));
+            });
         }
 
         View navHome = findViewById(R.id.navHome);
