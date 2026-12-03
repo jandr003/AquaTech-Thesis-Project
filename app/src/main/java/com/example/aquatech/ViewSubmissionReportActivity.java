@@ -20,10 +20,13 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ViewSubmissionReportActivity extends AppCompatActivity {
 
     private ImageView ivProof;
-    private TextView tvTicketID, tvTechName, tvCustomerName, tvAddress, tvServiceType, tvRemarks;
+    private TextView tvTicketID, tvRefSro, tvTechName, tvTechPhone, tvCustomerName, tvCustomerPhone, tvAddress, tvServiceType, tvPartsUsed, tvRemarks;
     private String ticketId;
     private DatabaseReference dbRef;
     private static final String DB_URL = "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
@@ -71,10 +74,14 @@ public class ViewSubmissionReportActivity extends AppCompatActivity {
 
         ivProof = findViewById(R.id.ivProofViewReport);
         tvTicketID = findViewById(R.id.tvTicketIDViewReport);
+        tvRefSro = findViewById(R.id.tvRefSroViewReport);
         tvTechName = findViewById(R.id.tvTechNameViewReport);
+        tvTechPhone = findViewById(R.id.tvTechPhoneViewReport);
         tvCustomerName = findViewById(R.id.tvCustomerNameViewReport);
+        tvCustomerPhone = findViewById(R.id.tvCustomerPhoneViewReport);
         tvAddress = findViewById(R.id.tvAddressViewReport);
         tvServiceType = findViewById(R.id.tvServiceTypeViewReport);
+        tvPartsUsed = findViewById(R.id.tvPartsUsedViewReport);
         tvRemarks = findViewById(R.id.tvRemarksViewReport);
     }
 
@@ -101,9 +108,19 @@ public class ViewSubmissionReportActivity extends AppCompatActivity {
                             tvTicketID.setText("#" + (tId != null ? tId : ticketId));
                         }
 
+                        String refNo = ds.child("referenceNo").getValue(String.class);
+                        if (tvRefSro != null) {
+                            tvRefSro.setText("Ref SRO: " + (refNo != null && !refNo.isEmpty() ? refNo : "SRO-" + tId));
+                        }
+
                         String tech = ds.child("assignedTechName").getValue(String.class);
                         if (tvTechName != null) {
                             tvTechName.setText(tech != null ? tech : "Technician");
+                        }
+
+                        String techPhone = ds.child("techPhone").getValue(String.class);
+                        if (tvTechPhone != null) {
+                            tvTechPhone.setText("Phone: " + (techPhone != null && !techPhone.isEmpty() ? techPhone : "+63 912 345 6789"));
                         }
 
                         String customer = ds.child("customerName").getValue(String.class);
@@ -111,9 +128,28 @@ public class ViewSubmissionReportActivity extends AppCompatActivity {
                             tvCustomerName.setText(customer != null ? customer : "Customer");
                         }
 
+                        String custPhone = ds.child("contactNumber").getValue(String.class);
+                        if (custPhone == null) {
+                            custPhone = ds.child("customerPhone").getValue(String.class);
+                        }
+
+                        if (tvCustomerPhone != null) {
+                            tvCustomerPhone.setText("Phone: " + (custPhone != null && !custPhone.isEmpty() ? custPhone : "+63 998 961 9845"));
+                        }
+
                         String address = ds.child("address").getValue(String.class);
                         if (tvAddress != null) {
-                            tvAddress.setText(address != null ? address : "Address N/A");
+                            tvAddress.setText("Address: " + (address != null ? address : "N/A"));
+                        }
+
+                        String serviceType = getServiceTypeFromSnapshot(ds);
+                        if (tvServiceType != null) {
+                            tvServiceType.setText(serviceType);
+                        }
+
+                        String partsList = getPartsReplacedSummary(ds);
+                        if (tvPartsUsed != null) {
+                            tvPartsUsed.setText("Items Replaced: " + partsList);
                         }
 
                         String remarks = ds.child("technicianRemarks").getValue(String.class);
@@ -136,5 +172,71 @@ public class ViewSubmissionReportActivity extends AppCompatActivity {
             @Override
             public void onCancelled(@NonNull DatabaseError error) {}
         });
+    }
+
+    private String getServiceTypeFromSnapshot(DataSnapshot ds) {
+        List<String> categories = new ArrayList<>();
+        if (hasQty(ds, "qty_wayvalve")) {
+            categories.add("Installation Kit");
+        }
+
+        if (hasQty(ds, "qty_aquatal") || hasQty(ds, "qty_uvlamp") || hasQty(ds, "qty_touchpanel") || hasQty(ds, "qty_pbcboard")) {
+            categories.add("Other Parts");
+        }
+
+        if (hasQty(ds, "qty_cbc") || hasQty(ds, "qty_sediment") || hasQty(ds, "qty_inline") || hasQty(ds, "qty_smsf1") || hasQty(ds, "qty_smsf10")) {
+            categories.add("Filter Preventive");
+        }
+
+        if (categories.isEmpty()) {
+            return "General Service";
+        }
+
+        if (categories.size() == 1) {
+            return categories.get(0);
+        }
+
+        if (categories.size() == 2) {
+            return categories.get(0) + " & " + categories.get(1);
+        }
+
+        return categories.get(0) + ", " + categories.get(1) + " and " + categories.get(2);
+    }
+
+    private String getPartsReplacedSummary(DataSnapshot ds) {
+        List<String> parts = new ArrayList<>();
+        addPartIfQty(ds, "qty_sediment", "Sediment Filter", parts);
+        addPartIfQty(ds, "qty_cbc", "CBC Filter", parts);
+        addPartIfQty(ds, "qty_inline", "Inline Filter", parts);
+        addPartIfQty(ds, "qty_wayvalve", "1/4 Way Valve", parts);
+        addPartIfQty(ds, "qty_uvlamp", "UV Lamp", parts);
+
+        if (parts.isEmpty()) {
+            return "General Inspection & Maintenance (No parts replaced)";
+        }
+
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < parts.size(); i++) {
+            sb.append(parts.get(i));
+            if (i < parts.size() - 1) {
+                sb.append(", ");
+            }
+        }
+        return sb.toString();
+    }
+
+    private void addPartIfQty(DataSnapshot ds, String key, String name, List<String> list) {
+        Object val = ds.child(key).getValue();
+        if (val instanceof Number) {
+            int q = ((Number) val).intValue();
+            if (q > 0) {
+                list.add(name + " x" + q);
+            }
+        }
+    }
+
+    private boolean hasQty(DataSnapshot ds, String key) {
+        Object val = ds.child(key).getValue();
+        return val instanceof Number && ((Number) val).intValue() > 0;
     }
 }

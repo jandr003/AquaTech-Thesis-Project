@@ -81,15 +81,35 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content">
 
-                        <TextView
-                            android:id="@+id/tvTicketIDViewReport"
+                        <LinearLayout
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:fontFamily="@font/poppins"
-                            android:textColor="#2196F3"
-                            android:textSize="17sp"
-                            android:textStyle="bold"
-                            tools:text="#ASC2026-99991" />
+                            android:layout_alignParentStart="true"
+                            android:layout_toStartOf="@id/tvReportStatusPillViewReport"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/tvTicketIDViewReport"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins"
+                                android:textColor="#2196F3"
+                                android:textSize="17sp"
+                                android:textStyle="bold"
+                                tools:text="#ASC2026-99991" />
+
+                            <TextView
+                                android:id="@+id/tvRefSroViewReport"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:fontFamily="@font/poppins"
+                                android:textColor="#0284C7"
+                                android:textSize="12sp"
+                                android:textStyle="bold"
+                                tools:text="Ref SRO: SRO-2026-00000001" />
+
+                        </LinearLayout>
 
                         <TextView
                             android:id="@+id/tvReportStatusPillViewReport"
@@ -135,6 +155,16 @@
                         tools:text="Jonnifer Iglesias" />
 
                     <TextView
+                        android:id="@+id/tvTechPhoneViewReport"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/poppins"
+                        android:textColor="#64748B"
+                        android:textSize="12.5sp"
+                        tools:text="Phone: +63 912 345 6789" />
+
+                    <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
@@ -156,6 +186,16 @@
                         tools:text="Juan Dela Cruz" />
 
                     <TextView
+                        android:id="@+id/tvCustomerPhoneViewReport"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/poppins"
+                        android:textColor="#64748B"
+                        android:textSize="12.5sp"
+                        tools:text="Phone: +63 998 961 9845" />
+
+                    <TextView
                         android:id="@+id/tvAddressViewReport"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
@@ -163,14 +203,14 @@
                         android:fontFamily="@font/poppins"
                         android:textColor="#64748B"
                         android:textSize="13sp"
-                        tools:text="123 AquaTech St., Pasig City" />
+                        tools:text="Address: 123 AquaTech St., Pasig City" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:fontFamily="@font/poppins"
-                        android:text="Service Type"
+                        android:text="Service Type &amp; Replacement Parts"
                         android:textColor="#64748B"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -185,6 +225,17 @@
                         android:textSize="14sp"
                         android:textStyle="bold"
                         tools:text="Filter Preventive &amp; Installation Kit" />
+
+                    <TextView
+                        android:id="@+id/tvPartsUsedViewReport"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/poppins"
+                        android:textColor="#0284C7"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold"
+                        tools:text="Items Replaced: Sediment Filter x1, 1/4 Way Valve x1" />
 
                 </LinearLayout>
 
@@ -211,7 +262,32 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins"
-                        android:text="Technician Proof Photo &amp; Remarks"
+                        android:text="Technician Remarks"
+                        android:textColor="#64748B"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/tvRemarksViewReport"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:fontFamily="@font/poppins"
+                        android:textColor="#1E293B"
+                        android:textSize="13.5sp"
+                        tools:text="Replaced sediment filter and way valve. System tested and operational." />
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="12dp"
+                        android:background="#E2E8F0" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins"
+                        android:text="On-Site Proof Photo"
                         android:textColor="#64748B"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -219,25 +295,19 @@
                     <ImageView
                         android:id="@+id/ivProofViewReport"
                         android:layout_width="match_parent"
-                        android:layout_height="200dp"
+                        android:layout_height="220dp"
                         android:layout_marginTop="8dp"
                         android:adjustViewBounds="true"
                         android:contentDescription="Proof Photo"
                         android:scaleType="centerCrop"
                         tools:src="@drawable/img_place_holder" />
 
-                    <TextView
-                        android:id="@+id/tvRemarksViewReport"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:fontFamily="@font/poppins"
-                        android:textColor="#1E293B"
-                        android:textSize="13.5sp"
-                        tools:text="Replaced sediment filter and way valve. System tested and operational." />
-
                 </LinearLayout>
+
             </com.google.android.material.card.MaterialCardView>
+
         </LinearLayout>
+
     </androidx.core.widget.NestedScrollView>
+
 </androidx.constraintlayout.widget.ConstraintLayout>
