@@ -1,5 +1,6 @@
 package com.example.aquatech;
 
+import android.content.Intent;
 import android.graphics.Color;
 import android.os.Build;
 import android.text.Html;
@@ -56,6 +57,16 @@ public class TechnicianNotificationAdapter extends RecyclerView.Adapter<Technici
         if (holder.ivIcon != null) {
             holder.ivIcon.setImageResource(notif.getIconResId());
         }
+
+        holder.itemView.setOnClickListener(v -> {
+            if ("RESUBMIT".equalsIgnoreCase(type) || "REJECTED".equalsIgnoreCase(type) || "REVISION".equalsIgnoreCase(type)) {
+                Intent intent = new Intent(v.getContext(), ResubmitReportActivity.class);
+                if (notif.getTicketId() != null) {
+                    intent.putExtra("TICKET_ID", notif.getTicketId());
+                }
+                v.getContext().startActivity(intent);
+            }
+        });
     }
 
     private String getDisplayTitle(String type) {
