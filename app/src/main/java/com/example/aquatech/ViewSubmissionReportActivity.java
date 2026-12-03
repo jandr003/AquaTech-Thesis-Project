@@ -76,16 +76,6 @@ public class ViewSubmissionReportActivity extends AppCompatActivity {
         tvAddress = findViewById(R.id.tvAddressViewReport);
         tvServiceType = findViewById(R.id.tvServiceTypeViewReport);
         tvRemarks = findViewById(R.id.tvRemarksViewReport);
-
-        View btnApprove = findViewById(R.id.btnApproveViewReport);
-        if (btnApprove != null) {
-            btnApprove.setOnClickListener(v -> approveReport());
-        }
-
-        View btnRevision = findViewById(R.id.btnRevisionViewReport);
-        if (btnRevision != null) {
-            btnRevision.setOnClickListener(v -> requestRevision());
-        }
     }
 
     private void loadSubmissionReport() {
@@ -139,52 +129,6 @@ public class ViewSubmissionReportActivity extends AppCompatActivity {
                                     .centerCrop()
                                     .into(ivProof);
                         }
-                    }
-                }
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {}
-        });
-    }
-
-    private void approveReport() {
-        if (dbRef == null || ticketId == null) {
-            return;
-        }
-
-        dbRef.orderByChild("ticketId").equalTo(ticketId).addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                if (snapshot.exists()) {
-                    for (DataSnapshot ds : snapshot.getChildren()) {
-                        ds.getRef().child("status").setValue("Completed").addOnSuccessListener(aVoid -> {
-                            Toast.makeText(ViewSubmissionReportActivity.this, "Service Report Approved!", Toast.LENGTH_SHORT).show();
-                            finish();
-                        });
-                    }
-                }
-            }
-
-            @Override
-            public void onCancelled(@NonNull DatabaseError error) {}
-        });
-    }
-
-    private void requestRevision() {
-        if (dbRef == null || ticketId == null) {
-            return;
-        }
-
-        dbRef.orderByChild("ticketId").equalTo(ticketId).addListenerForSingleValueEvent(new ValueEventListener() {
-            @Override
-            public void onDataChange(@NonNull DataSnapshot snapshot) {
-                if (snapshot.exists()) {
-                    for (DataSnapshot ds : snapshot.getChildren()) {
-                        ds.getRef().child("status").setValue("Resubmission Required").addOnSuccessListener(aVoid -> {
-                            Toast.makeText(ViewSubmissionReportActivity.this, "Revision requested from technician", Toast.LENGTH_SHORT).show();
-                            finish();
-                        });
                     }
                 }
             }

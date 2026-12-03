@@ -237,46 +237,7 @@
                         tools:text="Replaced sediment filter and way valve. System tested and operational." />
 
                 </LinearLayout>
-
             </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnApproveViewReport"
-                style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
-                android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:layout_marginTop="8dp"
-                android:backgroundTint="#2196F3"
-                android:fontFamily="@font/poppins"
-                android:text="Approve &amp; Save Report"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="15.5sp"
-                android:textStyle="bold"
-                app:cornerRadius="16dp"
-                app:elevation="3dp"
-                app:icon="@drawable/ic_check_on"
-                app:iconGravity="textStart"
-                app:iconTint="#FFFFFF" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnRevisionViewReport"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="58dp"
-                android:layout_marginTop="12dp"
-                android:fontFamily="@font/poppins"
-                android:text="Request Revision"
-                android:textAllCaps="false"
-                android:textColor="#EF4444"
-                android:textSize="15.5sp"
-                android:textStyle="bold"
-                app:cornerRadius="16dp"
-                app:strokeColor="#EF4444"
-                app:strokeWidth="1.8dp" />
-
         </LinearLayout>
-
     </androidx.core.widget.NestedScrollView>
-
 </androidx.constraintlayout.widget.ConstraintLayout>
