@@ -207,9 +207,10 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/poppins"
+                        android:lineSpacingExtra="2.5dp"
                         android:textColor="#64748B"
                         android:textSize="12.5sp"
-                        tools:text="Customer Service Address" />
+                        tools:text="Address: Unit 402, 4th Floor, Tower B, AquaTech Heights Condominium, Block 12 Lot 34, San Juan Subd., Brgy. San Antonio, Pasig City, Metro Manila, 1600" />
 
                     <View
                         android:layout_width="match_parent"
