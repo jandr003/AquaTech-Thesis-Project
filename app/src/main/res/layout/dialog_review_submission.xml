@@ -2,7 +2,7 @@
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="320dp"
+    android:layout_width="340dp"
     android:layout_height="wrap_content"
     android:layout_gravity="center"
     app:cardBackgroundColor="@color/white"
@@ -40,7 +40,7 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="64dp"
             android:layout_height="64dp"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="2dp"
             app:cardBackgroundColor="#2196F3"
             app:cardCornerRadius="32dp"
             app:cardElevation="3dp"
@@ -62,7 +62,7 @@
             android:layout_marginTop="16dp"
             android:fontFamily="@font/poppins_black_ttf"
             android:gravity="center"
-            android:text="Service Report Ready"
+            android:text="Review Service Report"
             android:textColor="#0F172A"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -74,7 +74,7 @@
             android:fontFamily="@font/poppins"
             android:gravity="center"
             android:lineSpacingExtra="2dp"
-            android:text="Your technician submitted a new report. Tap below to inspect full proof details or request changes."
+            android:text="Your technician submitted a new report. Inspect the proof details, approve, or request corrections."
             android:textColor="#64748B"
             android:textSize="12.5sp" />
 
@@ -93,43 +93,59 @@
             app:cornerRadius="16dp"
             app:elevation="3dp" />
 
-        <LinearLayout
+        <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal">
+            android:layout_marginTop="12dp"
+            app:cardBackgroundColor="#F8FAFC"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
+            app:strokeColor="#E2E8F0"
+            app:strokeWidth="1dp">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnRevision"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="0dp"
-                android:layout_height="44dp"
-                android:layout_marginEnd="4dp"
-                android:layout_weight="1"
-                android:fontFamily="@font/poppins"
-                android:text="Request Revision"
-                android:textAllCaps="false"
-                android:textColor="#EF4444"
-                android:textSize="12.5sp"
-                android:textStyle="bold"
-                app:cornerRadius="10dp" />
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="6dp">
 
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnApprove"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
-                android:layout_width="0dp"
-                android:layout_height="44dp"
-                android:layout_marginStart="4dp"
-                android:layout_weight="1"
-                android:fontFamily="@font/poppins"
-                android:text="Approve Report"
-                android:textAllCaps="false"
-                android:textColor="#10B981"
-                android:textSize="12.5sp"
-                android:textStyle="bold"
-                app:cornerRadius="10dp" />
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnRevision"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins"
+                    android:text="Request Revision"
+                    android:textAllCaps="false"
+                    android:textColor="#EF4444"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="12dp" />
 
-        </LinearLayout>
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center_vertical"
+                    android:background="#E2E8F0" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnApprove"
+                    style="@style/Widget.MaterialComponents.Button.TextButton"
+                    android:layout_width="0dp"
+                    android:layout_height="44dp"
+                    android:layout_weight="1"
+                    android:fontFamily="@font/poppins"
+                    android:text="Approve Report"
+                    android:textAllCaps="false"
+                    android:textColor="#10B981"
+                    android:textSize="13sp"
+                    android:textStyle="bold"
+                    app:cornerRadius="12dp" />
+
+            </LinearLayout>
+
+        </com.google.android.material.card.MaterialCardView>
 
     </LinearLayout>
 
