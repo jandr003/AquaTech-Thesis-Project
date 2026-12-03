@@ -4,63 +4,63 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    android:background="@color/aqua_background">
 
-
-    <androidx.constraintlayout.widget.ConstraintLayout
+    <RelativeLayout
         android:id="@+id/completedHeader"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:paddingHorizontal="18dp"
-        android:paddingTop="40dp"
-        android:paddingBottom="16dp"
-        android:background="@drawable/header_gradient"
-        android:elevation="8dp"
+        android:layout_height="88dp"
+        android:background="#2196F3"
+        android:paddingHorizontal="12dp"
+        android:paddingTop="36dp"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
             android:id="@+id/btnBackCompleted"
             android:layout_width="40dp"
             android:layout_height="40dp"
+            android:layout_alignParentStart="true"
+            android:layout_centerVertical="true"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:clickable="true"
+            android:contentDescription="Back"
+            android:focusable="true"
             android:padding="8dp"
             android:src="@drawable/arrow_back"
-            app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="#FFFFFF" />
+            app:tint="@color/white" />
 
         <TextView
             android:id="@+id/tvTitleCompleted"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
             android:layout_marginStart="12dp"
-            android:fontFamily="@font/poppins_black_ttf"
-            android:text="COMPLETED JOBS"
-            android:textColor="#FFFFFF"
+            android:layout_toEndOf="@id/btnBackCompleted"
+            android:fontFamily="@font/poppins"
+            android:text="Completed Service Records"
+            android:textColor="@color/white"
             android:textSize="18sp"
-            android:textStyle="bold"
-            app:layout_constraintBottom_toBottomOf="@id/btnBackCompleted"
-            app:layout_constraintStart_toEndOf="@id/btnBackCompleted"
-            app:layout_constraintTop_toTopOf="@id/btnBackCompleted" />
+            android:textStyle="bold" />
 
-    </androidx.constraintlayout.widget.ConstraintLayout>
+    </RelativeLayout>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:background="#F8F9FA"
-        app:layout_constraintTop_toBottomOf="@id/completedHeader"
-        app:layout_constraintBottom_toBottomOf="parent">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/completedHeader">
 
         <TextView
             android:id="@+id/lblHistory"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_margin="16dp"
+            android:layout_marginStart="20dp"
+            android:layout_marginTop="16dp"
             android:fontFamily="@font/poppins_black_ttf"
-            android:text="SERVICE HISTORY"
-            android:textColor="#8BC34A"
-            android:textSize="14sp"
+            android:letterSpacing="0.05"
+            android:text="COMPLETED SERVICE HISTORY"
+            android:textColor="#1C4E75"
+            android:textSize="12sp"
             android:textStyle="bold"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
@@ -71,11 +71,11 @@
             android:layout_height="0dp"
             android:layout_marginTop="8dp"
             android:clipToPadding="false"
-            android:paddingBottom="16dp"
+            android:overScrollMode="never"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="24dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintTop_toBottomOf="@id/lblHistory"
-            app:layout_constraintVertical_bias="1.0"
-            tools:layout_editor_absoluteX="0dp"
             tools:listitem="@layout/item_completed_request" />
 
         <TextView
@@ -83,8 +83,9 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/poppins"
-            android:text="No completed tasks found."
-            android:textColor="#888888"
+            android:text="No completed service records found."
+            android:textColor="#64748B"
+            android:textSize="14sp"
             android:visibility="gone"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
