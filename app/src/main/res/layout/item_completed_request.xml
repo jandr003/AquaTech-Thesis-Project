@@ -96,12 +96,13 @@
                 android:layout_alignParentEnd="true"
                 android:layout_alignParentTop="true"
                 android:background="@drawable/bg_pdf_status_blue_pill"
+                android:fontFamily="@font/poppins"
                 android:paddingHorizontal="10dp"
                 android:paddingVertical="4dp"
-                android:text="#ASC2026-0014"
                 android:textColor="#2196F3"
                 android:textSize="11sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:text="#ASC2026-99991" />
 
         </RelativeLayout>
 

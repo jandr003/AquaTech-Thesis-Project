@@ -132,10 +132,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="@font/poppins"
-                            android:text="#ASC2026-0014"
                             android:textColor="#2196F3"
                             android:textSize="17sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="#ASC2026-99991" />
 
                         <TextView
                             android:id="@+id/tvReportStatusPill"
