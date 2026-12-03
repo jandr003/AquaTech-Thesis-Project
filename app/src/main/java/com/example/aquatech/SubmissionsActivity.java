@@ -39,7 +39,7 @@ public class SubmissionsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_submissions);
+        this.setContentView(R.layout.activity_submissions);
 
         setupStatusBar();
 
