@@ -54,7 +54,7 @@
             android:fontFamily="@font/poppins"
             android:gravity="center"
             android:lineSpacingExtra="2dp"
-            android:text="Evaluate the technician's submitted work. You can approve or request corrections."
+            android:text="Evaluate the technician's submitted work. You can view full details, approve, or request corrections."
             android:textColor="#64748B"
             android:textSize="12.5sp" />
 
@@ -65,19 +65,36 @@
             android:background="#F1F5F9" />
 
         <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnViewFullReport"
+            style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:backgroundTint="#F8FAFC"
+            android:fontFamily="@font/poppins"
+            android:text="View Full Report"
+            android:textAllCaps="false"
+            android:textColor="#2196F3"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            app:cornerRadius="16dp"
+            app:strokeColor="#2196F3"
+            app:strokeWidth="1.5dp" />
+
+        <com.google.android.material.button.MaterialButton
             android:id="@+id/btnApprove"
             style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
             android:layout_width="match_parent"
-            android:layout_height="58dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
             android:backgroundTint="#2196F3"
             android:fontFamily="@font/poppins"
             android:text="Approve &amp; Save Report"
             android:textAllCaps="false"
             android:textColor="#FFFFFF"
-            android:textSize="15.5sp"
+            android:textSize="15sp"
             android:textStyle="bold"
             app:cornerRadius="16dp"
-            app:elevation="3dp"
+            app:elevation="2dp"
             app:icon="@drawable/ic_check_on"
             app:iconGravity="textStart"
             app:iconTint="#FFFFFF" />
@@ -86,30 +103,30 @@
             android:id="@+id/btnRevision"
             style="@style/Widget.MaterialComponents.Button.OutlinedButton"
             android:layout_width="match_parent"
-            android:layout_height="58dp"
-            android:layout_marginTop="12dp"
+            android:layout_height="52dp"
+            android:layout_marginTop="10dp"
             android:fontFamily="@font/poppins"
             android:text="Request Revision"
             android:textAllCaps="false"
             android:textColor="#EF4444"
-            android:textSize="15.5sp"
+            android:textSize="15sp"
             android:textStyle="bold"
             app:cornerRadius="16dp"
             app:strokeColor="#EF4444"
-            app:strokeWidth="1.8dp" />
+            app:strokeWidth="1.5dp" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnCancelReview"
             style="@style/Widget.MaterialComponents.Button.TextButton"
             android:layout_width="match_parent"
-            android:layout_height="48dp"
-            android:layout_marginTop="8dp"
+            android:layout_height="44dp"
+            android:layout_marginTop="6dp"
             android:fontFamily="@font/poppins"
             android:text="Cancel"
             android:textColor="#64748B"
-            android:textSize="14sp"
+            android:textSize="13.5sp"
             android:textStyle="bold"
-            app:cornerRadius="14dp" />
+            app:cornerRadius="12dp" />
 
     </LinearLayout>
 
