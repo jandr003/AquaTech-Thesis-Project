@@ -302,7 +302,7 @@
                         android:adjustViewBounds="true"
                         android:contentDescription="Proof Photo"
                         android:scaleType="centerCrop"
-                        tools:src="@drawable/img_place_holder" />
+                        tools:src="@drawable/titled_design1" />
 
                 </LinearLayout>
 
