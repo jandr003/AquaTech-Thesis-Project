@@ -263,7 +263,7 @@
                             android:fontFamily="@font/poppins"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            tools:text="BPI" />
+                            tools:text="GCash / BPI" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -281,7 +281,7 @@
                             android:fontFamily="@font/poppins"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            tools:text="XXXXXXXX" />
+                            tools:text="100982341923" />
 
                     </LinearLayout>
 
