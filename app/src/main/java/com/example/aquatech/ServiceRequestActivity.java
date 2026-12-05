@@ -411,22 +411,8 @@ public class ServiceRequestActivity extends AppCompatActivity {
             bankSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                    if (tvBankAccNum == null) {
-                        return;
-                    }
-
                     String selectedBank = parent.getItemAtPosition(position).toString();
-                    if (selectedBank.contains("BPI")) {
-                        tvBankAccNum.setText("1234 5678 90");
-                    } else if (selectedBank.contains("BDO")) {
-                        tvBankAccNum.setText("0012 3456 7890");
-                    } else if (selectedBank.contains("Metrobank")) {
-                        tvBankAccNum.setText("987 654 321");
-                    } else if (selectedBank.contains("Unionbank")) {
-                        tvBankAccNum.setText("1094 1234 5678");
-                    } else {
-                        tvBankAccNum.setText("0000 0000 0000");
-                    }
+                    ServiceRequestPaymentHandler.updateBankAccNum(tvBankAccNum, selectedBank);
                 }
 
                 @Override
