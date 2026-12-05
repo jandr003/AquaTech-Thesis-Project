@@ -112,27 +112,51 @@ public class ServiceReportDetailsActivity extends AppCompatActivity {
                     Float rating = snapshot.child("rating").getValue(Float.class);
 
                     if (tvStatusPill != null) {
-                        tvStatusPill.setText("● " + (status != null ? status.toUpperCase() : "COMPLETED"));
+                        if (status != null && !status.isEmpty()) {
+                            tvStatusPill.setText(status.toUpperCase());
+                        } else {
+                            tvStatusPill.setText("COMPLETED");
+                        }
                     }
 
                     if (tvCustomerName != null) {
-                        tvCustomerName.setText(customer != null ? customer : "N/A");
+                        if (customer != null && !customer.isEmpty()) {
+                            tvCustomerName.setText(customer);
+                        } else {
+                            tvCustomerName.setText("N/A");
+                        }
                     }
 
                     if (tvCustomerPhone != null) {
-                        tvCustomerPhone.setText(phone != null ? phone : "Not Provided");
+                        if (phone != null && !phone.isEmpty()) {
+                            tvCustomerPhone.setText(phone);
+                        } else {
+                            tvCustomerPhone.setText("Not Provided");
+                        }
                     }
 
                     if (tvUnitSro != null) {
-                        tvUnitSro.setText(unitSro != null ? unitSro : "N/A");
+                        if (unitSro != null && !unitSro.isEmpty()) {
+                            tvUnitSro.setText("Reference Number: " + unitSro);
+                        } else {
+                            tvUnitSro.setText("Reference Number: N/A");
+                        }
                     }
 
                     if (tvAddress != null) {
-                        tvAddress.setText(address != null ? address : "N/A");
+                        if (address != null && !address.isEmpty()) {
+                            tvAddress.setText(address);
+                        } else {
+                            tvAddress.setText("N/A");
+                        }
                     }
 
                     if (tvTechName != null) {
-                        tvTechName.setText(tech != null ? tech : "Aqua Technician");
+                        if (tech != null && !tech.isEmpty()) {
+                            tvTechName.setText(tech);
+                        } else {
+                            tvTechName.setText("Aqua Technician");
+                        }
                     }
 
                     if (tvServiceType != null) {
@@ -140,12 +164,20 @@ public class ServiceReportDetailsActivity extends AppCompatActivity {
                     }
 
                     if (tvRemarks != null) {
-                        tvRemarks.setText((remarks != null && !remarks.isEmpty()) ? remarks : "No technician remarks provided.");
+                        if (remarks != null && !remarks.isEmpty()) {
+                            tvRemarks.setText(remarks);
+                        } else {
+                            tvRemarks.setText("No technician remarks provided.");
+                        }
                     }
 
                     String pm = snapshot.child("paymentMethod").getValue(String.class);
                     if (tvPaymentMethod != null) {
-                        tvPaymentMethod.setText(pm != null ? pm : "COD");
+                        if (pm != null && !pm.isEmpty()) {
+                            tvPaymentMethod.setText(pm);
+                        } else {
+                            tvPaymentMethod.setText("COD");
+                        }
                     }
 
                     if (layoutBankDetails != null) {
