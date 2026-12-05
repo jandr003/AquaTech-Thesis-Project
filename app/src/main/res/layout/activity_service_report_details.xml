@@ -237,7 +237,7 @@
                         android:textColor="#1E293B"
                         android:textSize="14sp"
                         android:textStyle="bold"
-                        tools:text="COD" />
+                        tools:text="Bank Transfer" />
 
                     <LinearLayout
                         android:id="@+id/layoutBankDetailsDetails"

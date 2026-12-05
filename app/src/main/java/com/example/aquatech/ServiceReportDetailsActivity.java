@@ -149,13 +149,15 @@ public class ServiceReportDetailsActivity extends AppCompatActivity {
                     }
 
                     if (layoutBankDetails != null) {
-                        if (pm != null && pm.equals("Bank Transfer")) {
+                        if (pm != null && (pm.equalsIgnoreCase("Bank Transfer") || pm.equalsIgnoreCase("Online Payment") || pm.equalsIgnoreCase("GCash") || pm.equalsIgnoreCase("Maya") || pm.equalsIgnoreCase("BPI") || pm.equalsIgnoreCase("E-Wallet"))) {
                             layoutBankDetails.setVisibility(View.VISIBLE);
                             if (tvBankName != null) {
-                                tvBankName.setText(snapshot.child("bankName").getValue(String.class));
+                                String bName = snapshot.child("bankName").getValue(String.class);
+                                tvBankName.setText(bName != null && !bName.isEmpty() ? bName : "Bank / E-Wallet");
                             }
                             if (tvBankRef != null) {
-                                tvBankRef.setText(snapshot.child("bankReference").getValue(String.class));
+                                String bRef = snapshot.child("bankReference").getValue(String.class);
+                                tvBankRef.setText(bRef != null && !bRef.isEmpty() ? bRef : "N/A");
                             }
                         } else {
                             layoutBankDetails.setVisibility(View.GONE);
