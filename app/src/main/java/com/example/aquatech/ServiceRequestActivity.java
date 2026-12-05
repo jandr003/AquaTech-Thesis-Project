@@ -309,15 +309,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
                 militaryHour = 0;
             }
 
-            if (militaryHour < 8 || militaryHour > 17) {
-                return true;
-            }
-
-            if (militaryHour == 17 && min > 0) {
-                return true;
-            }
-
-            return false;
+            return !ServiceRequestTimeValidator.isValidServiceTime(militaryHour, min);
         } catch (Exception e) {
             return true;
         }
@@ -863,6 +855,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
         int serviceFee = 0;
         intent.putExtra("TOTAL_AMOUNT", (double) (itemsTotal + serviceFee));
         intent.putExtra("SERVICE_FEE", (double) serviceFee);
+        intent.putExtra("SELECTED_PARTS_SUMMARY", getSelectedPartsSummaryText());
 
         String method = "COD";
         if (rbGCash != null && rbGCash.isChecked()) {
@@ -925,6 +918,29 @@ public class ServiceRequestActivity extends AppCompatActivity {
         total += currentQtySmsf1Cbc * PRICE_SMSF_1_CBC;
         total += currentQtySmsf10Sed * PRICE_SMSF_10_SED;
         return total;
+    }
+
+    private Map<String, Integer> createPartsQuantityMap() {
+        Map<String, Integer> map = new HashMap<>();
+        map.put("CBC Filter", currentQtyCBC);
+        map.put("Sediment Filter", currentQtySEDIMENT);
+        map.put("Aquatal Unit", currentQtyAquatal);
+        map.put("Inline Filter", currentQtyInlineFilter);
+        map.put("UV Lamp", currentQtyUvLamp);
+        map.put("Touch Panel", currentQtyTouchPanel);
+        map.put("PBC Board", currentQtyPbcBoard);
+        map.put("SMSF-1 Filter", currentQtySmsf1Cbc);
+        map.put("SMSF-10 Filter", currentQtySmsf10Sed);
+        map.put("1/4 Way Valve", currentQtyWayValve);
+        return map;
+    }
+
+    public int getTotalSelectedItems() {
+        return ServiceRequestItemCalculator.calculateTotalQuantity(createPartsQuantityMap());
+    }
+
+    public String getSelectedPartsSummaryText() {
+        return ServiceRequestItemCalculator.buildPartsSummary(createPartsQuantityMap());
     }
 
     private void fetchCustomerDetails() {
