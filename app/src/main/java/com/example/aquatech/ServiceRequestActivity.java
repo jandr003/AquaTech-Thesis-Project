@@ -111,17 +111,6 @@ public class ServiceRequestActivity extends AppCompatActivity {
     private int currentQtySmsf10Sed = 0;
     private int currentQtyWayValve = 0;
 
-    private final int PRICE_3WAY_VALVE = 350;
-    private final int PRICE_0064_CBC = 2000;
-    private final int PRICE_0055_SED = 1000;
-    private final int PRICE_AQUATAL = 2000;
-    private final int PRICE_INLINE = 3000;
-    private final int PRICE_UV_LAMP = 1500;
-    private final int PRICE_TOUCH_PANEL = 750;
-    private final int PRICE_PBC_BOARD = 3000;
-    private final int PRICE_SMSF_1_CBC = 2000;
-    private final int PRICE_SMSF_10_SED = 1000;
-
     private final String DB_URL = "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
     private FirebaseAuth mAuth;
     private Button buttonSubmit;
@@ -906,18 +895,18 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private int calculateTotalAmount() {
-        int total = 0;
-        total += currentQtyWayValve * PRICE_3WAY_VALVE;
-        total += currentQtyCBC * PRICE_0064_CBC;
-        total += currentQtySEDIMENT * PRICE_0055_SED;
-        total += currentQtyAquatal * PRICE_AQUATAL;
-        total += currentQtyInlineFilter * PRICE_INLINE;
-        total += currentQtyUvLamp * PRICE_UV_LAMP;
-        total += currentQtyTouchPanel * PRICE_TOUCH_PANEL;
-        total += currentQtyPbcBoard * PRICE_PBC_BOARD;
-        total += currentQtySmsf1Cbc * PRICE_SMSF_1_CBC;
-        total += currentQtySmsf10Sed * PRICE_SMSF_10_SED;
-        return total;
+        return ServiceRequestPriceCalculator.calculateTotal(
+                currentQtyWayValve,
+                currentQtyCBC,
+                currentQtySEDIMENT,
+                currentQtyAquatal,
+                currentQtyInlineFilter,
+                currentQtyUvLamp,
+                currentQtyTouchPanel,
+                currentQtyPbcBoard,
+                currentQtySmsf1Cbc,
+                currentQtySmsf10Sed
+        );
     }
 
     private Map<String, Integer> createPartsQuantityMap() {
