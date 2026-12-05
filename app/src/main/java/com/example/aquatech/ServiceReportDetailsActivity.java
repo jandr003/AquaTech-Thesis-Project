@@ -185,11 +185,19 @@ public class ServiceReportDetailsActivity extends AppCompatActivity {
                             layoutBankDetails.setVisibility(View.VISIBLE);
                             if (tvBankName != null) {
                                 String bName = snapshot.child("bankName").getValue(String.class);
-                                tvBankName.setText(bName != null && !bName.isEmpty() ? bName : "Bank / E-Wallet");
+                                if (bName != null && !bName.isEmpty()) {
+                                    tvBankName.setText(bName);
+                                } else {
+                                    tvBankName.setText("Bank / E-Wallet");
+                                }
                             }
                             if (tvBankRef != null) {
                                 String bRef = snapshot.child("bankReference").getValue(String.class);
-                                tvBankRef.setText(bRef != null && !bRef.isEmpty() ? bRef : "N/A");
+                                if (bRef != null && !bRef.isEmpty()) {
+                                    tvBankRef.setText(bRef);
+                                } else {
+                                    tvBankRef.setText("N/A");
+                                }
                             }
                         } else {
                             layoutBankDetails.setVisibility(View.GONE);
