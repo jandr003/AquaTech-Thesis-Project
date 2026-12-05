@@ -473,46 +473,22 @@ public class ServiceRequestActivity extends AppCompatActivity {
         }
 
         View.OnClickListener paymentClickListener = v -> {
-            if (rbGCash != null) {
-                rbGCash.setChecked(v.getId() == R.id.cardGCash);
-            }
-            if (rbMaya != null) {
-                rbMaya.setChecked(v.getId() == R.id.cardMaya);
-            }
-            if (rbBank != null) {
-                rbBank.setChecked(v.getId() == R.id.cardBank);
-            }
-            if (rbCOD != null) {
-                rbCOD.setChecked(v.getId() == R.id.cardCOD);
+            String method = "COD";
+            if (v.getId() == R.id.cardGCash || v.getId() == R.id.rbGCash) {
+                method = "GCash";
+            } else if (v.getId() == R.id.cardMaya || v.getId() == R.id.rbMaya) {
+                method = "Maya";
+            } else if (v.getId() == R.id.cardBank || v.getId() == R.id.rbBank) {
+                method = "Bank Transfer";
             }
 
-            int blue = Color.parseColor("#2196F3");
-            int gray = Color.parseColor("#E2E8F0");
-
-            if (cardGCash != null) {
-                cardGCash.setStrokeColor(v.getId() == R.id.cardGCash ? blue : gray);
-            }
-
-            if (cardMaya != null) {
-                cardMaya.setStrokeColor(v.getId() == R.id.cardMaya ? blue : gray);
-            }
-
-            if (cardBank != null) {
-                cardBank.setStrokeColor(v.getId() == R.id.cardBank ? blue : gray);
-            }
-
-            if (cardCOD != null) {
-                cardCOD.setStrokeColor(v.getId() == R.id.cardCOD ? blue : gray);
-            }
-
-            if (bankDetailsContainer != null) {
-                if (v.getId() == R.id.cardBank) {
-                    bankDetailsContainer.setVisibility(View.VISIBLE);
-                    refreshTotal();
-                } else {
-                    bankDetailsContainer.setVisibility(View.GONE);
-                }
-            }
+            ServiceRequestPaymentSelector.selectPaymentMethod(
+                    method,
+                    rbCOD, rbGCash, rbMaya, rbBank,
+                    cardCOD, cardGCash, cardMaya, cardBank,
+                    bankDetailsContainer
+            );
+            refreshTotal();
         };
 
         if (cardGCash != null) {
@@ -529,14 +505,6 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
         if (cardCOD != null) {
             cardCOD.setOnClickListener(paymentClickListener);
-        }
-
-        if (rbCOD != null) {
-            rbCOD.setChecked(true);
-        }
-
-        if (cardCOD != null) {
-            cardCOD.setStrokeColor(Color.parseColor("#2196F3"));
         }
 
         View btnUploadReceipt = findViewById(R.id.btnUploadReceipt);
@@ -1523,50 +1491,19 @@ public class ServiceRequestActivity extends AppCompatActivity {
             }
         }
 
-        int s1 = (currentStep == 1) ? View.VISIBLE : View.GONE;
-        int s2 = (currentStep == 2) ? View.VISIBLE : View.GONE;
-        int s3 = (currentStep == 3) ? View.VISIBLE : View.GONE;
-        int s4 = (currentStep == 4) ? View.VISIBLE : View.GONE;
-
         View container1 = findViewById(R.id.step1MainContainer);
-        if (container1 != null) {
-            container1.setVisibility(s1);
-        }
-
         View container2 = findViewById(R.id.step2MainContainer);
-        if (container2 != null) {
-            container2.setVisibility(s2);
-        }
-
         View container3 = findViewById(R.id.step3MainContainer);
-        if (container3 != null) {
-            container3.setVisibility(s3);
-        }
-
         View container4 = findViewById(R.id.step4MainContainer);
-        if (container4 != null) {
-            container4.setVisibility(s4);
-        }
+
+        ServiceRequestStepController.showStep(currentStep, container1, container2, container3, container4, null);
 
         View stepBtn1 = findViewById(R.id.buttonNext);
-        if (stepBtn1 != null) {
-            stepBtn1.setVisibility(s1);
-        }
-
         View stepBtn2 = findViewById(R.id.buttonNext2);
-        if (stepBtn2 != null) {
-            stepBtn2.setVisibility(s2);
-        }
-
         View stepBtn3 = findViewById(R.id.buttonNext3);
-        if (stepBtn3 != null) {
-            stepBtn3.setVisibility(s3);
-        }
-
         View stepBtnSubmit = findViewById(R.id.buttonSubmit);
-        if (stepBtnSubmit != null) {
-            stepBtnSubmit.setVisibility(s4);
-        }
+
+        ServiceRequestStepController.showStep(currentStep, stepBtn1, stepBtn2, stepBtn3, stepBtnSubmit, null);
 
         if (currentStep == 4) {
             refreshTotal();
