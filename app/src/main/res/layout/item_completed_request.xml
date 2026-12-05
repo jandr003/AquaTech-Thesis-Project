@@ -17,7 +17,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="18dp">
 
         <RelativeLayout
             android:layout_width="match_parent"
@@ -25,8 +25,8 @@
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/ivCustomerAvatarComp"
-                android:layout_width="48dp"
-                android:layout_height="48dp"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
                 android:layout_alignParentStart="true"
                 android:layout_centerVertical="true"
                 android:contentDescription="Customer Avatar"
@@ -51,45 +51,23 @@
                     android:fontFamily="@font/poppins"
                     android:maxLines="1"
                     android:textColor="#0F172A"
-                    android:textSize="15sp"
+                    android:textSize="16sp"
                     android:textStyle="bold"
                     tools:text="Juan Dela Cruz" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <TextView
+                    android:id="@+id/tvPurchaseTypeComp"
+                    android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="3dp"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tvPurchaseTypeComp"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_pdf_card_light"
-                        android:fontFamily="@font/poppins"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="2dp"
-                        android:textColor="#1C4E75"
-                        android:textSize="10sp"
-                        android:textStyle="bold"
-                        tools:text="SUBSCRIPTION" />
-
-                    <TextView
-                        android:id="@+id/tvServiceTypeComp"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="6dp"
-                        android:layout_weight="1"
-                        android:ellipsize="end"
-                        android:fontFamily="@font/poppins"
-                        android:maxLines="1"
-                        android:textColor="#2196F3"
-                        android:textSize="11.5sp"
-                        android:textStyle="bold"
-                        tools:text="System Maintenance" />
-
-                </LinearLayout>
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/bg_pdf_card_light"
+                    android:fontFamily="@font/poppins"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="2dp"
+                    android:textColor="#1C4E75"
+                    android:textSize="10.5sp"
+                    android:textStyle="bold"
+                    tools:text="SUBSCRIPTION" />
 
             </LinearLayout>
 
@@ -101,20 +79,31 @@
                 android:layout_centerVertical="true"
                 android:background="@drawable/bg_solid_blue_pill"
                 android:fontFamily="@font/poppins"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp"
                 android:textColor="@color/white"
-                android:textSize="11sp"
+                android:textSize="11.5sp"
                 android:textStyle="bold"
                 tools:text="#ASC2026-99991" />
 
         </RelativeLayout>
 
         <TextView
-            android:id="@+id/tvRemarksComp"
+            android:id="@+id/tvServiceTypeComp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
+            android:fontFamily="@font/poppins"
+            android:textColor="#2196F3"
+            android:textSize="13.5sp"
+            android:textStyle="bold"
+            tools:text="System Maintenance &amp; Filter Preventive" />
+
+        <TextView
+            android:id="@+id/tvRemarksComp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:fontFamily="@font/poppins"
             android:lineSpacingExtra="2dp"
             android:textColor="#475569"
@@ -124,7 +113,7 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:layout_marginVertical="10dp"
+            android:layout_marginVertical="12dp"
             android:background="#F1F5F9" />
 
         <RelativeLayout
@@ -141,7 +130,7 @@
                 android:layout_toStartOf="@id/completedStatusBadge"
                 android:fontFamily="@font/poppins"
                 android:textColor="#64748B"
-                android:textSize="11.5sp"
+                android:textSize="12sp"
                 android:textStyle="bold"
                 tools:text="Completed on: Jan 24, 2026 • 3:30 PM" />
 
@@ -153,8 +142,8 @@
                 android:layout_centerVertical="true"
                 android:background="@drawable/bg_solid_green_pill"
                 android:fontFamily="@font/poppins"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
+                android:paddingHorizontal="12dp"
+                android:paddingVertical="5dp"
                 android:text="COMPLETED"
                 android:textColor="@color/white"
                 android:textSize="10.5sp"
@@ -166,7 +155,7 @@
             android:id="@+id/locationContainerComp"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
+            android:layout_marginTop="10dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -187,34 +176,28 @@
                 android:fontFamily="@font/poppins"
                 android:maxLines="2"
                 android:textColor="#475569"
-                android:textSize="12sp"
+                android:textSize="12.5sp"
                 android:textStyle="bold"
                 tools:text="Unit 201 McKinley Hill, BGC Taguig" />
 
         </LinearLayout>
 
-        <RelativeLayout
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnViewDetails"
+            style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnViewDetails"
-                style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
-                android:layout_width="wrap_content"
-                android:layout_height="38dp"
-                android:layout_alignParentEnd="true"
-                android:backgroundTint="#2196F3"
-                android:fontFamily="@font/poppins"
-                android:paddingHorizontal="16dp"
-                android:text="VIEW DETAILS"
-                android:textAllCaps="false"
-                android:textColor="#FFFFFF"
-                android:textSize="12sp"
-                android:textStyle="bold"
-                app:cornerRadius="10dp" />
-
-        </RelativeLayout>
+            android:layout_height="44dp"
+            android:layout_marginTop="14dp"
+            android:backgroundTint="#2196F3"
+            android:fontFamily="@font/poppins"
+            android:text="View Service Details"
+            android:textAllCaps="false"
+            android:textColor="#FFFFFF"
+            android:textSize="13.5sp"
+            android:textStyle="bold"
+            app:cornerRadius="12dp"
+            app:elevation="2dp" />
 
     </LinearLayout>
+
 </com.google.android.material.card.MaterialCardView>
