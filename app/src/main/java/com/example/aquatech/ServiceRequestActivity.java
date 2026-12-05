@@ -52,14 +52,12 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Random;
 
 import com.bumptech.glide.Glide;
 
@@ -69,8 +67,8 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
     private int currentStep = 1;
     private boolean adminWillSchedule = false;
-    private ImageView imgPreview, imgPlaceHolder, exitIcon;
-    private TextView customerLabel, customerRefNum, customerValidIdLabel, tvCustomerNameValue, takePhotoOrUpload;
+    private ImageView imgPreview, exitIcon;
+    private TextView tvCustomerNameValue, takePhotoOrUpload;
     private CardView customerCard, btnNeedHelp;
     private File photoFile;
     private Uri photoUri;
@@ -88,7 +86,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
     private RadioButton rbCOD, rbGCash, rbMaya, rbBank;
     private MaterialCardView cardGCash, cardMaya, cardBank, cardCOD;
     private LinearLayout bankDetailsContainer;
-    private TextView tvBankAmount, tvBankAccNum, tvBankAccName;
+    private TextView tvBankAmount, tvBankAccNum;
     private EditText etBankRef;
     private AppCompatSpinner bankSpinner;
     private ImageView imgReceiptPreview;
@@ -366,23 +364,19 @@ public class ServiceRequestActivity extends AppCompatActivity {
             exitIcon.setOnClickListener(v -> finish());
         }
 
-        customerLabel = findViewById(R.id.customerLabel);
         tvCustomerNameValue = findViewById(R.id.tvCustomerNameValue);
-        customerRefNum = findViewById(R.id.customerRefNum);
         etCustomerRef = findViewById(R.id.etCustomerRef);
         etCustomerNumber = findViewById(R.id.etCustomerNumber);
         etCustomerAddress = findViewById(R.id.etCustomerAddress);
         displayDate = findViewById(R.id.displayDate);
         buttonSubmit = findViewById(R.id.buttonSubmit);
         imgPreview = findViewById(R.id.imgPreview);
-        imgPlaceHolder = findViewById(R.id.imgPlaceHolder);
         takePhotoOrUpload = findViewById(R.id.takePhotoOrUpload);
         customerCard = findViewById(R.id.customerCard);
         remarksInput = findViewById(R.id.remarksInput);
         startTimeText = findViewById(R.id.startTimeText);
         endTimeText = findViewById(R.id.endTimeText);
         purchaseTypeDropdown = findViewById(R.id.purchaseTypeDropdown);
-        customerValidIdLabel = findViewById(R.id.customerValidIdLabel);
 
         btnNeedHelp = findViewById(R.id.btnNeedHelp);
         if (btnNeedHelp != null) {
@@ -405,7 +399,6 @@ public class ServiceRequestActivity extends AppCompatActivity {
         bankDetailsContainer = findViewById(R.id.bankDetailsContainer);
         tvBankAmount = findViewById(R.id.tvBankAmount);
         tvBankAccNum = findViewById(R.id.tvBankAccNum);
-        tvBankAccName = findViewById(R.id.tvBankAccName);
         etBankRef = findViewById(R.id.etBankRef);
         imgReceiptPreview = findViewById(R.id.imgReceiptPreview);
         bankSpinner = findViewById(R.id.bankSpinner);
@@ -1595,14 +1588,6 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
         if (btnBackNav != null) {
             btnBackNav.setVisibility(currentStep > 1 ? View.VISIBLE : View.GONE);
-        }
-    }
-
-    private void setupStatusBar() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
-            Window window = getWindow();
-            window.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
-            window.setStatusBarColor(Color.TRANSPARENT);
         }
     }
 }
