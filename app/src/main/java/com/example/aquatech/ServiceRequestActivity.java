@@ -230,19 +230,17 @@ public class ServiceRequestActivity extends AppCompatActivity {
     private void geocodeAndProceed(String inputAddress) {
         Toast.makeText(this, "Optimizing service coordinates...", Toast.LENGTH_SHORT).show();
 
-        new Thread(() -> {
-            try {
-                Geocoder geocoder = new Geocoder(this, new Locale("en", "PH"));
-                List<Address> addresses = geocoder.getFromLocationName(inputAddress + ", Philippines", 1);
-                if (addresses != null && !addresses.isEmpty()) {
-                    currentLat = addresses.get(0).getLatitude();
-                    currentLng = addresses.get(0).getLongitude();
+        ServiceRequestMapLocationPicker.geocodeAddressAsync(
+                this,
+                inputAddress,
+                (latitude, longitude) -> {
+                    if (latitude != 0.0 && longitude != 0.0) {
+                        currentLat = latitude;
+                        currentLng = longitude;
+                    }
+                    proceedToAnimation();
                 }
-            } catch (Exception e) {
-                Log.e("GEOCODE_FIX", "Error: " + e.getMessage());
-            }
-            runOnUiThread(this::proceedToAnimation);
-        }).start();
+        );
     }
 
     private boolean isOutsideOfficeHours(String timeStr) {
