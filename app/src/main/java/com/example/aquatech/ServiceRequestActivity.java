@@ -363,7 +363,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
         btnNeedHelp = findViewById(R.id.btnNeedHelp);
         if (btnNeedHelp != null) {
             btnNeedHelp.setOnClickListener(v -> {
-                showHelpDialog();
+                ServiceRequestSupportHelper.showHelpDialog(this);
             });
         }
 
@@ -536,14 +536,6 @@ public class ServiceRequestActivity extends AppCompatActivity {
                 btnOccular,
                 selectedType -> {}
         );
-    }
-
-    private void showFAQs() {
-        ServiceRequestSupportHelper.showFAQs(this);
-    }
-
-    private void showHelpDialog() {
-        ServiceRequestSupportHelper.showHelpDialog(this);
     }
 
     private void setupLaunchers() {
