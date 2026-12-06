@@ -579,7 +579,18 @@ public class ServiceRequestActivity extends AppCompatActivity {
             }
         }
 
-        int itemsTotal = calculateTotalAmount();
+        int itemsTotal = ServiceRequestPriceCalculator.calculateTotal(
+                qtyState.qtyWayValve,
+                qtyState.qtyCbc,
+                qtyState.qtySediment,
+                qtyState.qtyAquatal,
+                qtyState.qtyInlineFilter,
+                qtyState.qtyUvLamp,
+                qtyState.qtyTouchPanel,
+                qtyState.qtyPbcBoard,
+                qtyState.qtySmsf1Cbc,
+                qtyState.qtySmsf10Sed
+        );
         int serviceFee = 0;
 
         String method = "COD";
@@ -599,40 +610,13 @@ public class ServiceRequestActivity extends AppCompatActivity {
         ServiceRequestFormSubmitter.submitRequest(
                 this,
                 cName, cNum, adminWillSchedule, cAddr, cRef, cDate, sTime, eTime, rem,
-                itemsTotal, serviceFee, getSelectedPartsSummaryText(), method, bName, bRef, receiptUri, unitModel,
+                itemsTotal, serviceFee, ServiceRequestItemCalculator.buildPartsSummary(qtyState.toMap()), method, bName, bRef, receiptUri, unitModel,
                 currentLat, currentLng, photoUri,
                 qtyState.qtyCbc, qtyState.qtySediment, qtyState.qtyAquatal, qtyState.qtyInlineFilter,
                 qtyState.qtyUvLamp, qtyState.qtyTouchPanel, qtyState.qtyPbcBoard, qtyState.qtySmsf1Cbc,
                 qtyState.qtySmsf10Sed, qtyState.qtyWayValve
         );
         finish();
-    }
-
-    private int calculateTotalAmount() {
-        return ServiceRequestPriceCalculator.calculateTotal(
-                qtyState.qtyWayValve,
-                qtyState.qtyCbc,
-                qtyState.qtySediment,
-                qtyState.qtyAquatal,
-                qtyState.qtyInlineFilter,
-                qtyState.qtyUvLamp,
-                qtyState.qtyTouchPanel,
-                qtyState.qtyPbcBoard,
-                qtyState.qtySmsf1Cbc,
-                qtyState.qtySmsf10Sed
-        );
-    }
-
-    private Map<String, Integer> createPartsQuantityMap() {
-        return qtyState.toMap();
-    }
-
-    public int getTotalSelectedItems() {
-        return ServiceRequestItemCalculator.calculateTotalQuantity(createPartsQuantityMap());
-    }
-
-    public String getSelectedPartsSummaryText() {
-        return ServiceRequestItemCalculator.buildPartsSummary(createPartsQuantityMap());
     }
 
     private void fetchCustomerDetails() {
@@ -689,7 +673,18 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void refreshTotal() {
-        int itemsTotal = calculateTotalAmount();
+        int itemsTotal = ServiceRequestPriceCalculator.calculateTotal(
+                qtyState.qtyWayValve,
+                qtyState.qtyCbc,
+                qtyState.qtySediment,
+                qtyState.qtyAquatal,
+                qtyState.qtyInlineFilter,
+                qtyState.qtyUvLamp,
+                qtyState.qtyTouchPanel,
+                qtyState.qtyPbcBoard,
+                qtyState.qtySmsf1Cbc,
+                qtyState.qtySmsf10Sed
+        );
         int serviceFee = 0;
         int grandTotal = itemsTotal + serviceFee;
 
