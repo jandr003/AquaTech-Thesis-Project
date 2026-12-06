@@ -993,113 +993,34 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
         switch (key) {
             case "WAYVALVE":
-                if (increment) {
-                    if (currentQtyWayValve < 8) {
-                        currentQtyWayValve++;
-                    }
-                } else if (currentQtyWayValve > 0) {
-                    currentQtyWayValve--;
-                }
-                display.setText(String.valueOf(currentQtyWayValve));
+                currentQtyWayValve = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtyWayValve, display) : ServiceRequestQuantityHandler.decrementQty(currentQtyWayValve, display);
                 break;
-
             case "CBC":
-                if (increment) {
-                    if (currentQtyCBC < 8) {
-                        currentQtyCBC++;
-                    }
-                } else if (currentQtyCBC > 0) {
-                    currentQtyCBC--;
-                }
-                display.setText(String.valueOf(currentQtyCBC));
+                currentQtyCBC = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtyCBC, display) : ServiceRequestQuantityHandler.decrementQty(currentQtyCBC, display);
                 break;
-
             case "SEDIMENT":
-                if (increment) {
-                    if (currentQtySEDIMENT < 8) {
-                        currentQtySEDIMENT++;
-                    }
-                } else if (currentQtySEDIMENT > 0) {
-                    currentQtySEDIMENT--;
-                }
-                display.setText(String.valueOf(currentQtySEDIMENT));
+                currentQtySEDIMENT = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtySEDIMENT, display) : ServiceRequestQuantityHandler.decrementQty(currentQtySEDIMENT, display);
                 break;
-
             case "AQUATAL":
-                if (increment) {
-                    if (currentQtyAquatal < 8) {
-                        currentQtyAquatal++;
-                    }
-                } else if (currentQtyAquatal > 0) {
-                    currentQtyAquatal--;
-                }
-                display.setText(String.valueOf(currentQtyAquatal));
+                currentQtyAquatal = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtyAquatal, display) : ServiceRequestQuantityHandler.decrementQty(currentQtyAquatal, display);
                 break;
-
             case "INLINE":
-                if (increment) {
-                    if (currentQtyInlineFilter < 8) {
-                        currentQtyInlineFilter++;
-                    }
-                } else if (currentQtyInlineFilter > 0) {
-                    currentQtyInlineFilter--;
-                }
-                display.setText(String.valueOf(currentQtyInlineFilter));
+                currentQtyInlineFilter = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtyInlineFilter, display) : ServiceRequestQuantityHandler.decrementQty(currentQtyInlineFilter, display);
                 break;
-
             case "UV":
-                if (increment) {
-                    if (currentQtyUvLamp < 8) {
-                        currentQtyUvLamp++;
-                    }
-                } else if (currentQtyUvLamp > 0) {
-                    currentQtyUvLamp--;
-                }
-                display.setText(String.valueOf(currentQtyUvLamp));
+                currentQtyUvLamp = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtyUvLamp, display) : ServiceRequestQuantityHandler.decrementQty(currentQtyUvLamp, display);
                 break;
-
             case "TOUCH":
-                if (increment) {
-                    if (currentQtyTouchPanel < 8) {
-                        currentQtyTouchPanel++;
-                    }
-                } else if (currentQtyTouchPanel > 0) {
-                    currentQtyTouchPanel--;
-                }
-                display.setText(String.valueOf(currentQtyTouchPanel));
+                currentQtyTouchPanel = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtyTouchPanel, display) : ServiceRequestQuantityHandler.decrementQty(currentQtyTouchPanel, display);
                 break;
-
             case "PBC":
-                if (increment) {
-                    if (currentQtyPbcBoard < 8) {
-                        currentQtyPbcBoard++;
-                    }
-                } else if (currentQtyPbcBoard > 0) {
-                    currentQtyPbcBoard--;
-                }
-                display.setText(String.valueOf(currentQtyPbcBoard));
+                currentQtyPbcBoard = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtyPbcBoard, display) : ServiceRequestQuantityHandler.decrementQty(currentQtyPbcBoard, display);
                 break;
-
             case "SMSF1":
-                if (increment) {
-                    if (currentQtySmsf1Cbc < 8) {
-                        currentQtySmsf1Cbc++;
-                    }
-                } else if (currentQtySmsf1Cbc > 0) {
-                    currentQtySmsf1Cbc--;
-                }
-                display.setText(String.valueOf(currentQtySmsf1Cbc));
+                currentQtySmsf1Cbc = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtySmsf1Cbc, display) : ServiceRequestQuantityHandler.decrementQty(currentQtySmsf1Cbc, display);
                 break;
-
             case "SMSF10":
-                if (increment) {
-                    if (currentQtySmsf10Sed < 8) {
-                        currentQtySmsf10Sed++;
-                    }
-                } else if (currentQtySmsf10Sed > 0) {
-                    currentQtySmsf10Sed--;
-                }
-                display.setText(String.valueOf(currentQtySmsf10Sed));
+                currentQtySmsf10Sed = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtySmsf10Sed, display) : ServiceRequestQuantityHandler.decrementQty(currentQtySmsf10Sed, display);
                 break;
         }
 
