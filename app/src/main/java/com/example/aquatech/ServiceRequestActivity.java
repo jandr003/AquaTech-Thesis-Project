@@ -532,36 +532,12 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void setupPurchaseTypeHandlers() {
-        View.OnClickListener listener = v -> {
-            if (btnSubscription != null) {
-                btnSubscription.setSelected(false);
-            }
-
-            if (btnOutright != null) {
-                btnOutright.setSelected(false);
-            }
-
-            if (btnOccular != null) {
-                btnOccular.setSelected(false);
-            }
-
-            if (v != null) {
-                v.setSelected(true);
-            }
-        };
-
-        if (btnSubscription != null) {
-            btnSubscription.setOnClickListener(listener);
-            btnSubscription.setSelected(true);
-        }
-
-        if (btnOutright != null) {
-            btnOutright.setOnClickListener(listener);
-        }
-
-        if (btnOccular != null) {
-            btnOccular.setOnClickListener(listener);
-        }
+        ServiceRequestPurchaseTypeHandler.setupPurchaseTypeButtons(
+                btnSubscription,
+                btnOutright,
+                btnOccular,
+                selectedType -> {}
+        );
     }
 
     private void showFAQs() {
