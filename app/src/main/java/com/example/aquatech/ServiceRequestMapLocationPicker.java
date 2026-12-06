@@ -34,7 +34,7 @@ public class ServiceRequestMapLocationPicker {
                     lng = addresses.get(0).getLongitude();
                 }
             } catch (Exception e) {
-                Log.e("GEOCODE_HELPER", "Geocoding error: " + e.getMessage());
+                Log.e("AQUATECH_GEOCODER", "Geocoding Resolution Warning: Failed to resolve coordinates for address input - " + e.getMessage());
             }
 
             final double finalLat = lat;
