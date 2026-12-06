@@ -361,7 +361,9 @@ public class ServiceRequestActivity extends AppCompatActivity {
     private void initializeViews() {
         exitIcon = findViewById(R.id.ExitIcon);
         if (exitIcon != null) {
-            exitIcon.setOnClickListener(v -> finish());
+            exitIcon.setOnClickListener(v -> {
+                finish();
+            });
         }
 
         tvCustomerNameValue = findViewById(R.id.tvCustomerNameValue);
@@ -380,7 +382,9 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
         btnNeedHelp = findViewById(R.id.btnNeedHelp);
         if (btnNeedHelp != null) {
-            btnNeedHelp.setOnClickListener(v -> showHelpDialog());
+            btnNeedHelp.setOnClickListener(v -> {
+                showHelpDialog();
+            });
         }
 
         rbCOD = findViewById(R.id.rbCOD);
@@ -426,7 +430,9 @@ public class ServiceRequestActivity extends AppCompatActivity {
         btnBackNav = findViewById(R.id.btnBackNav);
 
         if (btnBackNav != null) {
-            btnBackNav.setOnClickListener(v -> handleBackNavigation());
+            btnBackNav.setOnClickListener(v -> {
+                handleBackNavigation();
+            });
         }
 
         View pen1 = findViewById(R.id.EditPen1);
