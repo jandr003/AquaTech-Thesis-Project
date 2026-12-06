@@ -388,10 +388,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
         bankSpinner = findViewById(R.id.bankSpinner);
 
         if (bankSpinner != null) {
-            ArrayAdapter<CharSequence> bankAdapter = ArrayAdapter.createFromResource(this, R.array.bank_options, android.R.layout.simple_spinner_item);
-            bankAdapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-            bankSpinner.setAdapter(bankAdapter);
-
+            ServiceRequestViewsInitializer.setupBankSpinner(this, bankSpinner);
             bankSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
