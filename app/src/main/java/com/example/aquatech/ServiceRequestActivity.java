@@ -387,40 +387,19 @@ public class ServiceRequestActivity extends AppCompatActivity {
             });
         }
 
-        View.OnClickListener paymentClickListener = v -> {
-            String method = "COD";
-            if (v.getId() == R.id.cardGCash || v.getId() == R.id.rbGCash) {
-                method = "GCash";
-            } else if (v.getId() == R.id.cardMaya || v.getId() == R.id.rbMaya) {
-                method = "Maya";
-            } else if (v.getId() == R.id.cardBank || v.getId() == R.id.rbBank) {
-                method = "Bank Transfer";
-            }
-
-            ServiceRequestPaymentSelector.selectPaymentMethod(
-                    method,
-                    rbCOD, rbGCash, rbMaya, rbBank,
-                    cardCOD, cardGCash, cardMaya, cardBank,
-                    bankDetailsContainer
-            );
-            refreshTotal();
-        };
-
-        if (cardGCash != null) {
-            cardGCash.setOnClickListener(paymentClickListener);
-        }
-
-        if (cardMaya != null) {
-            cardMaya.setOnClickListener(paymentClickListener);
-        }
-
-        if (cardBank != null) {
-            cardBank.setOnClickListener(paymentClickListener);
-        }
-
-        if (cardCOD != null) {
-            cardCOD.setOnClickListener(paymentClickListener);
-        }
+        ServiceRequestPaymentClickListenerBinder.bindPaymentCardListeners(
+                cardGCash, cardMaya, cardBank, cardCOD,
+                rbGCash, rbMaya, rbBank, rbCOD,
+                method -> {
+                    ServiceRequestPaymentSelector.selectPaymentMethod(
+                            method,
+                            rbCOD, rbGCash, rbMaya, rbBank,
+                            cardCOD, cardGCash, cardMaya, cardBank,
+                            bankDetailsContainer
+                    );
+                    refreshTotal();
+                }
+        );
 
         View btnUploadReceipt = findViewById(R.id.btnUploadReceipt);
         View idPlaceholder = findViewById(R.id.idPlaceholder);
