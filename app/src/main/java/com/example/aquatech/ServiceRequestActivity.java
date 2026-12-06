@@ -491,25 +491,25 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
     private void setupLaunchers() {
         cameraLauncher = registerForActivityResult(new ActivityResultContracts.TakePicture(), result -> {
-            if (result && photoUri != null) {
-                if (isUploadingReceipt) {
-                    showReceiptPreview(photoUri);
+            ServiceRequestLauncherManager.handleCameraResult(result, photoUri, isUploadingReceipt, (uri, isReceipt) -> {
+                if (isReceipt) {
+                    showReceiptPreview(uri);
                 } else {
-                    showPreview(photoUri);
+                    showPreview(uri);
                 }
-            }
+            });
         });
 
         galleryLauncher = registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
-            if (uri != null) {
-                if (isUploadingReceipt) {
-                    receiptUri = uri;
-                    showReceiptPreview(uri);
+            ServiceRequestLauncherManager.handleGalleryResult(uri, isUploadingReceipt, (u, isReceipt) -> {
+                if (isReceipt) {
+                    receiptUri = u;
+                    showReceiptPreview(u);
                 } else {
-                    photoUri = uri;
-                    showPreview(uri);
+                    photoUri = u;
+                    showPreview(u);
                 }
-            }
+            });
         });
 
         fileLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
