@@ -345,27 +345,20 @@ public class ServiceRequestActivity extends AppCompatActivity {
         }
 
         View pen1 = findViewById(R.id.EditPen1);
-        if (pen1 != null) {
-            pen1.setOnClickListener(v -> {
-                if (etCustomerNumber != null) {
-                    etCustomerNumber.requestFocus();
-                    InputMethodManager imm = (InputMethodManager) getSystemService(Context.INPUT_METHOD_SERVICE);
-                    if (imm != null) {
-                        imm.showSoftInput(etCustomerNumber, 0);
+        View pen2 = findViewById(R.id.EditPen2);
+
+        ServiceRequestPenClickListenerBinder.bindEditPenListeners(
+                this,
+                pen1,
+                pen2,
+                etCustomerNumber,
+                () -> {
+                    Intent intent = new Intent(this, MapPickerActivity.class);
+                    if (mapLauncher != null) {
+                        mapLauncher.launch(intent);
                     }
                 }
-            });
-        }
-
-        View pen2 = findViewById(R.id.EditPen2);
-        if (pen2 != null) {
-            pen2.setOnClickListener(v -> {
-                Intent intent = new Intent(this, MapPickerActivity.class);
-                if (mapLauncher != null) {
-                    mapLauncher.launch(intent);
-                }
-            });
-        }
+        );
 
         if (purchaseTypeDropdown != null) {
             ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.purchase_type_options, android.R.layout.simple_spinner_item);
