@@ -1087,9 +1087,8 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void setupNavigation() {
-        View btnNext = findViewById(R.id.buttonNext);
-        if (btnNext != null) {
-            btnNext.setOnClickListener(v -> {
+        ServiceRequestStepListenerBinder.bindNavigationButtons(this, step -> {
+            if (step == 1) {
                 String problem = remarksInput != null ? remarksInput.getText().toString().trim() : "";
                 if (problem.isEmpty() || problem.length() < 5) {
                     if (remarksInput != null) {
@@ -1119,12 +1118,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
                 analyzeProblemAndSuggest(problem);
                 currentStep = 2;
                 updateStepUI();
-            });
-        }
-
-        View btnNext2 = findViewById(R.id.buttonNext2);
-        if (btnNext2 != null) {
-            btnNext2.setOnClickListener(v -> {
+            } else if (step == 2) {
                 if (adminWillSchedule) {
                     currentStep = 3;
                     updateStepUI();
@@ -1141,12 +1135,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
                 currentStep = 3;
                 updateStepUI();
-            });
-        }
-
-        View btnNext3 = findViewById(R.id.buttonNext3);
-        if (btnNext3 != null) {
-            btnNext3.setOnClickListener(v -> {
+            } else if (step == 3) {
                 boolean noItemsSelected = (currentQtyCBC == 0 && currentQtySEDIMENT == 0 &&
                         currentQtyAquatal == 0 && currentQtyInlineFilter == 0 &&
                         currentQtyUvLamp == 0 && currentQtyTouchPanel == 0 &&
@@ -1164,8 +1153,8 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
                 currentStep = 4;
                 updateStepUI();
-            });
-        }
+            }
+        });
     }
 
     private void updateQtyDisplay(int viewId, int val) {
