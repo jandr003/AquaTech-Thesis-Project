@@ -1225,63 +1225,17 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void analyzeProblemAndSuggest(String problem) {
-        if (problem == null) {
-            return;
-        }
-
-        String p = problem.toLowerCase();
-        currentQtyWayValve = 0;
-        currentQtyCBC = 0;
-        currentQtySEDIMENT = 0;
-        currentQtyAquatal = 0;
-        currentQtyInlineFilter = 0;
-        currentQtyUvLamp = 0;
-        currentQtyTouchPanel = 0;
-        currentQtyPbcBoard = 0;
-        currentQtySmsf1Cbc = 0;
-        currentQtySmsf10Sed = 0;
-
-        if (p.contains("leak") || p.contains("tulo") || p.contains("patak") || p.contains("valve") ||
-                p.contains("pito") || p.contains("hose") || p.contains("adapter") || p.contains("connect")) {
-            currentQtyWayValve = 1;
-        }
-
-        if (p.contains("taste") || p.contains("lasa") || p.contains("smell") || p.contains("amoy") ||
-                p.contains("dirty") || p.contains("madumi") || p.contains("mabaho") || p.contains("maintenance") ||
-                p.contains("change") || p.contains("filter") || p.contains("pait") || p.contains("kalawang") ||
-                p.contains("dilaw") || p.contains("luma")) {
-            currentQtyCBC = 1;
-            currentQtySEDIMENT = 1;
-        }
-
-        if (p.contains("aquatal") || p.contains("alkaline") || p.contains("mineral") || p.contains("hataw")) {
-            currentQtyAquatal = 1;
-        }
-
-        if (p.contains("inline") || p.contains("dagdag") || p.contains("pre-filter") || p.contains("sedimentation")) {
-            currentQtyInlineFilter = 1;
-        }
-
-        if (p.contains("light") || p.contains("uv") || p.contains("lamp") || p.contains("bacteria") ||
-                p.contains("germs") || p.contains("patay") || p.contains("ilaw")) {
-            currentQtyUvLamp = 1;
-        }
-
-        if (p.contains("panel") || p.contains("display") || p.contains("touch") || p.contains("pindutan") ||
-                p.contains("press") || p.contains("screen") || p.contains("pindot")) {
-            currentQtyTouchPanel = 1;
-        }
-
-        if (p.contains("power") || p.contains("board") || p.contains("dead") || p.contains("bukas") ||
-                p.contains("fuse") || p.contains("kuryente") || p.contains("short")) {
-            currentQtyPbcBoard = 1;
-        }
-
-        if (p.contains("micron") || p.contains("smsf") || p.contains("slim") || p.contains("fine") ||
-                p.contains("maselan") || p.contains("malabo") || p.contains("pino")) {
-            currentQtySmsf1Cbc = 1;
-            currentQtySmsf10Sed = 1;
-        }
+        ServiceRequestProblemAnalyzer.AnalysisResult res = ServiceRequestProblemAnalyzer.analyzeProblemText(problem);
+        currentQtyWayValve = res.qtyWayValve;
+        currentQtyCBC = res.qtyCbc;
+        currentQtySEDIMENT = res.qtySediment;
+        currentQtyAquatal = res.qtyAquatal;
+        currentQtyInlineFilter = res.qtyInline;
+        currentQtyUvLamp = res.qtyUvLamp;
+        currentQtyTouchPanel = res.qtyTouchPanel;
+        currentQtyPbcBoard = res.qtyPbcBoard;
+        currentQtySmsf1Cbc = res.qtySmsf1;
+        currentQtySmsf10Sed = res.qtySmsf10;
 
         if (qtyWayvalve2 != null) {
             qtyWayvalve2.setText(String.valueOf(currentQtyWayValve));
