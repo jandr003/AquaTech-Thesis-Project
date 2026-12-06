@@ -274,10 +274,6 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void validateAndColorTime() {
-        if (adminWillSchedule) {
-            return;
-        }
-
         String sTime = startTimeText != null ? startTimeText.getText().toString() : "";
         String eTime = endTimeText != null ? endTimeText.getText().toString() : "";
 
@@ -287,37 +283,15 @@ public class ServiceRequestActivity extends AppCompatActivity {
         View sUnderline = findViewById(R.id.startTimeUnderline);
         TextView serviceTimeLabel = findViewById(R.id.serviceTimeLabel);
 
-        if (startTimeText != null) {
-            if (sInvalid) {
-                startTimeText.setTextColor(Color.RED);
-                if (sUnderline != null) {
-                    sUnderline.setBackgroundColor(Color.RED);
-                }
-            } else {
-                startTimeText.setTextColor(Color.parseColor("#333333"));
-                if (sUnderline != null) {
-                    sUnderline.setBackgroundColor(Color.parseColor("#000000"));
-                }
-            }
-        }
-
-        if (endTimeText != null) {
-            if (eInvalid) {
-                endTimeText.setTextColor(Color.RED);
-            } else {
-                endTimeText.setTextColor(Color.parseColor("#333333"));
-            }
-        }
-
-        if (serviceTimeLabel != null) {
-            if (sInvalid || eInvalid) {
-                serviceTimeLabel.setText("Preferred Service Time (8:00 AM – 5:00 PM Only)");
-                serviceTimeLabel.setTextColor(Color.RED);
-            } else {
-                serviceTimeLabel.setText("SERVICE TIME");
-                serviceTimeLabel.setTextColor(Color.parseColor("#5B5B5B"));
-            }
-        }
+        ServiceRequestTimeColorizer.applyTimeColors(
+                adminWillSchedule,
+                sInvalid,
+                eInvalid,
+                startTimeText,
+                endTimeText,
+                sUnderline,
+                serviceTimeLabel
+        );
     }
 
     private void showTimeWarning() {
