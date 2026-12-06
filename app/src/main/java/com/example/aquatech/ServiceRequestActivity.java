@@ -880,61 +880,46 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void fetchCustomerDetails() {
-        if (mAuth == null) {
+        if (mAuth == null || mAuth.getUid() == null) {
             return;
         }
 
-        String uid = mAuth.getUid();
-        if (uid == null) {
-            return;
-        }
-
-        FirebaseDatabase.getInstance(DB_URL).getReference("Users").child(uid).addListenerForSingleValueEvent(new ValueEventListener() {
+        FirebaseDatabase.getInstance(DB_URL).getReference("Users").child(mAuth.getUid()).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot s) {
-                if (s.exists()) {
-                    if (tvCustomerNameValue != null) {
-                        tvCustomerNameValue.setText(s.child("fullName").getValue(String.class));
+                ServiceRequestFirebaseListener.parseCustomerSnapshot(s, (fullName, mobile, address, refNo, latitude, longitude) -> {
+                    if (tvCustomerNameValue != null && fullName != null) {
+                        tvCustomerNameValue.setText(fullName);
                     }
 
-                    if (etCustomerNumber != null) {
-                        etCustomerNumber.setText(s.child("mobile").getValue(String.class));
+                    if (etCustomerNumber != null && mobile != null) {
+                        etCustomerNumber.setText(mobile);
                     }
 
-                    String addr = s.child("address").getValue(String.class);
-                    if (etCustomerAddress != null) {
-                        etCustomerAddress.setText(addr);
+                    if (etCustomerAddress != null && address != null) {
+                        etCustomerAddress.setText(address);
                     }
 
-                    originalProfileAddress = addr != null ? addr : "";
-                    String refNo = s.child("referenceNo").getValue(String.class);
-
-                    if (refNo != null && etCustomerRef != null) {
+                    if (etCustomerRef != null && refNo != null) {
                         etCustomerRef.setText(refNo);
                     }
 
-                    if (s.hasChild("latitude")) {
-                        Double latVal = s.child("latitude").getValue(Double.class);
-                        if (latVal != null) {
-                            currentLat = latVal;
-                        }
+                    if (latitude != null) {
+                        currentLat = latitude;
                     }
 
-                    if (s.hasChild("longitude")) {
-                        Double lngVal = s.child("longitude").getValue(Double.class);
-                        if (lngVal != null) {
-                            currentLng = lngVal;
-                        }
+                    if (longitude != null) {
+                        currentLng = longitude;
                     }
 
                     if (unitModel == null || unitModel.isEmpty()) {
                         unitModel = s.child("unitModel").getValue(String.class);
                     }
-                }
+                });
             }
 
             @Override
-            public void onCancelled(@NonNull DatabaseError e) {}
+            public void onCancelled(@NonNull DatabaseError error) {}
         });
     }
 
