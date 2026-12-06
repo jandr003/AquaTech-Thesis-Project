@@ -96,16 +96,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
     private AppCompatButton btnSubscription, btnOutright, btnOccular, btnBackNav;
     private TextView tvServiceFee;
 
-    private int currentQtyCBC = 0;
-    private int currentQtySEDIMENT = 0;
-    private int currentQtyAquatal = 0;
-    private int currentQtyInlineFilter = 0;
-    private int currentQtyUvLamp = 0;
-    private int currentQtyTouchPanel = 0;
-    private int currentQtyPbcBoard = 0;
-    private int currentQtySmsf1Cbc = 0;
-    private int currentQtySmsf10Sed = 0;
-    private int currentQtyWayValve = 0;
+    private final ServiceRequestQuantityState qtyState = new ServiceRequestQuantityState();
 
     private final String DB_URL = "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
     private FirebaseAuth mAuth;
@@ -697,41 +688,30 @@ public class ServiceRequestActivity extends AppCompatActivity {
                 cName, cNum, adminWillSchedule, cAddr, cRef, cDate, sTime, eTime, rem,
                 itemsTotal, serviceFee, getSelectedPartsSummaryText(), method, bName, bRef, receiptUri, unitModel,
                 currentLat, currentLng, photoUri,
-                currentQtyCBC, currentQtySEDIMENT, currentQtyAquatal, currentQtyInlineFilter,
-                currentQtyUvLamp, currentQtyTouchPanel, currentQtyPbcBoard, currentQtySmsf1Cbc,
-                currentQtySmsf10Sed, currentQtyWayValve
+                qtyState.qtyCbc, qtyState.qtySediment, qtyState.qtyAquatal, qtyState.qtyInlineFilter,
+                qtyState.qtyUvLamp, qtyState.qtyTouchPanel, qtyState.qtyPbcBoard, qtyState.qtySmsf1Cbc,
+                qtyState.qtySmsf10Sed, qtyState.qtyWayValve
         );
         finish();
     }
 
     private int calculateTotalAmount() {
         return ServiceRequestPriceCalculator.calculateTotal(
-                currentQtyWayValve,
-                currentQtyCBC,
-                currentQtySEDIMENT,
-                currentQtyAquatal,
-                currentQtyInlineFilter,
-                currentQtyUvLamp,
-                currentQtyTouchPanel,
-                currentQtyPbcBoard,
-                currentQtySmsf1Cbc,
-                currentQtySmsf10Sed
+                qtyState.qtyWayValve,
+                qtyState.qtyCbc,
+                qtyState.qtySediment,
+                qtyState.qtyAquatal,
+                qtyState.qtyInlineFilter,
+                qtyState.qtyUvLamp,
+                qtyState.qtyTouchPanel,
+                qtyState.qtyPbcBoard,
+                qtyState.qtySmsf1Cbc,
+                qtyState.qtySmsf10Sed
         );
     }
 
     private Map<String, Integer> createPartsQuantityMap() {
-        Map<String, Integer> map = new HashMap<>();
-        map.put("CBC Filter", currentQtyCBC);
-        map.put("Sediment Filter", currentQtySEDIMENT);
-        map.put("Aquatal Unit", currentQtyAquatal);
-        map.put("Inline Filter", currentQtyInlineFilter);
-        map.put("UV Lamp", currentQtyUvLamp);
-        map.put("Touch Panel", currentQtyTouchPanel);
-        map.put("PBC Board", currentQtyPbcBoard);
-        map.put("SMSF-1 Filter", currentQtySmsf1Cbc);
-        map.put("SMSF-10 Filter", currentQtySmsf10Sed);
-        map.put("1/4 Way Valve", currentQtyWayValve);
-        return map;
+        return qtyState.toMap();
     }
 
     public int getTotalSelectedItems() {
@@ -791,152 +771,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void updateQuantityValue(String key, boolean increment, TextView display) {
-        if (display == null || key == null) {
-            return;
-        }
-
-        switch (key) {
-            case "WAYVALVE":
-                if (increment) {
-                    currentQtyWayValve = ServiceRequestQuantityHandler.incrementQty(
-                            currentQtyWayValve,
-                            display
-                    );
-                } else {
-                    currentQtyWayValve = ServiceRequestQuantityHandler.decrementQty(
-                            currentQtyWayValve,
-                            display
-                    );
-                }
-                break;
-
-            case "CBC":
-                if (increment) {
-                    currentQtyCBC = ServiceRequestQuantityHandler.incrementQty(
-                            currentQtyCBC,
-                            display
-                    );
-                } else {
-                    currentQtyCBC = ServiceRequestQuantityHandler.decrementQty(
-                            currentQtyCBC,
-                            display
-                    );
-                }
-                break;
-
-            case "SEDIMENT":
-                if (increment) {
-                    currentQtySEDIMENT = ServiceRequestQuantityHandler.incrementQty(
-                            currentQtySEDIMENT,
-                            display
-                    );
-                } else {
-                    currentQtySEDIMENT = ServiceRequestQuantityHandler.decrementQty(
-                            currentQtySEDIMENT,
-                            display
-                    );
-                }
-                break;
-
-            case "AQUATAL":
-                if (increment) {
-                    currentQtyAquatal = ServiceRequestQuantityHandler.incrementQty(
-                            currentQtyAquatal,
-                            display
-                    );
-                } else {
-                    currentQtyAquatal = ServiceRequestQuantityHandler.decrementQty(
-                            currentQtyAquatal,
-                            display
-                    );
-                }
-                break;
-
-            case "INLINE":
-                if (increment) {
-                    currentQtyInlineFilter = ServiceRequestQuantityHandler.incrementQty(
-                            currentQtyInlineFilter,
-                            display
-                    );
-                } else {
-                    currentQtyInlineFilter = ServiceRequestQuantityHandler.decrementQty(
-                            currentQtyInlineFilter,
-                            display
-                    );
-                }
-                break;
-
-            case "UV":
-                if (increment) {
-                    currentQtyUvLamp = ServiceRequestQuantityHandler.incrementQty(
-                            currentQtyUvLamp,
-                            display
-                    );
-                } else {
-                    currentQtyUvLamp = ServiceRequestQuantityHandler.decrementQty(
-                            currentQtyUvLamp,
-                            display
-                    );
-                }
-                break;
-
-            case "TOUCH":
-                if (increment) {
-                    currentQtyTouchPanel = ServiceRequestQuantityHandler.incrementQty(
-                            currentQtyTouchPanel,
-                            display
-                    );
-                } else {
-                    currentQtyTouchPanel = ServiceRequestQuantityHandler.decrementQty(
-                            currentQtyTouchPanel,
-                            display
-                    );
-                }
-                break;
-
-            case "PBC":
-                if (increment) {
-                    currentQtyPbcBoard = ServiceRequestQuantityHandler.incrementQty(
-                            currentQtyPbcBoard,
-                            display
-                    );
-                } else {
-                    currentQtyPbcBoard = ServiceRequestQuantityHandler.decrementQty(
-                            currentQtyPbcBoard,
-                            display
-                    );
-                }
-                break;
-
-            case "SMSF1":
-                if (increment) {
-                    currentQtySmsf1Cbc = ServiceRequestQuantityHandler.incrementQty(
-                            currentQtySmsf1Cbc,
-                            display
-                    );
-                } else {
-                    currentQtySmsf1Cbc = ServiceRequestQuantityHandler.decrementQty(
-                            currentQtySmsf1Cbc,
-                            display
-                    );
-                }
-                break;
-
-            case "SMSF10":
-                if (increment) {
-                    currentQtySmsf10Sed = ServiceRequestQuantityHandler.incrementQty(
-                            currentQtySmsf10Sed,
-                            display
-                    );
-                } else {
-                    currentQtySmsf10Sed = ServiceRequestQuantityHandler.decrementQty(
-                            currentQtySmsf10Sed,
-                            display
-                    );
-                }
-                break;
-        }
-
+        qtyState.updateQuantity(key, increment, display);
         refreshTotal();
     }
 
@@ -1011,13 +846,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
                 currentStep = 3;
                 updateStepUI();
             } else if (step == 3) {
-                boolean noItemsSelected = (currentQtyCBC == 0 && currentQtySEDIMENT == 0 &&
-                        currentQtyAquatal == 0 && currentQtyInlineFilter == 0 &&
-                        currentQtyUvLamp == 0 && currentQtyTouchPanel == 0 &&
-                        currentQtyPbcBoard == 0 && currentQtySmsf1Cbc == 0 &&
-                        currentQtySmsf10Sed == 0 && currentQtyWayValve == 0);
-
-                if (noItemsSelected) {
+                if (qtyState.hasNoItemsSelected()) {
                     new AlertDialog.Builder(this)
                             .setTitle("No Items Selected")
                             .setMessage("Please select at least one item to proceed.")
@@ -1041,27 +870,27 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
     private void analyzeProblemAndSuggest(String problem) {
         ServiceRequestProblemAnalyzer.AnalysisResult res = ServiceRequestProblemAnalyzer.analyzeProblemText(problem);
-        currentQtyWayValve = res.qtyWayValve;
-        currentQtyCBC = res.qtyCbc;
-        currentQtySEDIMENT = res.qtySediment;
-        currentQtyAquatal = res.qtyAquatal;
-        currentQtyInlineFilter = res.qtyInline;
-        currentQtyUvLamp = res.qtyUvLamp;
-        currentQtyTouchPanel = res.qtyTouchPanel;
-        currentQtyPbcBoard = res.qtyPbcBoard;
-        currentQtySmsf1Cbc = res.qtySmsf1;
-        currentQtySmsf10Sed = res.qtySmsf10;
+        qtyState.qtyWayValve = res.qtyWayValve;
+        qtyState.qtyCbc = res.qtyCbc;
+        qtyState.qtySediment = res.qtySediment;
+        qtyState.qtyAquatal = res.qtyAquatal;
+        qtyState.qtyInlineFilter = res.qtyInline;
+        qtyState.qtyUvLamp = res.qtyUvLamp;
+        qtyState.qtyTouchPanel = res.qtyTouchPanel;
+        qtyState.qtyPbcBoard = res.qtyPbcBoard;
+        qtyState.qtySmsf1Cbc = res.qtySmsf1;
+        qtyState.qtySmsf10Sed = res.qtySmsf10;
 
-        updateQtyDisplay(R.id.qtyWayvalve2, currentQtyWayValve);
-        updateQtyDisplay(R.id.qtyCBC, currentQtyCBC);
-        updateQtyDisplay(R.id.qtySEDIMENT, currentQtySEDIMENT);
-        updateQtyDisplay(R.id.qtyAquatal, currentQtyAquatal);
-        updateQtyDisplay(R.id.qtyInlineFilter, currentQtyInlineFilter);
-        updateQtyDisplay(R.id.qtyUvLampLabel, currentQtyUvLamp);
-        updateQtyDisplay(R.id.qtyTouchPanel, currentQtyTouchPanel);
-        updateQtyDisplay(R.id.qtyPbcBoard, currentQtyPbcBoard);
-        updateQtyDisplay(R.id.qtySMSF1uCBC2, currentQtySmsf1Cbc);
-        updateQtyDisplay(R.id.qtySMSF10uSED2, currentQtySmsf10Sed);
+        updateQtyDisplay(R.id.qtyWayvalve2, qtyState.qtyWayValve);
+        updateQtyDisplay(R.id.qtyCBC, qtyState.qtyCbc);
+        updateQtyDisplay(R.id.qtySEDIMENT, qtyState.qtySediment);
+        updateQtyDisplay(R.id.qtyAquatal, qtyState.qtyAquatal);
+        updateQtyDisplay(R.id.qtyInlineFilter, qtyState.qtyInlineFilter);
+        updateQtyDisplay(R.id.qtyUvLampLabel, qtyState.qtyUvLamp);
+        updateQtyDisplay(R.id.qtyTouchPanel, qtyState.qtyTouchPanel);
+        updateQtyDisplay(R.id.qtyPbcBoard, qtyState.qtyPbcBoard);
+        updateQtyDisplay(R.id.qtySMSF1uCBC2, qtyState.qtySmsf1Cbc);
+        updateQtyDisplay(R.id.qtySMSF10uSED2, qtyState.qtySmsf10Sed);
 
         refreshTotal();
     }
