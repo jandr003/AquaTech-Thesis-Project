@@ -565,39 +565,11 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void showFAQs() {
-        new AlertDialog.Builder(this)
-                .setTitle("Quick Service Guide")
-                .setMessage("• Process: Fill info > Pick schedule > Select items > Choose payment.\n\n" +
-                        "• Office Hours: Service is only available from 8:00 AM to 5:00 PM.\n\n" +
-                        "• ID Upload: Attaching a valid ID helps us verify your request faster.\n\n" +
-                        "• Payment: For Bank Transfers, please upload your receipt for verification.")
-                .setPositiveButton("Got it", null)
-                .show();
+        ServiceRequestSupportHelper.showFAQs(this);
     }
 
     private void showHelpDialog() {
-        String[] options = {"Call Support", "Message Support", "FAQ Guide", "Our Office"};
-        new AlertDialog.Builder(this)
-                .setTitle("Support Center")
-                .setItems(options, (dialog, which) -> {
-                    if (which == 0) {
-                        Intent i = new Intent(Intent.ACTION_DIAL);
-                        i.setData(Uri.parse("tel:09171234567"));
-                        startActivity(i);
-                    } else if (which == 1) {
-                        Toast.makeText(this, "Support chat opening...", Toast.LENGTH_SHORT).show();
-                    } else if (which == 2) {
-                        showFAQs();
-                    } else if (which == 3) {
-                        new AlertDialog.Builder(this)
-                                .setTitle("Office")
-                                .setMessage("GF, Makati City, 1209 Metro Manila")
-                                .setPositiveButton("OK", null)
-                                .show();
-                    }
-                })
-                .setNegativeButton("Close", null)
-                .show();
+        ServiceRequestSupportHelper.showHelpDialog(this);
     }
 
     private void setupLaunchers() {
@@ -710,21 +682,8 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void showPreview(Uri uri) {
-        if (imgPreview != null) {
-            imgPreview.setVisibility(View.VISIBLE);
-        }
-
         View placeholder = findViewById(R.id.idPlaceholder);
-        if (placeholder != null) {
-            placeholder.setVisibility(View.GONE);
-        }
-
-        if (imgPreview != null && uri != null) {
-            Glide.with(this)
-                    .load(uri)
-                    .fitCenter()
-                    .into(imgPreview);
-        }
+        ServiceRequestPhotoHelper.showPreviewImage(this, uri, imgPreview, placeholder);
     }
 
     private void proceedToAnimation() {
