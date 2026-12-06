@@ -491,30 +491,19 @@ public class ServiceRequestActivity extends AppCompatActivity {
         }
 
         View btnUploadReceipt = findViewById(R.id.btnUploadReceipt);
-        if (btnUploadReceipt != null) {
-            btnUploadReceipt.setOnClickListener(v -> {
-                isUploadingReceipt = true;
-                showUploadDialog();
-            });
-        }
-
-        View.OnClickListener idUploadTrigger = v -> {
-            isUploadingReceipt = false;
-            showUploadDialog();
-        };
-
-        if (customerCard != null) {
-            customerCard.setOnClickListener(idUploadTrigger);
-        }
-
         View idPlaceholder = findViewById(R.id.idPlaceholder);
-        if (idPlaceholder != null) {
-            idPlaceholder.setOnClickListener(idUploadTrigger);
-        }
 
-        if (takePhotoOrUpload != null) {
-            takePhotoOrUpload.setOnClickListener(idUploadTrigger);
-        }
+        ServiceRequestCardClickListenerBinder.bindUploadTriggers(
+                this,
+                btnUploadReceipt,
+                customerCard,
+                idPlaceholder,
+                takePhotoOrUpload,
+                isReceipt -> {
+                    isUploadingReceipt = isReceipt;
+                    showUploadDialog();
+                }
+        );
 
         setupPurchaseTypeHandlers();
     }
