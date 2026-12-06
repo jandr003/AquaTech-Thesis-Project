@@ -27,13 +27,23 @@ public class ServiceRequestActiveRecordChecker {
                 if (snapshot.exists()) {
                     for (DataSnapshot ds : snapshot.getChildren()) {
                         String status = ds.child("status").getValue(String.class);
-                        if (!"Completed".equalsIgnoreCase(status) && !"Cancelled".equalsIgnoreCase(status)) {
-                            String ticketId = ds.child("ticketId").getValue(String.class);
-                            if (ticketId == null) {
-                                ticketId = ds.getKey();
+                        if (status != null) {
+                            if (status.equalsIgnoreCase("Open") ||
+                                    status.equalsIgnoreCase("Assigned") ||
+                                    status.equalsIgnoreCase("In Progress") ||
+                                    status.equalsIgnoreCase("Arrived") ||
+                                    status.equalsIgnoreCase("Ongoing") ||
+                                    status.equalsIgnoreCase("Pending") ||
+                                    status.equalsIgnoreCase("Submission") ||
+                                    status.equalsIgnoreCase("Submitted")) {
+
+                                String ticketId = ds.child("ticketId").getValue(String.class);
+                                if (ticketId == null) {
+                                    ticketId = ds.getKey();
+                                }
+                                listener.onCheckCompleted(true, ticketId);
+                                return;
                             }
-                            listener.onCheckCompleted(true, ticketId);
-                            return;
                         }
                     }
                 }
