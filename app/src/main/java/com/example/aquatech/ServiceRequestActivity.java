@@ -586,13 +586,13 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
         mapLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
             if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                String addr = result.getData().getStringExtra("ADDRESS");
-                if (addr != null && etCustomerAddress != null) {
-                    etCustomerAddress.setText(addr);
-                }
-
-                currentLat = result.getData().getDoubleExtra("LAT", 0);
-                currentLng = result.getData().getDoubleExtra("LNG", 0);
+                ServiceRequestLauncherSetup.parseMapResult(result.getData(), (address, latitude, longitude) -> {
+                    if (address != null && etCustomerAddress != null) {
+                        etCustomerAddress.setText(address);
+                    }
+                    currentLat = latitude;
+                    currentLng = longitude;
+                });
             }
         });
     }
