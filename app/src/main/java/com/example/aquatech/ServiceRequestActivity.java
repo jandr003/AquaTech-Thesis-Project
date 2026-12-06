@@ -93,8 +93,6 @@ public class ServiceRequestActivity extends AppCompatActivity {
     private boolean isUploadingReceipt = false;
     private Uri receiptUri;
 
-    private TextView qtyCBC, qtySEDIMENT, qtyAquatal, qtyInlineFilter, qtyUvLampLabel, qtyTouchPanel, qtyPbcBoard, qtySMSF1uCBC2, qtySMSF10uSED2, qtyWayvalve2;
-    private AppCompatButton incrementCBC, decrementCBC, incrementSEDIMENT, decrementSEDIMENT, incrementAquaTal, decrementAquatal, incrementInlineFilter, decrementInlineFilter, incrementUvLampLabel, decrementUvLampLabel, incrementTouchPanel, decrementTouchPanel, incrementPbcBoard, decrementPbcBoard, incrementSMSF1uCBC, decrementSMSF1uCBC1, incrementSMSF10uSED, decrementSMSF10uSED_1, incrementWayvalve, decrementWayvalve1;
     private AppCompatButton btnSubscription, btnOutright, btnOccular, btnBackNav;
     private TextView tvServiceFee;
 
@@ -902,70 +900,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void setupQuantityHandlers() {
-        qtyCBC = findViewById(R.id.qtyCBC);
-        incrementCBC = findViewById(R.id.incrementCBC);
-        decrementCBC = findViewById(R.id.decrementCBC);
-
-        qtySEDIMENT = findViewById(R.id.qtySEDIMENT);
-        incrementSEDIMENT = findViewById(R.id.incrementSEDIMENT);
-        decrementSEDIMENT = findViewById(R.id.decrementSEDIMENT);
-
-        qtyAquatal = findViewById(R.id.qtyAquatal);
-        incrementAquaTal = findViewById(R.id.incrementAquaTal);
-        decrementAquatal = findViewById(R.id.decrementAquatal);
-
-        qtyInlineFilter = findViewById(R.id.qtyInlineFilter);
-        incrementInlineFilter = findViewById(R.id.incrementInlineFilter);
-        decrementInlineFilter = findViewById(R.id.decrementInlineFilter);
-
-        qtyUvLampLabel = findViewById(R.id.qtyUvLampLabel);
-        incrementUvLampLabel = findViewById(R.id.incrementUvLampLabel);
-        decrementUvLampLabel = findViewById(R.id.decrementUvLampLabel);
-
-        qtyTouchPanel = findViewById(R.id.qtyTouchPanel);
-        incrementTouchPanel = findViewById(R.id.incrementTouchPanel);
-        decrementTouchPanel = findViewById(R.id.decrementTouchPanel);
-
-        qtyPbcBoard = findViewById(R.id.qtyPbcBoard);
-        incrementPbcBoard = findViewById(R.id.incrementPbcBoard);
-        decrementPbcBoard = findViewById(R.id.decrementPbcBoard);
-
-        qtySMSF1uCBC2 = findViewById(R.id.qtySMSF1uCBC2);
-        incrementSMSF1uCBC = findViewById(R.id.incrementSMSF1uCBC);
-        decrementSMSF1uCBC1 = findViewById(R.id.decrementSMSF1uCBC1);
-
-        qtySMSF10uSED2 = findViewById(R.id.qtySMSF10uSED2);
-        incrementSMSF10uSED = findViewById(R.id.incrementSMSF10uSED);
-        decrementSMSF10uSED_1 = findViewById(R.id.decrementSMSF10uSED_1);
-
-        qtyWayvalve2 = findViewById(R.id.qtyWayvalve2);
-        incrementWayvalve = findViewById(R.id.incrementWayvalve);
-        decrementWayvalve1 = findViewById(R.id.decrementWayvalve1);
-
-        bindQuantity(incrementWayvalve, decrementWayvalve1, qtyWayvalve2, "WAYVALVE");
-        bindQuantity(incrementCBC, decrementCBC, qtyCBC, "CBC");
-        bindQuantity(incrementSEDIMENT, decrementSEDIMENT, qtySEDIMENT, "SEDIMENT");
-        bindQuantity(incrementAquaTal, decrementAquatal, qtyAquatal, "AQUATAL");
-        bindQuantity(incrementInlineFilter, decrementInlineFilter, qtyInlineFilter, "INLINE");
-        bindQuantity(incrementUvLampLabel, decrementUvLampLabel, qtyUvLampLabel, "UV");
-        bindQuantity(incrementTouchPanel, decrementTouchPanel, qtyTouchPanel, "TOUCH");
-        bindQuantity(incrementPbcBoard, decrementPbcBoard, qtyPbcBoard, "PBC");
-        bindQuantity(incrementSMSF1uCBC, decrementSMSF1uCBC1, qtySMSF1uCBC2, "SMSF1");
-        bindQuantity(incrementSMSF10uSED, decrementSMSF10uSED_1, qtySMSF10uSED2, "SMSF10");
-    }
-
-    private void bindQuantity(AppCompatButton inc, AppCompatButton dec, TextView display, String key) {
-        if (inc != null) {
-            inc.setOnClickListener(v -> {
-                updateQuantityValue(key, true, display);
-            });
-        }
-
-        if (dec != null) {
-            dec.setOnClickListener(v -> {
-                updateQuantityValue(key, false, display);
-            });
-        }
+        ServiceRequestQuantityViewBinder.bindAllQuantityButtons(this, this::updateQuantityValue);
     }
 
     private void updateQuantityValue(String key, boolean increment, TextView display) {
@@ -1221,6 +1156,13 @@ public class ServiceRequestActivity extends AppCompatActivity {
         }
     }
 
+    private void updateQtyDisplay(int viewId, int val) {
+        TextView tv = findViewById(viewId);
+        if (tv != null) {
+            tv.setText(String.valueOf(val));
+        }
+    }
+
     private void analyzeProblemAndSuggest(String problem) {
         ServiceRequestProblemAnalyzer.AnalysisResult res = ServiceRequestProblemAnalyzer.analyzeProblemText(problem);
         currentQtyWayValve = res.qtyWayValve;
@@ -1234,45 +1176,16 @@ public class ServiceRequestActivity extends AppCompatActivity {
         currentQtySmsf1Cbc = res.qtySmsf1;
         currentQtySmsf10Sed = res.qtySmsf10;
 
-        if (qtyWayvalve2 != null) {
-            qtyWayvalve2.setText(String.valueOf(currentQtyWayValve));
-        }
-
-        if (qtyCBC != null) {
-            qtyCBC.setText(String.valueOf(currentQtyCBC));
-        }
-
-        if (qtySEDIMENT != null) {
-            qtySEDIMENT.setText(String.valueOf(currentQtySEDIMENT));
-        }
-
-        if (qtyAquatal != null) {
-            qtyAquatal.setText(String.valueOf(currentQtyAquatal));
-        }
-
-        if (qtyInlineFilter != null) {
-            qtyInlineFilter.setText(String.valueOf(currentQtyInlineFilter));
-        }
-
-        if (qtyUvLampLabel != null) {
-            qtyUvLampLabel.setText(String.valueOf(currentQtyUvLamp));
-        }
-
-        if (qtyTouchPanel != null) {
-            qtyTouchPanel.setText(String.valueOf(currentQtyTouchPanel));
-        }
-
-        if (qtyPbcBoard != null) {
-            qtyPbcBoard.setText(String.valueOf(currentQtyPbcBoard));
-        }
-
-        if (qtySMSF1uCBC2 != null) {
-            qtySMSF1uCBC2.setText(String.valueOf(currentQtySmsf1Cbc));
-        }
-
-        if (qtySMSF10uSED2 != null) {
-            qtySMSF10uSED2.setText(String.valueOf(currentQtySmsf10Sed));
-        }
+        updateQtyDisplay(R.id.qtyWayvalve2, currentQtyWayValve);
+        updateQtyDisplay(R.id.qtyCBC, currentQtyCBC);
+        updateQtyDisplay(R.id.qtySEDIMENT, currentQtySEDIMENT);
+        updateQtyDisplay(R.id.qtyAquatal, currentQtyAquatal);
+        updateQtyDisplay(R.id.qtyInlineFilter, currentQtyInlineFilter);
+        updateQtyDisplay(R.id.qtyUvLampLabel, currentQtyUvLamp);
+        updateQtyDisplay(R.id.qtyTouchPanel, currentQtyTouchPanel);
+        updateQtyDisplay(R.id.qtyPbcBoard, currentQtyPbcBoard);
+        updateQtyDisplay(R.id.qtySMSF1uCBC2, currentQtySmsf1Cbc);
+        updateQtyDisplay(R.id.qtySMSF10uSED2, currentQtySmsf10Sed);
 
         refreshTotal();
     }
