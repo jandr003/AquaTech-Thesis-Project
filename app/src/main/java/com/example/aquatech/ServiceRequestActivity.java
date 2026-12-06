@@ -164,12 +164,8 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void checkExistingRequestBeforeSubmission() {
-        if (mAuth == null) {
-            return;
-        }
-
-        String uid = mAuth.getUid();
-        if (uid == null) {
+        if (mAuth == null || mAuth.getUid() == null) {
+            handleSubmission();
             return;
         }
 
@@ -178,50 +174,26 @@ public class ServiceRequestActivity extends AppCompatActivity {
         pd.setCancelable(false);
         pd.show();
 
-        FirebaseDatabase.getInstance(DB_URL).getReference("ServiceRequests")
-                .orderByChild("userId").equalTo(uid)
-                .addListenerForSingleValueEvent(new ValueEventListener() {
-                    @Override
-                    public void onDataChange(@NonNull DataSnapshot snapshot) {
-                        try {
-                            pd.dismiss();
-                        } catch (Exception ignored) {}
+        ServiceRequestActiveRecordChecker.checkActiveRecords(
+                DB_URL,
+                mAuth.getUid(),
+                (hasActiveRecord, activeTicketId) -> {
+                    try {
+                        pd.dismiss();
+                    } catch (Exception ignored) {}
 
-                        boolean hasActiveRequest = false;
-                        for (DataSnapshot ds : snapshot.getChildren()) {
-                            String status = ds.child("status").getValue(String.class);
-                            if (status != null && (status.equalsIgnoreCase("Open") ||
-                                    status.equalsIgnoreCase("Assigned") ||
-                                    status.equalsIgnoreCase("In Progress") ||
-                                    status.equalsIgnoreCase("Arrived") ||
-                                    status.equalsIgnoreCase("Ongoing") ||
-                                    status.equalsIgnoreCase("Submission") ||
-                                    status.equalsIgnoreCase("Submitted"))) {
-                                hasActiveRequest = true;
-                                break;
-                            }
-                        }
-
-                        if (hasActiveRequest) {
-                            new AlertDialog.Builder(ServiceRequestActivity.this)
-                                    .setTitle("Request Already Exists")
-                                    .setMessage("You already have an active service request. Please wait for it to be completed or cancelled before making a new one.")
-                                    .setPositiveButton("OK", (dialog, which) -> finish())
-                                    .setCancelable(false)
-                                    .show();
-                        } else {
-                            handleSubmission();
-                        }
-                    }
-
-                    @Override
-                    public void onCancelled(@NonNull DatabaseError error) {
-                        try {
-                            pd.dismiss();
-                        } catch (Exception ignored) {}
+                    if (hasActiveRecord) {
+                        new AlertDialog.Builder(ServiceRequestActivity.this)
+                                .setTitle("Request Already Exists")
+                                .setMessage("You already have an active service request. Please wait for it to be completed or cancelled before making a new one.")
+                                .setPositiveButton("OK", (dialog, which) -> finish())
+                                .setCancelable(false)
+                                .show();
+                    } else {
                         handleSubmission();
                     }
-                });
+                }
+        );
     }
 
     private void handleSubmission() {
