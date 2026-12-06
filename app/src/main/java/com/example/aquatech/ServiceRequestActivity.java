@@ -1004,81 +1004,141 @@ public class ServiceRequestActivity extends AppCompatActivity {
         switch (key) {
             case "WAYVALVE":
                 if (increment) {
-                    currentQtyWayValve = ServiceRequestQuantityHandler.incrementQty(currentQtyWayValve, display);
+                    currentQtyWayValve = ServiceRequestQuantityHandler.increment(
+                            currentQtyWayValve,
+                            display
+                    );
                 } else {
-                    currentQtyWayValve = ServiceRequestQuantityHandler.decrementQty(currentQtyWayValve, display);
+                    currentQtyWayValve = ServiceRequestQuantityHandler.decrement(
+                            currentQtyWayValve,
+                            display
+                    );
                 }
                 break;
 
             case "CBC":
                 if (increment) {
-                    currentQtyCBC = ServiceRequestQuantityHandler.incrementQty(currentQtyCBC, display);
+                    currentQtyCBC = ServiceRequestQuantityHandler.increment(
+                            currentQtyCBC,
+                            display
+                    );
                 } else {
-                    currentQtyCBC = ServiceRequestQuantityHandler.decrementQty(currentQtyCBC, display);
+                    currentQtyCBC = ServiceRequestQuantityHandler.decrement(
+                            currentQtyCBC,
+                            display
+                    );
                 }
                 break;
 
             case "SEDIMENT":
                 if (increment) {
-                    currentQtySEDIMENT = ServiceRequestQuantityHandler.incrementQty(currentQtySEDIMENT, display);
+                    currentQtySEDIMENT = ServiceRequestQuantityHandler.increment(
+                            currentQtySEDIMENT,
+                            display
+                    );
                 } else {
-                    currentQtySEDIMENT = ServiceRequestQuantityHandler.decrementQty(currentQtySEDIMENT, display);
+                    currentQtySEDIMENT = ServiceRequestQuantityHandler.decrement(
+                            currentQtySEDIMENT,
+                            display
+                    );
                 }
                 break;
 
             case "AQUATAL":
                 if (increment) {
-                    currentQtyAquatal = ServiceRequestQuantityHandler.incrementQty(currentQtyAquatal, display);
+                    currentQtyAquatal = ServiceRequestQuantityHandler.increment(
+                            currentQtyAquatal,
+                            display
+                    );
                 } else {
-                    currentQtyAquatal = ServiceRequestQuantityHandler.decrementQty(currentQtyAquatal, display);
+                    currentQtyAquatal = ServiceRequestQuantityHandler.decrement(
+                            currentQtyAquatal,
+                            display
+                    );
                 }
                 break;
 
             case "INLINE":
                 if (increment) {
-                    currentQtyInlineFilter = ServiceRequestQuantityHandler.incrementQty(currentQtyInlineFilter, display);
+                    currentQtyInlineFilter = ServiceRequestQuantityHandler.increment(
+                            currentQtyInlineFilter,
+                            display
+                    );
                 } else {
-                    currentQtyInlineFilter = ServiceRequestQuantityHandler.decrementQty(currentQtyInlineFilter, display);
+                    currentQtyInlineFilter = ServiceRequestQuantityHandler.decrement(
+                            currentQtyInlineFilter,
+                            display
+                    );
                 }
                 break;
 
             case "UV":
                 if (increment) {
-                    currentQtyUvLamp = ServiceRequestQuantityHandler.incrementQty(currentQtyUvLamp, display);
+                    currentQtyUvLamp = ServiceRequestQuantityHandler.increment(
+                            currentQtyUvLamp,
+                            display
+                    );
                 } else {
-                    currentQtyUvLamp = ServiceRequestQuantityHandler.decrementQty(currentQtyUvLamp, display);
+                    currentQtyUvLamp = ServiceRequestQuantityHandler.decrement(
+                            currentQtyUvLamp,
+                            display
+                    );
                 }
                 break;
 
             case "TOUCH":
                 if (increment) {
-                    currentQtyTouchPanel = ServiceRequestQuantityHandler.incrementQty(currentQtyTouchPanel, display);
+                    currentQtyTouchPanel = ServiceRequestQuantityHandler.increment(
+                            currentQtyTouchPanel,
+                            display
+                    );
                 } else {
-                    currentQtyTouchPanel = ServiceRequestQuantityHandler.decrementQty(currentQtyTouchPanel, display);
+                    currentQtyTouchPanel = ServiceRequestQuantityHandler.decrement(
+                            currentQtyTouchPanel,
+                            display
+                    );
                 }
                 break;
 
             case "PBC":
                 if (increment) {
-                    currentQtyPbcBoard = ServiceRequestQuantityHandler.incrementQty(currentQtyPbcBoard, display);
+                    currentQtyPbcBoard = ServiceRequestQuantityHandler.increment(
+                            currentQtyPbcBoard,
+                            display
+                    );
                 } else {
-                    currentQtyPbcBoard = ServiceRequestQuantityHandler.decrementQty(currentQtyPbcBoard, display);
+                    currentQtyPbcBoard = ServiceRequestQuantityHandler.decrement(
+                            currentQtyPbcBoard,
+                            display
+                    );
                 }
                 break;
 
             case "SMSF1":
                 if (increment) {
-                    currentQtySmsf1Cbc = ServiceRequestQuantityHandler.incrementQty(currentQtySmsf1Cbc, display);
+                    currentQtySmsf1Cbc = ServiceRequestQuantityHandler.increment(
+                            currentQtySmsf1Cbc,
+                            display
+                    );
                 } else {
-                    currentQtySmsf1Cbc = ServiceRequestQuantityHandler.decrementQty(currentQtySmsf1Cbc, display);
+                    currentQtySmsf1Cbc = ServiceRequestQuantityHandler.decrement(
+                            currentQtySmsf1Cbc,
+                            display
+                    );
                 }
                 break;
 
             case "SMSF10":
                 if (increment) {
-                    currentQtySmsf10Sed = ServiceRequestQuantityHandler.incrementQty(currentQtySmsf10Sed, display);
+                    currentQtySmsf10Sed = ServiceRequestQuantityHandler.increment(
+                            currentQtySmsf10Sed,
+                            display
+                    );
                 } else {
-                    currentQtySmsf10Sed = ServiceRequestQuantityHandler.decrementQty(currentQtySmsf10Sed, display);
+                    currentQtySmsf10Sed = ServiceRequestQuantityHandler.decrement(
+                            currentQtySmsf10Sed,
+                            display
+                    );
                 }
                 break;
         }

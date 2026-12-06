@@ -4,19 +4,19 @@ import android.widget.TextView;
 
 public class ServiceRequestQuantityHandler {
 
-    public static int incrementQty(int currentQty, TextView tvDisplay) {
-        int newQty = Math.min(currentQty + 1, 99);
-        if (tvDisplay != null) {
-            tvDisplay.setText(String.valueOf(newQty));
+    public static int increment(int qty, TextView tv) {
+        int val = Math.min(qty + 1, 99);
+        if (tv != null) {
+            tv.setText(String.valueOf(val));
         }
-        return newQty;
+        return val;
     }
 
-    public static int decrementQty(int currentQty, TextView tvDisplay) {
-        int newQty = Math.max(currentQty - 1, 0);
-        if (tvDisplay != null) {
-            tvDisplay.setText(String.valueOf(newQty));
+    public static int decrement(int qty, TextView tv) {
+        int val = Math.max(qty - 1, 0);
+        if (tv != null) {
+            tv.setText(String.valueOf(val));
         }
-        return newQty;
+        return val;
     }
 }
