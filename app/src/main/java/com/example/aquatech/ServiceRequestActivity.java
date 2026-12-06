@@ -993,34 +993,83 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
         switch (key) {
             case "WAYVALVE":
-                currentQtyWayValve = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtyWayValve, display) : ServiceRequestQuantityHandler.decrementQty(currentQtyWayValve, display);
+                if (increment) {
+                    currentQtyWayValve = ServiceRequestQuantityHandler.incrementQty(currentQtyWayValve, display);
+                } else {
+                    currentQtyWayValve = ServiceRequestQuantityHandler.decrementQty(currentQtyWayValve, display);
+                }
                 break;
+
             case "CBC":
-                currentQtyCBC = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtyCBC, display) : ServiceRequestQuantityHandler.decrementQty(currentQtyCBC, display);
+                if (increment) {
+                    currentQtyCBC = ServiceRequestQuantityHandler.incrementQty(currentQtyCBC, display);
+                } else {
+                    currentQtyCBC = ServiceRequestQuantityHandler.decrementQty(currentQtyCBC, display);
+                }
                 break;
+
             case "SEDIMENT":
-                currentQtySEDIMENT = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtySEDIMENT, display) : ServiceRequestQuantityHandler.decrementQty(currentQtySEDIMENT, display);
+                if (increment) {
+                    currentQtySEDIMENT = ServiceRequestQuantityHandler.incrementQty(currentQtySEDIMENT, display);
+                } else {
+                    currentQtySEDIMENT = ServiceRequestQuantityHandler.decrementQty(currentQtySEDIMENT, display);
+                }
                 break;
+
             case "AQUATAL":
-                currentQtyAquatal = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtyAquatal, display) : ServiceRequestQuantityHandler.decrementQty(currentQtyAquatal, display);
+                if (increment) {
+                    currentQtyAquatal = ServiceRequestQuantityHandler.incrementQty(currentQtyAquatal, display);
+                } else {
+                    currentQtyAquatal = ServiceRequestQuantityHandler.decrementQty(currentQtyAquatal, display);
+                }
                 break;
+
             case "INLINE":
-                currentQtyInlineFilter = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtyInlineFilter, display) : ServiceRequestQuantityHandler.decrementQty(currentQtyInlineFilter, display);
+                if (increment) {
+                    currentQtyInlineFilter = ServiceRequestQuantityHandler.incrementQty(currentQtyInlineFilter, display);
+                } else {
+                    currentQtyInlineFilter = ServiceRequestQuantityHandler.decrementQty(currentQtyInlineFilter, display);
+                }
                 break;
+
             case "UV":
-                currentQtyUvLamp = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtyUvLamp, display) : ServiceRequestQuantityHandler.decrementQty(currentQtyUvLamp, display);
+                if (increment) {
+                    currentQtyUvLamp = ServiceRequestQuantityHandler.incrementQty(currentQtyUvLamp, display);
+                } else {
+                    currentQtyUvLamp = ServiceRequestQuantityHandler.decrementQty(currentQtyUvLamp, display);
+                }
                 break;
+
             case "TOUCH":
-                currentQtyTouchPanel = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtyTouchPanel, display) : ServiceRequestQuantityHandler.decrementQty(currentQtyTouchPanel, display);
+                if (increment) {
+                    currentQtyTouchPanel = ServiceRequestQuantityHandler.incrementQty(currentQtyTouchPanel, display);
+                } else {
+                    currentQtyTouchPanel = ServiceRequestQuantityHandler.decrementQty(currentQtyTouchPanel, display);
+                }
                 break;
+
             case "PBC":
-                currentQtyPbcBoard = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtyPbcBoard, display) : ServiceRequestQuantityHandler.decrementQty(currentQtyPbcBoard, display);
+                if (increment) {
+                    currentQtyPbcBoard = ServiceRequestQuantityHandler.incrementQty(currentQtyPbcBoard, display);
+                } else {
+                    currentQtyPbcBoard = ServiceRequestQuantityHandler.decrementQty(currentQtyPbcBoard, display);
+                }
                 break;
+
             case "SMSF1":
-                currentQtySmsf1Cbc = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtySmsf1Cbc, display) : ServiceRequestQuantityHandler.decrementQty(currentQtySmsf1Cbc, display);
+                if (increment) {
+                    currentQtySmsf1Cbc = ServiceRequestQuantityHandler.incrementQty(currentQtySmsf1Cbc, display);
+                } else {
+                    currentQtySmsf1Cbc = ServiceRequestQuantityHandler.decrementQty(currentQtySmsf1Cbc, display);
+                }
                 break;
+
             case "SMSF10":
-                currentQtySmsf10Sed = increment ? ServiceRequestQuantityHandler.incrementQty(currentQtySmsf10Sed, display) : ServiceRequestQuantityHandler.decrementQty(currentQtySmsf10Sed, display);
+                if (increment) {
+                    currentQtySmsf10Sed = ServiceRequestQuantityHandler.incrementQty(currentQtySmsf10Sed, display);
+                } else {
+                    currentQtySmsf10Sed = ServiceRequestQuantityHandler.decrementQty(currentQtySmsf10Sed, display);
+                }
                 break;
         }
 
