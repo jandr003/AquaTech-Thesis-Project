@@ -984,11 +984,15 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
     private void bindQuantity(AppCompatButton inc, AppCompatButton dec, TextView display, String key) {
         if (inc != null) {
-            inc.setOnClickListener(v -> updateQuantityValue(key, true, display));
+            inc.setOnClickListener(v -> {
+                updateQuantityValue(key, true, display);
+            });
         }
 
         if (dec != null) {
-            dec.setOnClickListener(v -> updateQuantityValue(key, false, display));
+            dec.setOnClickListener(v -> {
+                updateQuantityValue(key, false, display);
+            });
         }
     }
 
