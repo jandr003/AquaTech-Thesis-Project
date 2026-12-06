@@ -1004,12 +1004,12 @@ public class ServiceRequestActivity extends AppCompatActivity {
         switch (key) {
             case "WAYVALVE":
                 if (increment) {
-                    currentQtyWayValve = ServiceRequestQuantityHandler.increment(
+                    currentQtyWayValve = ServiceRequestQuantityHandler.incrementQty(
                             currentQtyWayValve,
                             display
                     );
                 } else {
-                    currentQtyWayValve = ServiceRequestQuantityHandler.decrement(
+                    currentQtyWayValve = ServiceRequestQuantityHandler.decrementQty(
                             currentQtyWayValve,
                             display
                     );
@@ -1018,12 +1018,12 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
             case "CBC":
                 if (increment) {
-                    currentQtyCBC = ServiceRequestQuantityHandler.increment(
+                    currentQtyCBC = ServiceRequestQuantityHandler.incrementQty(
                             currentQtyCBC,
                             display
                     );
                 } else {
-                    currentQtyCBC = ServiceRequestQuantityHandler.decrement(
+                    currentQtyCBC = ServiceRequestQuantityHandler.decrementQty(
                             currentQtyCBC,
                             display
                     );
@@ -1032,12 +1032,12 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
             case "SEDIMENT":
                 if (increment) {
-                    currentQtySEDIMENT = ServiceRequestQuantityHandler.increment(
+                    currentQtySEDIMENT = ServiceRequestQuantityHandler.incrementQty(
                             currentQtySEDIMENT,
                             display
                     );
                 } else {
-                    currentQtySEDIMENT = ServiceRequestQuantityHandler.decrement(
+                    currentQtySEDIMENT = ServiceRequestQuantityHandler.decrementQty(
                             currentQtySEDIMENT,
                             display
                     );
@@ -1046,12 +1046,12 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
             case "AQUATAL":
                 if (increment) {
-                    currentQtyAquatal = ServiceRequestQuantityHandler.increment(
+                    currentQtyAquatal = ServiceRequestQuantityHandler.incrementQty(
                             currentQtyAquatal,
                             display
                     );
                 } else {
-                    currentQtyAquatal = ServiceRequestQuantityHandler.decrement(
+                    currentQtyAquatal = ServiceRequestQuantityHandler.decrementQty(
                             currentQtyAquatal,
                             display
                     );
@@ -1060,12 +1060,12 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
             case "INLINE":
                 if (increment) {
-                    currentQtyInlineFilter = ServiceRequestQuantityHandler.increment(
+                    currentQtyInlineFilter = ServiceRequestQuantityHandler.incrementQty(
                             currentQtyInlineFilter,
                             display
                     );
                 } else {
-                    currentQtyInlineFilter = ServiceRequestQuantityHandler.decrement(
+                    currentQtyInlineFilter = ServiceRequestQuantityHandler.decrementQty(
                             currentQtyInlineFilter,
                             display
                     );
@@ -1074,12 +1074,12 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
             case "UV":
                 if (increment) {
-                    currentQtyUvLamp = ServiceRequestQuantityHandler.increment(
+                    currentQtyUvLamp = ServiceRequestQuantityHandler.incrementQty(
                             currentQtyUvLamp,
                             display
                     );
                 } else {
-                    currentQtyUvLamp = ServiceRequestQuantityHandler.decrement(
+                    currentQtyUvLamp = ServiceRequestQuantityHandler.decrementQty(
                             currentQtyUvLamp,
                             display
                     );
@@ -1088,12 +1088,12 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
             case "TOUCH":
                 if (increment) {
-                    currentQtyTouchPanel = ServiceRequestQuantityHandler.increment(
+                    currentQtyTouchPanel = ServiceRequestQuantityHandler.incrementQty(
                             currentQtyTouchPanel,
                             display
                     );
                 } else {
-                    currentQtyTouchPanel = ServiceRequestQuantityHandler.decrement(
+                    currentQtyTouchPanel = ServiceRequestQuantityHandler.decrementQty(
                             currentQtyTouchPanel,
                             display
                     );
@@ -1102,12 +1102,12 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
             case "PBC":
                 if (increment) {
-                    currentQtyPbcBoard = ServiceRequestQuantityHandler.increment(
+                    currentQtyPbcBoard = ServiceRequestQuantityHandler.incrementQty(
                             currentQtyPbcBoard,
                             display
                     );
                 } else {
-                    currentQtyPbcBoard = ServiceRequestQuantityHandler.decrement(
+                    currentQtyPbcBoard = ServiceRequestQuantityHandler.decrementQty(
                             currentQtyPbcBoard,
                             display
                     );
@@ -1116,12 +1116,12 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
             case "SMSF1":
                 if (increment) {
-                    currentQtySmsf1Cbc = ServiceRequestQuantityHandler.increment(
+                    currentQtySmsf1Cbc = ServiceRequestQuantityHandler.incrementQty(
                             currentQtySmsf1Cbc,
                             display
                     );
                 } else {
-                    currentQtySmsf1Cbc = ServiceRequestQuantityHandler.decrement(
+                    currentQtySmsf1Cbc = ServiceRequestQuantityHandler.decrementQty(
                             currentQtySmsf1Cbc,
                             display
                     );
@@ -1130,12 +1130,12 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
             case "SMSF10":
                 if (increment) {
-                    currentQtySmsf10Sed = ServiceRequestQuantityHandler.increment(
+                    currentQtySmsf10Sed = ServiceRequestQuantityHandler.incrementQty(
                             currentQtySmsf10Sed,
                             display
                     );
                 } else {
-                    currentQtySmsf10Sed = ServiceRequestQuantityHandler.decrement(
+                    currentQtySmsf10Sed = ServiceRequestQuantityHandler.decrementQty(
                             currentQtySmsf10Sed,
                             display
                     );
