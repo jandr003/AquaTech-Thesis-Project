@@ -680,58 +680,27 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void proceedToAnimation() {
-        Intent intent = new Intent(this, WaterDropFillAnimationActivity.class);
-        String generatedTicketId = ServiceRequestTicketManager.generateTicketId();
-        intent.putExtra("TICKET_ID", generatedTicketId);
+        String cName = tvCustomerNameValue != null ? tvCustomerNameValue.getText().toString() : "";
+        String cNum = etCustomerNumber != null ? etCustomerNumber.getText().toString() : "";
+        String cAddr = etCustomerAddress != null ? etCustomerAddress.getText().toString().trim() : "";
+        String cRef = etCustomerRef != null ? etCustomerRef.getText().toString() : "";
+        String cDate = displayDate != null ? displayDate.getText().toString() : "";
+        String sTime = startTimeText != null ? startTimeText.getText().toString() : "";
+        String eTime = endTimeText != null ? endTimeText.getText().toString() : "";
+        String rem = remarksInput != null ? remarksInput.getText().toString() : "";
 
-        if (tvCustomerNameValue != null) {
-            intent.putExtra("CUSTOMER_NAME", tvCustomerNameValue.getText().toString());
-        }
-
-        if (etCustomerNumber != null) {
-            intent.putExtra("CONTACT_NUMBER", etCustomerNumber.getText().toString());
-        }
-
-        intent.putExtra("ADMIN_WILL_SCHEDULE", adminWillSchedule);
-
-        if (etCustomerAddress != null) {
-            String finalAddr = etCustomerAddress.getText().toString().trim();
-            intent.putExtra("ADDRESS", finalAddr);
-
+        if (etCustomerAddress != null && !cAddr.isEmpty() && mAuth != null && mAuth.getCurrentUser() != null) {
             CheckBox cbSaveAddress = findViewById(R.id.cbSaveAddressToProfile);
-            if (cbSaveAddress != null && cbSaveAddress.isChecked() && !finalAddr.isEmpty() && mAuth != null && mAuth.getCurrentUser() != null) {
+            if (cbSaveAddress != null && cbSaveAddress.isChecked()) {
                 FirebaseDatabase.getInstance(DB_URL).getReference("Users")
                         .child(mAuth.getCurrentUser().getUid())
                         .child("address")
-                        .setValue(finalAddr);
+                        .setValue(cAddr);
             }
-        }
-
-        if (etCustomerRef != null) {
-            intent.putExtra("REF_NO", etCustomerRef.getText().toString());
-        }
-
-        if (displayDate != null) {
-            intent.putExtra("DATE", displayDate.getText().toString());
-        }
-
-        if (startTimeText != null) {
-            intent.putExtra("START_TIME", startTimeText.getText().toString());
-        }
-
-        if (endTimeText != null) {
-            intent.putExtra("END_TIME", endTimeText.getText().toString());
-        }
-
-        if (remarksInput != null) {
-            intent.putExtra("REMARKS", remarksInput.getText().toString());
         }
 
         int itemsTotal = calculateTotalAmount();
         int serviceFee = 0;
-        intent.putExtra("TOTAL_AMOUNT", (double) (itemsTotal + serviceFee));
-        intent.putExtra("SERVICE_FEE", (double) serviceFee);
-        intent.putExtra("SELECTED_PARTS_SUMMARY", getSelectedPartsSummaryText());
 
         String method = "COD";
         if (rbGCash != null && rbGCash.isChecked()) {
@@ -742,42 +711,20 @@ public class ServiceRequestActivity extends AppCompatActivity {
             method = "Bank Transfer";
         }
 
-        intent.putExtra("PAYMENT_METHOD", method);
-        if (method.equals("Bank Transfer")) {
-            if (bankSpinner != null && bankSpinner.getSelectedItem() != null) {
-                intent.putExtra("BANK_NAME", bankSpinner.getSelectedItem().toString());
-            }
+        String bName = (method.equals("Bank Transfer") && bankSpinner != null && bankSpinner.getSelectedItem() != null)
+                ? bankSpinner.getSelectedItem().toString() : "";
+        String bRef = (method.equals("Bank Transfer") && etBankRef != null)
+                ? etBankRef.getText().toString() : "";
 
-            if (etBankRef != null) {
-                intent.putExtra("BANK_REF", etBankRef.getText().toString());
-            }
-
-            if (receiptUri != null) {
-                intent.putExtra("RECEIPT_URI", receiptUri.toString());
-            }
-        }
-
-        intent.putExtra("UNIT_MODEL", unitModel);
-        intent.putExtra("LATITUDE", currentLat);
-        intent.putExtra("LONGITUDE", currentLng);
-
-        if (photoUri != null) {
-            intent.putExtra("SELECTED_ID_URI", photoUri.toString());
-            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
-        }
-
-        intent.putExtra("QTY_CBC", currentQtyCBC);
-        intent.putExtra("QTY_SEDIMENT", currentQtySEDIMENT);
-        intent.putExtra("QTY_AQUATAL", currentQtyAquatal);
-        intent.putExtra("QTY_INLINE", currentQtyInlineFilter);
-        intent.putExtra("QTY_UV_LAMP", currentQtyUvLamp);
-        intent.putExtra("QTY_TOUCH_PANEL", currentQtyTouchPanel);
-        intent.putExtra("QTY_PBC_BOARD", currentQtyPbcBoard);
-        intent.putExtra("QTY_SMSF_1_CBC", currentQtySmsf1Cbc);
-        intent.putExtra("QTY_SMSF_10_SED", currentQtySmsf10Sed);
-        intent.putExtra("QTY_WAY_VALVE", currentQtyWayValve);
-
-        startActivity(intent);
+        ServiceRequestFormSubmitter.submitRequest(
+                this,
+                cName, cNum, adminWillSchedule, cAddr, cRef, cDate, sTime, eTime, rem,
+                itemsTotal, serviceFee, method, bName, bRef, receiptUri, unitModel,
+                currentLat, currentLng, photoUri,
+                currentQtyCBC, currentQtySEDIMENT, currentQtyAquatal, currentQtyInlineFilter,
+                currentQtyUvLamp, currentQtyTouchPanel, currentQtyPbcBoard, currentQtySmsf1Cbc,
+                currentQtySmsf10Sed, currentQtyWayValve
+        );
         finish();
     }
 
