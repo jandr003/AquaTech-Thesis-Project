@@ -304,53 +304,56 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void initializeViews() {
-        exitIcon = findViewById(R.id.ExitIcon);
+        ServiceRequestViewsBinder.ViewHolder vh = ServiceRequestViewsBinder.bindViews(this);
+
+        exitIcon = vh.exitIcon;
+        tvCustomerNameValue = vh.tvCustomerNameValue;
+        etCustomerRef = vh.etCustomerRef;
+        etCustomerNumber = vh.etCustomerNumber;
+        etCustomerAddress = vh.etCustomerAddress;
+        displayDate = vh.displayDate;
+        buttonSubmit = vh.buttonSubmit;
+        imgPreview = vh.imgPreview;
+        takePhotoOrUpload = vh.takePhotoOrUpload;
+        customerCard = vh.customerCard;
+        remarksInput = vh.remarksInput;
+        startTimeText = vh.startTimeText;
+        endTimeText = vh.endTimeText;
+        purchaseTypeDropdown = vh.purchaseTypeDropdown;
+
+        btnNeedHelp = vh.btnNeedHelp;
+        rbCOD = vh.rbCOD;
+        rbGCash = vh.rbGCash;
+        rbMaya = vh.rbMaya;
+        rbBank = vh.rbBank;
+
+        cardGCash = vh.cardGCash;
+        cardMaya = vh.cardMaya;
+        cardBank = vh.cardBank;
+        cardCOD = vh.cardCOD;
+
+        tvPaymentTotal = vh.tvPaymentTotal;
+        tvServiceFee = vh.tvServiceFee;
+
+        bankDetailsContainer = vh.bankDetailsContainer;
+        tvBankAmount = vh.tvBankAmount;
+        tvBankAccNum = vh.tvBankAccNum;
+        etBankRef = vh.etBankRef;
+        imgReceiptPreview = vh.imgReceiptPreview;
+        bankSpinner = vh.bankSpinner;
+
+        btnSubscription = vh.btnSubscription;
+        btnOutright = vh.btnOutright;
+        btnOccular = vh.btnOccular;
+        btnBackNav = vh.btnBackNav;
+
         if (exitIcon != null) {
-            exitIcon.setOnClickListener(v -> {
-                finish();
-            });
+            exitIcon.setOnClickListener(v -> finish());
         }
 
-        tvCustomerNameValue = findViewById(R.id.tvCustomerNameValue);
-        etCustomerRef = findViewById(R.id.etCustomerRef);
-        etCustomerNumber = findViewById(R.id.etCustomerNumber);
-        etCustomerAddress = findViewById(R.id.etCustomerAddress);
-        displayDate = findViewById(R.id.displayDate);
-        buttonSubmit = findViewById(R.id.buttonSubmit);
-        imgPreview = findViewById(R.id.imgPreview);
-        takePhotoOrUpload = findViewById(R.id.takePhotoOrUpload);
-        customerCard = findViewById(R.id.customerCard);
-        remarksInput = findViewById(R.id.remarksInput);
-        startTimeText = findViewById(R.id.startTimeText);
-        endTimeText = findViewById(R.id.endTimeText);
-        purchaseTypeDropdown = findViewById(R.id.purchaseTypeDropdown);
-
-        btnNeedHelp = findViewById(R.id.btnNeedHelp);
         if (btnNeedHelp != null) {
-            btnNeedHelp.setOnClickListener(v -> {
-                ServiceRequestSupportHelper.showHelpDialog(this);
-            });
+            btnNeedHelp.setOnClickListener(v -> ServiceRequestSupportHelper.showHelpDialog(this));
         }
-
-        rbCOD = findViewById(R.id.rbCOD);
-        rbGCash = findViewById(R.id.rbGCash);
-        rbMaya = findViewById(R.id.rbMaya);
-        rbBank = findViewById(R.id.rbBank);
-
-        cardGCash = findViewById(R.id.cardGCash);
-        cardMaya = findViewById(R.id.cardMaya);
-        cardBank = findViewById(R.id.cardBank);
-        cardCOD = findViewById(R.id.cardCOD);
-
-        tvPaymentTotal = findViewById(R.id.tvPaymentTotal);
-        tvServiceFee = findViewById(R.id.tvServiceFee);
-
-        bankDetailsContainer = findViewById(R.id.bankDetailsContainer);
-        tvBankAmount = findViewById(R.id.tvBankAmount);
-        tvBankAccNum = findViewById(R.id.tvBankAccNum);
-        etBankRef = findViewById(R.id.etBankRef);
-        imgReceiptPreview = findViewById(R.id.imgReceiptPreview);
-        bankSpinner = findViewById(R.id.bankSpinner);
 
         if (bankSpinner != null) {
             ServiceRequestViewsInitializer.setupBankSpinner(this, bankSpinner);
@@ -366,15 +369,8 @@ public class ServiceRequestActivity extends AppCompatActivity {
             });
         }
 
-        btnSubscription = findViewById(R.id.btnSubscription);
-        btnOutright = findViewById(R.id.btnOutright);
-        btnOccular = findViewById(R.id.btnOccular);
-        btnBackNav = findViewById(R.id.btnBackNav);
-
         if (btnBackNav != null) {
-            btnBackNav.setOnClickListener(v -> {
-                handleBackNavigation();
-            });
+            btnBackNav.setOnClickListener(v -> handleBackNavigation());
         }
 
         View pen1 = findViewById(R.id.EditPen1);
