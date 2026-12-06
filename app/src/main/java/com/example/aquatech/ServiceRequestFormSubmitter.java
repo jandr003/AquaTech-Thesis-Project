@@ -19,6 +19,7 @@ public class ServiceRequestFormSubmitter {
             String remarks,
             int itemsTotal,
             int serviceFee,
+            String selectedPartsSummary,
             String paymentMethod,
             String bankName,
             String bankRef,
@@ -56,6 +57,7 @@ public class ServiceRequestFormSubmitter {
         intent.putExtra("REMARKS", remarks);
         intent.putExtra("TOTAL_AMOUNT", (double) (itemsTotal + serviceFee));
         intent.putExtra("SERVICE_FEE", (double) serviceFee);
+        intent.putExtra("SELECTED_PARTS_SUMMARY", selectedPartsSummary);
         intent.putExtra("PAYMENT_METHOD", paymentMethod);
         intent.putExtra("BANK_NAME", bankName);
         intent.putExtra("BANK_REF", bankRef);

@@ -719,7 +719,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
         ServiceRequestFormSubmitter.submitRequest(
                 this,
                 cName, cNum, adminWillSchedule, cAddr, cRef, cDate, sTime, eTime, rem,
-                itemsTotal, serviceFee, method, bName, bRef, receiptUri, unitModel,
+                itemsTotal, serviceFee, getSelectedPartsSummaryText(), method, bName, bRef, receiptUri, unitModel,
                 currentLat, currentLng, photoUri,
                 currentQtyCBC, currentQtySEDIMENT, currentQtyAquatal, currentQtyInlineFilter,
                 currentQtyUvLamp, currentQtyTouchPanel, currentQtyPbcBoard, currentQtySmsf1Cbc,
