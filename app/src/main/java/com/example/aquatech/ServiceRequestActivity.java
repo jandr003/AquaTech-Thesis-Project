@@ -615,31 +615,35 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void showUploadDialog() {
-        String[] options = {"Take a Photo (Camera)", "Choose from Gallery", "Select from Files"};
-        new AlertDialog.Builder(this)
-                .setTitle("Select Image Source")
-                .setItems(options, (d, w) -> {
-                    if (w == 0) {
-                        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
-                            openCamera();
-                        } else {
-                            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.CAMERA}, 100);
-                        }
-                    } else if (w == 1) {
-                        if (galleryLauncher != null) {
-                            galleryLauncher.launch(new PickVisualMediaRequest.Builder()
-                                    .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
-                                    .build());
-                        }
-                    } else {
-                        Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
-                        intent.addCategory(Intent.CATEGORY_OPENABLE);
-                        intent.setType("image/*");
-                        if (fileLauncher != null) {
-                            fileLauncher.launch(intent);
-                        }
-                    }
-                }).show();
+        ServiceRequestImageSourceDialog.showSourceDialog(this, new ServiceRequestImageSourceDialog.OnImageSourceSelectedListener() {
+            @Override
+            public void onCameraSelected() {
+                if (ContextCompat.checkSelfPermission(ServiceRequestActivity.this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+                    openCamera();
+                } else {
+                    ActivityCompat.requestPermissions(ServiceRequestActivity.this, new String[]{Manifest.permission.CAMERA}, 100);
+                }
+            }
+
+            @Override
+            public void onGallerySelected() {
+                if (galleryLauncher != null) {
+                    galleryLauncher.launch(new PickVisualMediaRequest.Builder()
+                            .setMediaType(ActivityResultContracts.PickVisualMedia.ImageOnly.INSTANCE)
+                            .build());
+                }
+            }
+
+            @Override
+            public void onFileSelected() {
+                Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
+                intent.addCategory(Intent.CATEGORY_OPENABLE);
+                intent.setType("image/*");
+                if (fileLauncher != null) {
+                    fileLauncher.launch(intent);
+                }
+            }
+        });
     }
 
     private void openCamera() {
