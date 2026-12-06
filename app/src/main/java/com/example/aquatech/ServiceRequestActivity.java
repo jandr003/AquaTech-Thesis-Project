@@ -1509,8 +1509,6 @@ public class ServiceRequestActivity extends AppCompatActivity {
             refreshTotal();
         }
 
-        if (btnBackNav != null) {
-            btnBackNav.setVisibility(currentStep > 1 ? View.VISIBLE : View.GONE);
-        }
+        ServiceRequestNavigationManager.updateBackButtonVisibility(btnBackNav, currentStep);
     }
 }
