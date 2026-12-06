@@ -197,25 +197,37 @@ public class ServiceRequestActivity extends AppCompatActivity {
     private void handleSubmission() {
         String inputAddress = etCustomerAddress != null ? etCustomerAddress.getText().toString().trim() : "";
         String inputMobile = etCustomerNumber != null ? etCustomerNumber.getText().toString().trim() : "";
+        String sTime = startTimeText != null ? startTimeText.getText().toString() : "";
+        String eTime = endTimeText != null ? endTimeText.getText().toString() : "";
 
-        if (!adminWillSchedule) {
-            validateAndColorTime();
-            String sTime = startTimeText != null ? startTimeText.getText().toString() : "";
-            String eTime = endTimeText != null ? endTimeText.getText().toString() : "";
+        ServiceRequestFormValidator.validateForm(
+                this,
+                adminWillSchedule,
+                inputAddress,
+                inputMobile,
+                sTime,
+                eTime,
+                new ServiceRequestFormValidator.OnValidationResultListener() {
+                    @Override
+                    public void onValidationSuccess() {
+                        geocodeAndProceed(inputAddress);
+                    }
 
-            if (sTime.equals("---") || eTime.equals("---") || isOutsideOfficeHours(sTime) || isOutsideOfficeHours(eTime)) {
-                showTimeWarning();
-                return;
-            }
-        }
+                    @Override
+                    public void onValidationFailed(String errorMessage, int targetStep) {
+                        Toast.makeText(ServiceRequestActivity.this, errorMessage, Toast.LENGTH_SHORT).show();
+                        if (targetStep == 3) {
+                            showTimeWarning();
+                        } else {
+                            currentStep = targetStep;
+                            updateStepUI();
+                        }
+                    }
+                }
+        );
+    }
 
-        if (inputAddress.isEmpty() || inputMobile.isEmpty()) {
-            Toast.makeText(this, "Please ensure all contact details are complete.", Toast.LENGTH_SHORT).show();
-            currentStep = 1;
-            updateStepUI();
-            return;
-        }
-
+    private void geocodeAndProceed(String inputAddress) {
         Toast.makeText(this, "Optimizing service coordinates...", Toast.LENGTH_SHORT).show();
 
         new Thread(() -> {
