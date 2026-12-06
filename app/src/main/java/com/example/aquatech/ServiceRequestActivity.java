@@ -348,11 +348,15 @@ public class ServiceRequestActivity extends AppCompatActivity {
         btnBackNav = vh.btnBackNav;
 
         if (exitIcon != null) {
-            exitIcon.setOnClickListener(v -> finish());
+            exitIcon.setOnClickListener(v -> {
+                finish();
+            });
         }
 
         if (btnNeedHelp != null) {
-            btnNeedHelp.setOnClickListener(v -> ServiceRequestSupportHelper.showHelpDialog(this));
+            btnNeedHelp.setOnClickListener(v -> {
+                ServiceRequestSupportHelper.showHelpDialog(this);
+            });
         }
 
         if (bankSpinner != null) {
@@ -370,7 +374,9 @@ public class ServiceRequestActivity extends AppCompatActivity {
         }
 
         if (btnBackNav != null) {
-            btnBackNav.setOnClickListener(v -> handleBackNavigation());
+            btnBackNav.setOnClickListener(v -> {
+                handleBackNavigation();
+            });
         }
 
         View pen1 = findViewById(R.id.EditPen1);
