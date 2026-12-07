@@ -28,8 +28,8 @@ public class ServiceRequestSupportHelper {
                         showFAQs(context);
                     } else if (which == 3) {
                         new AlertDialog.Builder(context)
-                                .setTitle("Office")
-                                .setMessage("GF, Makati City, 1209 Metro Manila")
+                                .setTitle("Office Headquarters")
+                                .setMessage("Aqua SmartGuard Corp.\nGF, Makati City, 1209 Metro Manila\nPhone: +63 917 123 4567")
                                 .setPositiveButton("OK", null)
                                 .show();
                     }
