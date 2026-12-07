@@ -125,12 +125,6 @@ public class ServiceRequestActivity extends AppCompatActivity {
         updateStepUI();
     }
 
-    private void requestLocationPermission() {
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            ActivityCompat.requestPermissions(this, new String[]{Manifest.permission.ACCESS_FINE_LOCATION}, 101);
-        }
-    }
-
     private void checkExistingRequestBeforeSubmission() {
         if (mAuth == null || mAuth.getUid() == null) {
             handleSubmission();
