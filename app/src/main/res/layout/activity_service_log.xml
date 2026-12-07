@@ -228,7 +228,7 @@
                 android:fontFamily="@font/poppins"
                 android:letterSpacing="0.05"
                 android:text="ORDERED SERVICE PARTS"
-                android:textColor="#2196F3"
+                android:textColor="#333333"
                 android:textSize="11.5sp"
                 android:textStyle="bold" />
 
