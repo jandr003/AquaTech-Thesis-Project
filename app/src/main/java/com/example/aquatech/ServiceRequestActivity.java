@@ -488,19 +488,52 @@ public class ServiceRequestActivity extends AppCompatActivity {
             method = "Bank Transfer";
         }
 
-        String bName = (method.equals("Bank Transfer") && vh.bankSpinner != null && vh.bankSpinner.getSelectedItem() != null)
-                ? vh.bankSpinner.getSelectedItem().toString() : "";
-        String bRef = (method.equals("Bank Transfer") && vh.etBankRef != null)
-                ? vh.etBankRef.getText().toString() : "";
+        String bName = "";
+        if ("Bank Transfer".equals(method)) {
+            if (vh.bankSpinner != null && vh.bankSpinner.getSelectedItem() != null) {
+                bName = vh.bankSpinner.getSelectedItem().toString();
+            }
+        }
+
+        String bRef = "";
+        if ("Bank Transfer".equals(method)) {
+            if (vh.etBankRef != null) {
+                bRef = vh.etBankRef.getText().toString();
+            }
+        }
 
         ServiceRequestFormSubmitter.submitRequest(
                 this,
-                cName, cNum, adminWillSchedule, cAddr, cRef, cDate, sTime, eTime, rem,
-                itemsTotal, serviceFee, ServiceRequestItemCalculator.buildPartsSummary(qtyState.toMap()), method, bName, bRef, receiptUri, unitModel,
-                currentLat, currentLng, photoUri,
-                qtyState.qtyCbc, qtyState.qtySediment, qtyState.qtyAquatal, qtyState.qtyInlineFilter,
-                qtyState.qtyUvLamp, qtyState.qtyTouchPanel, qtyState.qtyPbcBoard, qtyState.qtySmsf1Cbc,
-                qtyState.qtySmsf10Sed, qtyState.qtyWayValve
+                cName,
+                cNum,
+                adminWillSchedule,
+                cAddr,
+                cRef,
+                cDate,
+                sTime,
+                eTime,
+                rem,
+                itemsTotal,
+                serviceFee,
+                ServiceRequestItemCalculator.buildPartsSummary(qtyState.toMap()),
+                method,
+                bName,
+                bRef,
+                receiptUri,
+                unitModel,
+                currentLat,
+                currentLng,
+                photoUri,
+                qtyState.qtyCbc,
+                qtyState.qtySediment,
+                qtyState.qtyAquatal,
+                qtyState.qtyInlineFilter,
+                qtyState.qtyUvLamp,
+                qtyState.qtyTouchPanel,
+                qtyState.qtyPbcBoard,
+                qtyState.qtySmsf1Cbc,
+                qtyState.qtySmsf10Sed,
+                qtyState.qtyWayValve
         );
         finish();
     }
