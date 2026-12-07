@@ -1,7 +1,6 @@
 package com.example.aquatech;
 
 import android.view.View;
-import android.widget.RadioButton;
 
 import com.google.android.material.card.MaterialCardView;
 
@@ -16,10 +15,6 @@ public class ServiceRequestPaymentClickListenerBinder {
             MaterialCardView cardMaya,
             MaterialCardView cardBank,
             MaterialCardView cardCOD,
-            RadioButton rbGCash,
-            RadioButton rbMaya,
-            RadioButton rbBank,
-            RadioButton rbCOD,
             OnPaymentMethodSelectedListener listener
     ) {
         if (listener == null) {

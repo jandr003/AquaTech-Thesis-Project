@@ -95,7 +95,6 @@ public class ServiceRequestUiClickBinder {
 
         ServiceRequestPaymentClickListenerBinder.bindPaymentCardListeners(
                 vh.cardGCash, vh.cardMaya, vh.cardBank, vh.cardCOD,
-                vh.rbGCash, vh.rbMaya, vh.rbBank, vh.rbCOD,
                 callback::onPaymentSelected
         );
 
