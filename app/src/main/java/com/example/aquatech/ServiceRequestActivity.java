@@ -234,38 +234,23 @@ public class ServiceRequestActivity extends AppCompatActivity {
         );
     }
 
-    private boolean isOutsideOfficeHours(String timeStr) {
-        return ServiceRequestTimeValidator.isOutsideOfficeHours(timeStr);
-    }
-
-    private void validateAndColorTime() {
+    private void showTimeWarning() {
+        View sUnderline = findViewById(R.id.startTimeUnderline);
+        TextView serviceTimeLabel = findViewById(R.id.serviceTimeLabel);
         String sTime = startTimeText != null ? startTimeText.getText().toString() : "";
         String eTime = endTimeText != null ? endTimeText.getText().toString() : "";
 
-        boolean sInvalid = isOutsideOfficeHours(sTime);
-        boolean eInvalid = isOutsideOfficeHours(eTime);
-
-        View sUnderline = findViewById(R.id.startTimeUnderline);
-        TextView serviceTimeLabel = findViewById(R.id.serviceTimeLabel);
-
         ServiceRequestTimeColorizer.applyTimeColors(
                 adminWillSchedule,
-                sInvalid,
-                eInvalid,
+                ServiceRequestTimeValidator.isOutsideOfficeHours(sTime),
+                ServiceRequestTimeValidator.isOutsideOfficeHours(eTime),
                 startTimeText,
                 endTimeText,
                 sUnderline,
                 serviceTimeLabel
         );
-    }
 
-    private void showTimeWarning() {
-        validateAndColorTime();
-        new AlertDialog.Builder(this)
-                .setTitle("Preferred Schedule Conflict")
-                .setMessage("Our onsite services are strictly available from 8:00 AM to 5:00 PM, Monday to Saturday. Please select a time within these operating hours.")
-                .setPositiveButton("OK", null)
-                .show();
+        ServiceRequestDialogHelper.showTimeWarningDialog(this, null);
     }
 
     private void initializeViews() {
@@ -375,7 +360,15 @@ public class ServiceRequestActivity extends AppCompatActivity {
                     if (endTimeText != null) {
                         endTimeText.setText(endTime);
                     }
-                    validateAndColorTime();
+                    ServiceRequestTimeColorizer.applyTimeColors(
+                            adminWillSchedule,
+                            ServiceRequestTimeValidator.isOutsideOfficeHours(startTime),
+                            ServiceRequestTimeValidator.isOutsideOfficeHours(endTime),
+                            startTimeText,
+                            endTimeText,
+                            findViewById(R.id.startTimeUnderline),
+                            findViewById(R.id.serviceTimeLabel)
+                    );
                 });
             });
         }
@@ -480,18 +473,8 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void showReceiptPreview(Uri uri) {
-        if (imgReceiptPreview != null) {
-            imgReceiptPreview.setVisibility(View.VISIBLE);
-        }
-
         View receiptPlaceholder = findViewById(R.id.receiptPlaceholder);
-        if (receiptPlaceholder != null) {
-            receiptPlaceholder.setVisibility(View.GONE);
-        }
-
-        if (imgReceiptPreview != null && uri != null) {
-            Glide.with(this).load(uri).centerCrop().into(imgReceiptPreview);
-        }
+        ServiceRequestPhotoHelper.showReceiptPreviewImage(this, uri, imgReceiptPreview, receiptPlaceholder);
     }
 
     private void showUploadDialog() {
@@ -746,7 +729,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
                 String start = startTimeText != null ? startTimeText.getText().toString() : "";
                 String end = endTimeText != null ? endTimeText.getText().toString() : "";
 
-                if (isOutsideOfficeHours(start) || isOutsideOfficeHours(end)) {
+                if (ServiceRequestTimeValidator.isOutsideOfficeHours(start) || ServiceRequestTimeValidator.isOutsideOfficeHours(end)) {
                     showTimeWarning();
                     return;
                 }
