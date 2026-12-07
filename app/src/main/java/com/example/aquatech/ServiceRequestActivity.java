@@ -290,54 +290,80 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void setupLaunchers() {
-        cameraLauncher = registerForActivityResult(new ActivityResultContracts.TakePicture(), result -> {
-            ServiceRequestLauncherManager.handleCameraResult(result, photoUri, isUploadingReceipt, (uri, isReceipt) -> {
-                if (isReceipt) {
-                    showReceiptPreview(uri);
-                } else {
-                    showPreview(uri);
+        cameraLauncher = registerForActivityResult(
+                new ActivityResultContracts.TakePicture(),
+                result -> {
+                    ServiceRequestLauncherManager.handleCameraResult(
+                            result,
+                            photoUri,
+                            isUploadingReceipt,
+                            (uri, isReceipt) -> {
+                                if (isReceipt) {
+                                    showReceiptPreview(uri);
+                                } else {
+                                    showPreview(uri);
+                                }
+                            }
+                    );
                 }
-            });
-        });
+        );
 
-        galleryLauncher = registerForActivityResult(new ActivityResultContracts.PickVisualMedia(), uri -> {
-            ServiceRequestLauncherManager.handleGalleryResult(uri, isUploadingReceipt, (u, isReceipt) -> {
-                if (isReceipt) {
-                    receiptUri = u;
-                    showReceiptPreview(u);
-                } else {
-                    photoUri = u;
-                    showPreview(u);
+        galleryLauncher = registerForActivityResult(
+                new ActivityResultContracts.PickVisualMedia(),
+                uri -> {
+                    ServiceRequestLauncherManager.handleGalleryResult(
+                            uri,
+                            isUploadingReceipt,
+                            (u, isReceipt) -> {
+                                if (isReceipt) {
+                                    receiptUri = u;
+                                    showReceiptPreview(u);
+                                } else {
+                                    photoUri = u;
+                                    showPreview(u);
+                                }
+                            }
+                    );
                 }
-            });
-        });
+        );
 
-        fileLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
-            if (result.getResultCode() == Activity.RESULT_OK && result.getData() != null) {
-                Uri uri = result.getData().getData();
-                if (uri != null) {
-                    if (isUploadingReceipt) {
-                        receiptUri = uri;
-                        showReceiptPreview(uri);
-                    } else {
-                        photoUri = uri;
-                        showPreview(uri);
+        fileLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    boolean isOk = result.getResultCode() == Activity.RESULT_OK && result.getData() != null;
+                    if (isOk) {
+                        Uri uri = result.getData().getData();
+                        if (uri != null) {
+                            if (isUploadingReceipt) {
+                                receiptUri = uri;
+                                showReceiptPreview(uri);
+                            } else {
+                                photoUri = uri;
+                                showPreview(uri);
+                            }
+                        }
                     }
                 }
-            }
-        });
+        );
 
-        mapLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
-            if (result.getResultCode() == RESULT_OK && result.getData() != null) {
-                ServiceRequestLauncherSetup.parseMapResult(result.getData(), (address, latitude, longitude) -> {
-                    if (address != null && vh.etCustomerAddress != null) {
-                        vh.etCustomerAddress.setText(address);
+        mapLauncher = registerForActivityResult(
+                new ActivityResultContracts.StartActivityForResult(),
+                result -> {
+                    boolean isOk = result.getResultCode() == RESULT_OK && result.getData() != null;
+                    if (isOk) {
+                        ServiceRequestLauncherSetup.parseMapResult(
+                                result.getData(),
+                                (address, latitude, longitude) -> {
+                                    if (address != null && vh.etCustomerAddress != null) {
+                                        vh.etCustomerAddress.setText(address);
+                                    }
+                                    currentLat = latitude;
+                                    currentLng = longitude;
+                                }
+                        );
                     }
-                    currentLat = latitude;
-                    currentLng = longitude;
-                });
-            }
-        });
+                }
+        );
     }
 
     private void showReceiptPreview(Uri uri) {
