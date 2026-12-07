@@ -235,111 +235,51 @@ public class ServiceRequestActivity extends AppCompatActivity {
     private void initializeViews() {
         vh = ServiceRequestViewsBinder.bindViews(this);
 
-        if (vh.exitIcon != null) {
-            vh.exitIcon.setOnClickListener(v -> {
-                finish();
-            });
-        }
-
-        if (vh.btnNeedHelp != null) {
-            vh.btnNeedHelp.setOnClickListener(v -> {
-                ServiceRequestSupportHelper.showHelpDialog(this);
-            });
-        }
-
-        if (vh.bankSpinner != null) {
-            ServiceRequestViewsInitializer.setupBankSpinner(this, vh.bankSpinner);
-            vh.bankSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-                @Override
-                public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                    String selectedBank = parent.getItemAtPosition(position).toString();
-                    ServiceRequestPaymentHandler.updateBankAccNum(vh.tvBankAccNum, selectedBank);
-                }
-
-                @Override
-                public void onNothingSelected(AdapterView<?> parent) {}
-            });
-        }
-
-        if (vh.btnBackNav != null) {
-            vh.btnBackNav.setOnClickListener(v -> {
-                handleBackNavigation();
-            });
-        }
-
-        View pen1 = findViewById(R.id.EditPen1);
-        View pen2 = findViewById(R.id.EditPen2);
-
-        ServiceRequestPenClickListenerBinder.bindEditPenListeners(
+        ServiceRequestUiClickBinder.bindAllUiEvents(
                 this,
-                pen1,
-                pen2,
-                vh.etCustomerNumber,
-                () -> {
-                    Intent intent = new Intent(this, MapPickerActivity.class);
-                    if (mapLauncher != null) {
-                        mapLauncher.launch(intent);
+                getSupportFragmentManager(),
+                vh,
+                adminWillSchedule,
+                new ServiceRequestUiClickBinder.OnUiActionCallback() {
+                    @Override
+                    public void onFinishActivity() {
+                        finish();
+                    }
+
+                    @Override
+                    public void onBackNavClicked() {
+                        handleBackNavigation();
+                    }
+
+                    @Override
+                    public void onOpenMapPicker() {
+                        Intent intent = new Intent(ServiceRequestActivity.this, MapPickerActivity.class);
+                        if (mapLauncher != null) {
+                            mapLauncher.launch(intent);
+                        }
+                    }
+
+                    @Override
+                    public void onTimeUpdated(String start, String end) {}
+
+                    @Override
+                    public void onPaymentSelected(String method) {
+                        ServiceRequestPaymentSelector.selectPaymentMethod(
+                                method,
+                                vh.rbCOD, vh.rbGCash, vh.rbMaya, vh.rbBank,
+                                vh.cardCOD, vh.cardGCash, vh.cardMaya, vh.cardBank,
+                                vh.bankDetailsContainer
+                        );
+                        refreshTotal();
+                    }
+
+                    @Override
+                    public void onUploadTriggered(boolean isReceipt) {
+                        isUploadingReceipt = isReceipt;
+                        showUploadDialog();
                     }
                 }
         );
-
-        if (vh.purchaseTypeDropdown != null) {
-            ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.purchase_type_options, android.R.layout.simple_spinner_item);
-            vh.purchaseTypeDropdown.setAdapter(adapter);
-        }
-
-        View timeArrow = findViewById(R.id.startTimeArrow);
-        ServiceRequestUiInitializer.setupTimePickerTrigger(
-                getSupportFragmentManager(),
-                timeArrow,
-                vh.startTimeText,
-                vh.endTimeText,
-                (startTime, endTime) -> {
-                    View sUnderline = findViewById(R.id.startTimeUnderline);
-                    TextView serviceTimeLabel = findViewById(R.id.serviceTimeLabel);
-
-                    ServiceRequestTimeColorizer.applyTimeColors(
-                            adminWillSchedule,
-                            ServiceRequestTimeValidator.isOutsideOfficeHours(startTime),
-                            ServiceRequestTimeValidator.isOutsideOfficeHours(endTime),
-                            vh.startTimeText,
-                            vh.endTimeText,
-                            sUnderline,
-                            serviceTimeLabel
-                    );
-                }
-        );
-
-        ServiceRequestPaymentClickListenerBinder.bindPaymentCardListeners(
-                vh.cardGCash, vh.cardMaya, vh.cardBank, vh.cardCOD,
-                vh.rbGCash, vh.rbMaya, vh.rbBank, vh.rbCOD,
-                method -> {
-                    ServiceRequestPaymentSelector.selectPaymentMethod(
-                            method,
-                            vh.rbCOD, vh.rbGCash, vh.rbMaya, vh.rbBank,
-                            vh.cardCOD, vh.cardGCash, vh.cardMaya, vh.cardBank,
-                            vh.bankDetailsContainer
-                    );
-                    refreshTotal();
-                }
-        );
-
-        View btnUploadReceipt = findViewById(R.id.btnUploadReceipt);
-        View idPlaceholder = findViewById(R.id.idPlaceholder);
-
-        ServiceRequestCardClickListenerBinder.bindUploadTriggers(
-                this,
-                btnUploadReceipt,
-                vh.customerCard,
-                idPlaceholder,
-                vh.takePhotoOrUpload,
-                isReceipt -> {
-                    isUploadingReceipt = isReceipt;
-                    showUploadDialog();
-                }
-        );
-
-        setupPurchaseTypeHandlers();
     }
 
     private void handleBackNavigation() {
@@ -347,15 +287,6 @@ public class ServiceRequestActivity extends AppCompatActivity {
             currentStep--;
             updateStepUI();
         }
-    }
-
-    private void setupPurchaseTypeHandlers() {
-        ServiceRequestPurchaseTypeHandler.setupPurchaseTypeButtons(
-                vh.btnSubscription,
-                vh.btnOutright,
-                vh.btnOccular,
-                selectedType -> {}
-        );
     }
 
     private void setupLaunchers() {
