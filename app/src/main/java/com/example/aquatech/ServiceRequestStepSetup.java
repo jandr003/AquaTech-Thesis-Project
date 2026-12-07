@@ -21,29 +21,75 @@ public class ServiceRequestStepSetup {
         if (currentStep > 1) {
             setCheckmark(tv1, c1, lb1, activeColor, activeTextColor);
         } else {
-            setActiveOrInactive(tv1, c1, lb1, "1", currentStep == 1, activeColor, inactiveColor, activeTextColor, inactiveTextColor);
+            setActiveOrInactive(
+                    tv1,
+                    c1,
+                    lb1,
+                    "1",
+                    currentStep == 1,
+                    activeColor,
+                    inactiveColor,
+                    activeTextColor,
+                    inactiveTextColor
+            );
         }
 
         if (currentStep > 2) {
             setCheckmark(tv2, c2, lb2, activeColor, activeTextColor);
         } else {
-            setActiveOrInactive(tv2, c2, lb2, "2", currentStep == 2, activeColor, inactiveColor, activeTextColor, inactiveTextColor);
+            setActiveOrInactive(
+                    tv2,
+                    c2,
+                    lb2,
+                    "2",
+                    currentStep == 2,
+                    activeColor,
+                    inactiveColor,
+                    activeTextColor,
+                    inactiveTextColor
+            );
         }
 
         if (currentStep > 3) {
             setCheckmark(tv3, c3, lb3, activeColor, activeTextColor);
         } else {
-            setActiveOrInactive(tv3, c3, lb3, "3", currentStep == 3, activeColor, inactiveColor, activeTextColor, inactiveTextColor);
+            setActiveOrInactive(
+                    tv3,
+                    c3,
+                    lb3,
+                    "3",
+                    currentStep == 3,
+                    activeColor,
+                    inactiveColor,
+                    activeTextColor,
+                    inactiveTextColor
+            );
         }
 
         if (currentStep > 4) {
             setCheckmark(tv4, c4, lb4, activeColor, activeTextColor);
         } else {
-            setActiveOrInactive(tv4, c4, lb4, "4", currentStep == 4, activeColor, inactiveColor, activeTextColor, inactiveTextColor);
+            setActiveOrInactive(
+                    tv4,
+                    c4,
+                    lb4,
+                    "4",
+                    currentStep == 4,
+                    activeColor,
+                    inactiveColor,
+                    activeTextColor,
+                    inactiveTextColor
+            );
         }
     }
 
-    private static void setCheckmark(TextView tv, View card, TextView label, int activeColor, int activeTextColor) {
+    private static void setCheckmark(
+            TextView tv,
+            View card,
+            TextView label,
+            int activeColor,
+            int activeTextColor
+    ) {
         if (tv != null) {
             tv.setText("✓");
             tv.setTextColor(Color.WHITE);
@@ -58,18 +104,40 @@ public class ServiceRequestStepSetup {
         }
     }
 
-    private static void setActiveOrInactive(TextView tv, View card, TextView label, String numberStr, boolean isActive, int activeColor, int inactiveColor, int activeTextColor, int inactiveTextColor) {
+    private static void setActiveOrInactive(
+            TextView tv,
+            View card,
+            TextView label,
+            String numberStr,
+            boolean isActive,
+            int activeColor,
+            int inactiveColor,
+            int activeTextColor,
+            int inactiveTextColor
+    ) {
         if (tv != null) {
             tv.setText(numberStr);
-            tv.setTextColor(isActive ? Color.WHITE : inactiveTextColor);
+            if (isActive) {
+                tv.setTextColor(Color.WHITE);
+            } else {
+                tv.setTextColor(inactiveTextColor);
+            }
         }
 
         if (card != null) {
-            card.setBackgroundColor(isActive ? activeColor : inactiveColor);
+            if (isActive) {
+                card.setBackgroundColor(activeColor);
+            } else {
+                card.setBackgroundColor(inactiveColor);
+            }
         }
 
         if (label != null) {
-            label.setTextColor(isActive ? activeTextColor : inactiveTextColor);
+            if (isActive) {
+                label.setTextColor(activeTextColor);
+            } else {
+                label.setTextColor(inactiveTextColor);
+            }
         }
     }
 }
