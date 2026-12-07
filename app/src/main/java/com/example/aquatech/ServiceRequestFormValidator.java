@@ -1,6 +1,5 @@
 package com.example.aquatech;
 
-import android.content.Context;
 import android.text.TextUtils;
 
 public class ServiceRequestFormValidator {
@@ -11,7 +10,6 @@ public class ServiceRequestFormValidator {
     }
 
     public static void validateForm(
-            Context context,
             boolean adminWillSchedule,
             String address,
             String mobile,

@@ -162,7 +162,6 @@ public class ServiceRequestActivity extends AppCompatActivity {
         String eTime = vh.endTimeText != null ? vh.endTimeText.getText().toString() : "";
 
         ServiceRequestFormValidator.validateForm(
-                this,
                 adminWillSchedule,
                 inputAddress,
                 inputMobile,
