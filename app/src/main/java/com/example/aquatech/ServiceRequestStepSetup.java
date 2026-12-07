@@ -18,28 +18,24 @@ public class ServiceRequestStepSetup {
         int activeTextColor = Color.parseColor("#2196F3");
         int inactiveTextColor = Color.parseColor("#94A3B8");
 
-        // Step 1 Check & Active Status
         if (currentStep > 1) {
             setCheckmark(tv1, c1, lb1, activeColor, activeTextColor);
         } else {
             setActiveOrInactive(tv1, c1, lb1, "1", currentStep == 1, activeColor, inactiveColor, activeTextColor, inactiveTextColor);
         }
 
-        // Step 2 Check & Active Status
         if (currentStep > 2) {
             setCheckmark(tv2, c2, lb2, activeColor, activeTextColor);
         } else {
             setActiveOrInactive(tv2, c2, lb2, "2", currentStep == 2, activeColor, inactiveColor, activeTextColor, inactiveTextColor);
         }
 
-        // Step 3 Check & Active Status
         if (currentStep > 3) {
             setCheckmark(tv3, c3, lb3, activeColor, activeTextColor);
         } else {
             setActiveOrInactive(tv3, c3, lb3, "3", currentStep == 3, activeColor, inactiveColor, activeTextColor, inactiveTextColor);
         }
 
-        // Step 4 Check & Active Status
         if (currentStep > 4) {
             setCheckmark(tv4, c4, lb4, activeColor, activeTextColor);
         } else {
