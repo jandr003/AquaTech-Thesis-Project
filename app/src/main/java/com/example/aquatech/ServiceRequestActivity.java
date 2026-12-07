@@ -351,27 +351,26 @@ public class ServiceRequestActivity extends AppCompatActivity {
         }
 
         View timeArrow = findViewById(R.id.startTimeArrow);
-        if (timeArrow != null) {
-            timeArrow.setOnClickListener(v -> {
-                AquaTimePickerDialog.showStart(getSupportFragmentManager(), (startTime, endTime) -> {
-                    if (startTimeText != null) {
-                        startTimeText.setText(startTime);
-                    }
-                    if (endTimeText != null) {
-                        endTimeText.setText(endTime);
-                    }
+        ServiceRequestUiInitializer.setupTimePickerTrigger(
+                getSupportFragmentManager(),
+                timeArrow,
+                startTimeText,
+                endTimeText,
+                (startTime, endTime) -> {
+                    View sUnderline = findViewById(R.id.startTimeUnderline);
+                    TextView serviceTimeLabel = findViewById(R.id.serviceTimeLabel);
+
                     ServiceRequestTimeColorizer.applyTimeColors(
                             adminWillSchedule,
                             ServiceRequestTimeValidator.isOutsideOfficeHours(startTime),
                             ServiceRequestTimeValidator.isOutsideOfficeHours(endTime),
                             startTimeText,
                             endTimeText,
-                            findViewById(R.id.startTimeUnderline),
-                            findViewById(R.id.serviceTimeLabel)
+                            sUnderline,
+                            serviceTimeLabel
                     );
-                });
-            });
-        }
+                }
+        );
 
         ServiceRequestPaymentClickListenerBinder.bindPaymentCardListeners(
                 cardGCash, cardMaya, cardBank, cardCOD,
