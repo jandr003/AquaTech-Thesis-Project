@@ -546,7 +546,7 @@ public class CustomerDashboardActivity extends AppCompatActivity {
         View navCustRequest = findViewById(R.id.navCustRequest);
         if (navCustRequest != null) {
             navCustRequest.setOnClickListener(v -> {
-                startActivity(new Intent(this, TrackServiceActivity.class));
+                startActivity(new Intent(this, ServiceLogActivity.class));
             });
         }
     }
