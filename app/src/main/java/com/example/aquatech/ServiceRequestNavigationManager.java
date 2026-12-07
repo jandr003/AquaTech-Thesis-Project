@@ -14,7 +14,11 @@ public class ServiceRequestNavigationManager {
 
     public static void updateBackButtonVisibility(View btnBackNav, int currentStep) {
         if (btnBackNav != null) {
-            btnBackNav.setVisibility(currentStep > 1 ? View.VISIBLE : View.GONE);
+            if (currentStep > 1) {
+                btnBackNav.setVisibility(View.VISIBLE);
+            } else {
+                btnBackNav.setVisibility(View.GONE);
+            }
         }
     }
 }
