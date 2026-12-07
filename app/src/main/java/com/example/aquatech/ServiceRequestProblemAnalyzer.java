@@ -1,5 +1,8 @@
 package com.example.aquatech;
 
+import android.app.Activity;
+import android.widget.TextView;
+
 import java.util.Locale;
 
 public class ServiceRequestProblemAnalyzer {
@@ -63,6 +66,31 @@ public class ServiceRequestProblemAnalyzer {
         }
 
         return result;
+    }
+
+    public static void updateAllQtyDisplays(Activity activity, AnalysisResult res) {
+        if (activity == null || res == null) {
+            return;
+        }
+
+        int[] ids = {
+                R.id.qtyWayvalve2, R.id.qtyCBC, R.id.qtySEDIMENT,
+                R.id.qtyAquatal, R.id.qtyInlineFilter, R.id.qtyUvLampLabel,
+                R.id.qtyTouchPanel, R.id.qtyPbcBoard, R.id.qtySMSF1uCBC2, R.id.qtySMSF10uSED2
+        };
+
+        int[] values = {
+                res.qtyWayValve, res.qtyCbc, res.qtySediment,
+                res.qtyAquatal, res.qtyInline, res.qtyUvLamp,
+                res.qtyTouchPanel, res.qtyPbcBoard, res.qtySmsf1, res.qtySmsf10
+        };
+
+        for (int i = 0; i < ids.length; i++) {
+            TextView tv = activity.findViewById(ids[i]);
+            if (tv != null) {
+                tv.setText(String.valueOf(values[i]));
+            }
+        }
     }
 
     private static boolean match(String text, String... keywords) {

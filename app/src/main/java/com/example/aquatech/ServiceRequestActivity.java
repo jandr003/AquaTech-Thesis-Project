@@ -752,13 +752,6 @@ public class ServiceRequestActivity extends AppCompatActivity {
         });
     }
 
-    private void updateQtyDisplay(int viewId, int val) {
-        TextView tv = findViewById(viewId);
-        if (tv != null) {
-            tv.setText(String.valueOf(val));
-        }
-    }
-
     private void analyzeProblemAndSuggest(String problem) {
         ServiceRequestProblemAnalyzer.AnalysisResult res = ServiceRequestProblemAnalyzer.analyzeProblemText(problem);
         qtyState.qtyWayValve = res.qtyWayValve;
@@ -772,17 +765,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
         qtyState.qtySmsf1Cbc = res.qtySmsf1;
         qtyState.qtySmsf10Sed = res.qtySmsf10;
 
-        updateQtyDisplay(R.id.qtyWayvalve2, qtyState.qtyWayValve);
-        updateQtyDisplay(R.id.qtyCBC, qtyState.qtyCbc);
-        updateQtyDisplay(R.id.qtySEDIMENT, qtyState.qtySediment);
-        updateQtyDisplay(R.id.qtyAquatal, qtyState.qtyAquatal);
-        updateQtyDisplay(R.id.qtyInlineFilter, qtyState.qtyInlineFilter);
-        updateQtyDisplay(R.id.qtyUvLampLabel, qtyState.qtyUvLamp);
-        updateQtyDisplay(R.id.qtyTouchPanel, qtyState.qtyTouchPanel);
-        updateQtyDisplay(R.id.qtyPbcBoard, qtyState.qtyPbcBoard);
-        updateQtyDisplay(R.id.qtySMSF1uCBC2, qtyState.qtySmsf1Cbc);
-        updateQtyDisplay(R.id.qtySMSF10uSED2, qtyState.qtySmsf10Sed);
-
+        ServiceRequestProblemAnalyzer.updateAllQtyDisplays(this, res);
         refreshTotal();
     }
 
