@@ -10,8 +10,14 @@ public class ServiceRequestPaymentSelector {
 
     public static void selectPaymentMethod(
             String selectedMethod,
-            RadioButton rbCOD, RadioButton rbGCash, RadioButton rbMaya, RadioButton rbBank,
-            MaterialCardView cardCOD, MaterialCardView cardGCash, MaterialCardView cardMaya, MaterialCardView cardBank,
+            RadioButton rbCOD,
+            RadioButton rbGCash,
+            RadioButton rbMaya,
+            RadioButton rbBank,
+            MaterialCardView cardCOD,
+            MaterialCardView cardGCash,
+            MaterialCardView cardMaya,
+            MaterialCardView cardBank,
             View bankDetailsContainer
     ) {
         if (rbCOD != null) {
@@ -36,7 +42,11 @@ public class ServiceRequestPaymentSelector {
         updateCardStyle(cardBank, "Bank Transfer".equalsIgnoreCase(selectedMethod));
 
         if (bankDetailsContainer != null) {
-            bankDetailsContainer.setVisibility("Bank Transfer".equalsIgnoreCase(selectedMethod) ? View.VISIBLE : View.GONE);
+            if ("Bank Transfer".equalsIgnoreCase(selectedMethod)) {
+                bankDetailsContainer.setVisibility(View.VISIBLE);
+            } else {
+                bankDetailsContainer.setVisibility(View.GONE);
+            }
         }
     }
 
