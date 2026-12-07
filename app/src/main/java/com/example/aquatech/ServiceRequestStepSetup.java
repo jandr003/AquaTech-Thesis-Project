@@ -1,5 +1,6 @@
 package com.example.aquatech;
 
+import android.graphics.Color;
 import android.view.View;
 import android.widget.TextView;
 
@@ -12,20 +13,67 @@ public class ServiceRequestStepSetup {
             TextView tv3, View c3, TextView lb3,
             TextView tv4, View c4, TextView lb4
     ) {
-        if (tv1 != null) {
-            tv1.setText(currentStep > 1 ? "✓" : "1");
+        int activeColor = Color.parseColor("#2196F3");
+        int inactiveColor = Color.parseColor("#CBD5E1");
+        int activeTextColor = Color.parseColor("#2196F3");
+        int inactiveTextColor = Color.parseColor("#94A3B8");
+
+        // Step 1 Check & Active Status
+        if (currentStep > 1) {
+            setCheckmark(tv1, c1, lb1, activeColor, activeTextColor);
+        } else {
+            setActiveOrInactive(tv1, c1, lb1, "1", currentStep == 1, activeColor, inactiveColor, activeTextColor, inactiveTextColor);
         }
 
-        if (tv2 != null) {
-            tv2.setText(currentStep > 2 ? "✓" : "2");
+        // Step 2 Check & Active Status
+        if (currentStep > 2) {
+            setCheckmark(tv2, c2, lb2, activeColor, activeTextColor);
+        } else {
+            setActiveOrInactive(tv2, c2, lb2, "2", currentStep == 2, activeColor, inactiveColor, activeTextColor, inactiveTextColor);
         }
 
-        if (tv3 != null) {
-            tv3.setText(currentStep > 3 ? "✓" : "3");
+        // Step 3 Check & Active Status
+        if (currentStep > 3) {
+            setCheckmark(tv3, c3, lb3, activeColor, activeTextColor);
+        } else {
+            setActiveOrInactive(tv3, c3, lb3, "3", currentStep == 3, activeColor, inactiveColor, activeTextColor, inactiveTextColor);
         }
 
-        if (tv4 != null) {
-            tv4.setText("4");
+        // Step 4 Check & Active Status
+        if (currentStep > 4) {
+            setCheckmark(tv4, c4, lb4, activeColor, activeTextColor);
+        } else {
+            setActiveOrInactive(tv4, c4, lb4, "4", currentStep == 4, activeColor, inactiveColor, activeTextColor, inactiveTextColor);
+        }
+    }
+
+    private static void setCheckmark(TextView tv, View card, TextView label, int activeColor, int activeTextColor) {
+        if (tv != null) {
+            tv.setText("✓");
+            tv.setTextColor(Color.WHITE);
+        }
+
+        if (card != null) {
+            card.setBackgroundColor(activeColor);
+        }
+
+        if (label != null) {
+            label.setTextColor(activeTextColor);
+        }
+    }
+
+    private static void setActiveOrInactive(TextView tv, View card, TextView label, String numberStr, boolean isActive, int activeColor, int inactiveColor, int activeTextColor, int inactiveTextColor) {
+        if (tv != null) {
+            tv.setText(numberStr);
+            tv.setTextColor(isActive ? Color.WHITE : inactiveTextColor);
+        }
+
+        if (card != null) {
+            card.setBackgroundColor(isActive ? activeColor : inactiveColor);
+        }
+
+        if (label != null) {
+            label.setTextColor(isActive ? activeTextColor : inactiveTextColor);
         }
     }
 }
