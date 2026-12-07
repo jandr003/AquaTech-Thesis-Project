@@ -299,9 +299,19 @@ public class ServiceRequestActivity extends AppCompatActivity {
                             isUploadingReceipt,
                             (uri, isReceipt) -> {
                                 if (isReceipt) {
-                                    showReceiptPreview(uri);
+                                    ServiceRequestPhotoHelper.showReceiptPreviewImage(
+                                            this,
+                                            uri,
+                                            vh.imgReceiptPreview,
+                                            findViewById(R.id.receiptPlaceholder)
+                                    );
                                 } else {
-                                    showPreview(uri);
+                                    ServiceRequestPhotoHelper.showPreviewImage(
+                                            this,
+                                            uri,
+                                            vh.imgPreview,
+                                            findViewById(R.id.idPlaceholder)
+                                    );
                                 }
                             }
                     );
@@ -317,10 +327,20 @@ public class ServiceRequestActivity extends AppCompatActivity {
                             (u, isReceipt) -> {
                                 if (isReceipt) {
                                     receiptUri = u;
-                                    showReceiptPreview(u);
+                                    ServiceRequestPhotoHelper.showReceiptPreviewImage(
+                                            this,
+                                            u,
+                                            vh.imgReceiptPreview,
+                                            findViewById(R.id.receiptPlaceholder)
+                                    );
                                 } else {
                                     photoUri = u;
-                                    showPreview(u);
+                                    ServiceRequestPhotoHelper.showPreviewImage(
+                                            this,
+                                            u,
+                                            vh.imgPreview,
+                                            findViewById(R.id.idPlaceholder)
+                                    );
                                 }
                             }
                     );
@@ -336,10 +356,20 @@ public class ServiceRequestActivity extends AppCompatActivity {
                         if (uri != null) {
                             if (isUploadingReceipt) {
                                 receiptUri = uri;
-                                showReceiptPreview(uri);
+                                ServiceRequestPhotoHelper.showReceiptPreviewImage(
+                                        this,
+                                        uri,
+                                        vh.imgReceiptPreview,
+                                        findViewById(R.id.receiptPlaceholder)
+                                );
                             } else {
                                 photoUri = uri;
-                                showPreview(uri);
+                                ServiceRequestPhotoHelper.showPreviewImage(
+                                        this,
+                                        uri,
+                                        vh.imgPreview,
+                                        findViewById(R.id.idPlaceholder)
+                                );
                             }
                         }
                     }
@@ -364,11 +394,6 @@ public class ServiceRequestActivity extends AppCompatActivity {
                     }
                 }
         );
-    }
-
-    private void showReceiptPreview(Uri uri) {
-        View receiptPlaceholder = findViewById(R.id.receiptPlaceholder);
-        ServiceRequestPhotoHelper.showReceiptPreviewImage(this, uri, vh.imgReceiptPreview, receiptPlaceholder);
     }
 
     private void showUploadDialog() {
@@ -418,22 +443,16 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
     private void openCamera() {
         try {
-            String timeStamp = String.valueOf(System.currentTimeMillis());
-            String fileName = "id_" + timeStamp + ".jpg";
-            photoFile = new File(getExternalFilesDir(Environment.DIRECTORY_PICTURES), fileName);
-            photoUri = FileProvider.getUriForFile(this, getPackageName() + ".provider", photoFile);
-
-            if (cameraLauncher != null) {
-                cameraLauncher.launch(photoUri);
+            photoFile = ServiceRequestCameraPicker.createTempImageFile(this);
+            if (photoFile != null) {
+                photoUri = ServiceRequestCameraPicker.getFileUri(this, photoFile);
+                if (cameraLauncher != null && photoUri != null) {
+                    cameraLauncher.launch(photoUri);
+                }
             }
         } catch (Exception e) {
             Toast.makeText(this, "Failed to open camera: " + e.getMessage(), Toast.LENGTH_SHORT).show();
         }
-    }
-
-    private void showPreview(Uri uri) {
-        View placeholder = findViewById(R.id.idPlaceholder);
-        ServiceRequestPhotoHelper.showPreviewImage(this, uri, vh.imgPreview, placeholder);
     }
 
     private void proceedToAnimation() {
