@@ -65,11 +65,9 @@ import java.io.File;
 
 public class ServiceRequestActivity extends AppCompatActivity {
 
+    private ServiceRequestViewsBinder.ViewHolder vh;
     private int currentStep = 1;
     private boolean adminWillSchedule = false;
-    private ImageView imgPreview, exitIcon;
-    private TextView tvCustomerNameValue, takePhotoOrUpload;
-    private CardView customerCard, btnNeedHelp;
     private File photoFile;
     private Uri photoUri;
 
@@ -78,54 +76,35 @@ public class ServiceRequestActivity extends AppCompatActivity {
     private ActivityResultLauncher<Intent> fileLauncher;
     private ActivityResultLauncher<Intent> mapLauncher;
 
-    private EditText etCustomerNumber, etCustomerAddress, remarksInput, etCustomerRef;
-    private TextView displayDate, startTimeText, endTimeText, tvPaymentTotal;
-    private AppCompatSpinner purchaseTypeDropdown;
     private String unitModel;
-
-    private RadioButton rbCOD, rbGCash, rbMaya, rbBank;
-    private MaterialCardView cardGCash, cardMaya, cardBank, cardCOD;
-    private LinearLayout bankDetailsContainer;
-    private TextView tvBankAmount, tvBankAccNum;
-    private EditText etBankRef;
-    private AppCompatSpinner bankSpinner;
-    private ImageView imgReceiptPreview;
     private boolean isUploadingReceipt = false;
     private Uri receiptUri;
-
-    private AppCompatButton btnSubscription, btnOutright, btnOccular, btnBackNav;
-    private TextView tvServiceFee;
 
     private final ServiceRequestQuantityState qtyState = new ServiceRequestQuantityState();
 
     private final String DB_URL = "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
     private FirebaseAuth mAuth;
-    private Button buttonSubmit;
 
-    private FusedLocationProviderClient fusedLocationClient;
     private double currentLat = 0.0;
     private double currentLng = 0.0;
-    private String originalProfileAddress = "";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_service_request);
 
+        mAuth = FirebaseAuth.getInstance();
+        initializeViews();
+
         String userSro = getIntent().getStringExtra("UNIT_SRO");
-        if (userSro != null && etCustomerRef != null) {
-            etCustomerRef.setText(userSro);
+        if (userSro != null && vh.etCustomerRef != null) {
+            vh.etCustomerRef.setText(userSro);
         }
 
-        mAuth = FirebaseAuth.getInstance();
-        fusedLocationClient = LocationServices.getFusedLocationProviderClient(this);
-
-        initializeViews();
         setupLaunchers();
         setupNavigation();
         setupQuantityHandlers();
         fetchCustomerDetails();
-        requestLocationPermission();
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             Window window = getWindow();
@@ -135,12 +114,12 @@ public class ServiceRequestActivity extends AppCompatActivity {
             window.setStatusBarColor(Color.TRANSPARENT);
         }
 
-        if (displayDate != null) {
-            displayDate.setText(new SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault()).format(new Date()));
+        if (vh.displayDate != null) {
+            vh.displayDate.setText(new SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault()).format(new Date()));
         }
 
-        if (buttonSubmit != null) {
-            buttonSubmit.setOnClickListener(v -> checkExistingRequestBeforeSubmission());
+        if (vh.buttonSubmit != null) {
+            vh.buttonSubmit.setOnClickListener(v -> checkExistingRequestBeforeSubmission());
         }
 
         updateStepUI();
@@ -186,10 +165,10 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void handleSubmission() {
-        String inputAddress = etCustomerAddress != null ? etCustomerAddress.getText().toString().trim() : "";
-        String inputMobile = etCustomerNumber != null ? etCustomerNumber.getText().toString().trim() : "";
-        String sTime = startTimeText != null ? startTimeText.getText().toString() : "";
-        String eTime = endTimeText != null ? endTimeText.getText().toString() : "";
+        String inputAddress = vh.etCustomerAddress != null ? vh.etCustomerAddress.getText().toString().trim() : "";
+        String inputMobile = vh.etCustomerNumber != null ? vh.etCustomerNumber.getText().toString().trim() : "";
+        String sTime = vh.startTimeText != null ? vh.startTimeText.getText().toString() : "";
+        String eTime = vh.endTimeText != null ? vh.endTimeText.getText().toString() : "";
 
         ServiceRequestFormValidator.validateForm(
                 this,
@@ -237,15 +216,15 @@ public class ServiceRequestActivity extends AppCompatActivity {
     private void showTimeWarning() {
         View sUnderline = findViewById(R.id.startTimeUnderline);
         TextView serviceTimeLabel = findViewById(R.id.serviceTimeLabel);
-        String sTime = startTimeText != null ? startTimeText.getText().toString() : "";
-        String eTime = endTimeText != null ? endTimeText.getText().toString() : "";
+        String sTime = vh.startTimeText != null ? vh.startTimeText.getText().toString() : "";
+        String eTime = vh.endTimeText != null ? vh.endTimeText.getText().toString() : "";
 
         ServiceRequestTimeColorizer.applyTimeColors(
                 adminWillSchedule,
                 ServiceRequestTimeValidator.isOutsideOfficeHours(sTime),
                 ServiceRequestTimeValidator.isOutsideOfficeHours(eTime),
-                startTimeText,
-                endTimeText,
+                vh.startTimeText,
+                vh.endTimeText,
                 sUnderline,
                 serviceTimeLabel
         );
@@ -254,68 +233,27 @@ public class ServiceRequestActivity extends AppCompatActivity {
     }
 
     private void initializeViews() {
-        ServiceRequestViewsBinder.ViewHolder vh = ServiceRequestViewsBinder.bindViews(this);
+        vh = ServiceRequestViewsBinder.bindViews(this);
 
-        exitIcon = vh.exitIcon;
-        tvCustomerNameValue = vh.tvCustomerNameValue;
-        etCustomerRef = vh.etCustomerRef;
-        etCustomerNumber = vh.etCustomerNumber;
-        etCustomerAddress = vh.etCustomerAddress;
-        displayDate = vh.displayDate;
-        buttonSubmit = vh.buttonSubmit;
-        imgPreview = vh.imgPreview;
-        takePhotoOrUpload = vh.takePhotoOrUpload;
-        customerCard = vh.customerCard;
-        remarksInput = vh.remarksInput;
-        startTimeText = vh.startTimeText;
-        endTimeText = vh.endTimeText;
-        purchaseTypeDropdown = vh.purchaseTypeDropdown;
-
-        btnNeedHelp = vh.btnNeedHelp;
-        rbCOD = vh.rbCOD;
-        rbGCash = vh.rbGCash;
-        rbMaya = vh.rbMaya;
-        rbBank = vh.rbBank;
-
-        cardGCash = vh.cardGCash;
-        cardMaya = vh.cardMaya;
-        cardBank = vh.cardBank;
-        cardCOD = vh.cardCOD;
-
-        tvPaymentTotal = vh.tvPaymentTotal;
-        tvServiceFee = vh.tvServiceFee;
-
-        bankDetailsContainer = vh.bankDetailsContainer;
-        tvBankAmount = vh.tvBankAmount;
-        tvBankAccNum = vh.tvBankAccNum;
-        etBankRef = vh.etBankRef;
-        imgReceiptPreview = vh.imgReceiptPreview;
-        bankSpinner = vh.bankSpinner;
-
-        btnSubscription = vh.btnSubscription;
-        btnOutright = vh.btnOutright;
-        btnOccular = vh.btnOccular;
-        btnBackNav = vh.btnBackNav;
-
-        if (exitIcon != null) {
-            exitIcon.setOnClickListener(v -> {
+        if (vh.exitIcon != null) {
+            vh.exitIcon.setOnClickListener(v -> {
                 finish();
             });
         }
 
-        if (btnNeedHelp != null) {
-            btnNeedHelp.setOnClickListener(v -> {
+        if (vh.btnNeedHelp != null) {
+            vh.btnNeedHelp.setOnClickListener(v -> {
                 ServiceRequestSupportHelper.showHelpDialog(this);
             });
         }
 
-        if (bankSpinner != null) {
-            ServiceRequestViewsInitializer.setupBankSpinner(this, bankSpinner);
-            bankSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+        if (vh.bankSpinner != null) {
+            ServiceRequestViewsInitializer.setupBankSpinner(this, vh.bankSpinner);
+            vh.bankSpinner.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
                 @Override
                 public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
                     String selectedBank = parent.getItemAtPosition(position).toString();
-                    ServiceRequestPaymentHandler.updateBankAccNum(tvBankAccNum, selectedBank);
+                    ServiceRequestPaymentHandler.updateBankAccNum(vh.tvBankAccNum, selectedBank);
                 }
 
                 @Override
@@ -323,8 +261,8 @@ public class ServiceRequestActivity extends AppCompatActivity {
             });
         }
 
-        if (btnBackNav != null) {
-            btnBackNav.setOnClickListener(v -> {
+        if (vh.btnBackNav != null) {
+            vh.btnBackNav.setOnClickListener(v -> {
                 handleBackNavigation();
             });
         }
@@ -336,7 +274,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
                 this,
                 pen1,
                 pen2,
-                etCustomerNumber,
+                vh.etCustomerNumber,
                 () -> {
                     Intent intent = new Intent(this, MapPickerActivity.class);
                     if (mapLauncher != null) {
@@ -345,17 +283,17 @@ public class ServiceRequestActivity extends AppCompatActivity {
                 }
         );
 
-        if (purchaseTypeDropdown != null) {
+        if (vh.purchaseTypeDropdown != null) {
             ArrayAdapter<CharSequence> adapter = ArrayAdapter.createFromResource(this, R.array.purchase_type_options, android.R.layout.simple_spinner_item);
-            purchaseTypeDropdown.setAdapter(adapter);
+            vh.purchaseTypeDropdown.setAdapter(adapter);
         }
 
         View timeArrow = findViewById(R.id.startTimeArrow);
         ServiceRequestUiInitializer.setupTimePickerTrigger(
                 getSupportFragmentManager(),
                 timeArrow,
-                startTimeText,
-                endTimeText,
+                vh.startTimeText,
+                vh.endTimeText,
                 (startTime, endTime) -> {
                     View sUnderline = findViewById(R.id.startTimeUnderline);
                     TextView serviceTimeLabel = findViewById(R.id.serviceTimeLabel);
@@ -364,8 +302,8 @@ public class ServiceRequestActivity extends AppCompatActivity {
                             adminWillSchedule,
                             ServiceRequestTimeValidator.isOutsideOfficeHours(startTime),
                             ServiceRequestTimeValidator.isOutsideOfficeHours(endTime),
-                            startTimeText,
-                            endTimeText,
+                            vh.startTimeText,
+                            vh.endTimeText,
                             sUnderline,
                             serviceTimeLabel
                     );
@@ -373,14 +311,14 @@ public class ServiceRequestActivity extends AppCompatActivity {
         );
 
         ServiceRequestPaymentClickListenerBinder.bindPaymentCardListeners(
-                cardGCash, cardMaya, cardBank, cardCOD,
-                rbGCash, rbMaya, rbBank, rbCOD,
+                vh.cardGCash, vh.cardMaya, vh.cardBank, vh.cardCOD,
+                vh.rbGCash, vh.rbMaya, vh.rbBank, vh.rbCOD,
                 method -> {
                     ServiceRequestPaymentSelector.selectPaymentMethod(
                             method,
-                            rbCOD, rbGCash, rbMaya, rbBank,
-                            cardCOD, cardGCash, cardMaya, cardBank,
-                            bankDetailsContainer
+                            vh.rbCOD, vh.rbGCash, vh.rbMaya, vh.rbBank,
+                            vh.cardCOD, vh.cardGCash, vh.cardMaya, vh.cardBank,
+                            vh.bankDetailsContainer
                     );
                     refreshTotal();
                 }
@@ -392,9 +330,9 @@ public class ServiceRequestActivity extends AppCompatActivity {
         ServiceRequestCardClickListenerBinder.bindUploadTriggers(
                 this,
                 btnUploadReceipt,
-                customerCard,
+                vh.customerCard,
                 idPlaceholder,
-                takePhotoOrUpload,
+                vh.takePhotoOrUpload,
                 isReceipt -> {
                     isUploadingReceipt = isReceipt;
                     showUploadDialog();
@@ -413,9 +351,9 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
     private void setupPurchaseTypeHandlers() {
         ServiceRequestPurchaseTypeHandler.setupPurchaseTypeButtons(
-                btnSubscription,
-                btnOutright,
-                btnOccular,
+                vh.btnSubscription,
+                vh.btnOutright,
+                vh.btnOccular,
                 selectedType -> {}
         );
     }
@@ -461,8 +399,8 @@ public class ServiceRequestActivity extends AppCompatActivity {
         mapLauncher = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
             if (result.getResultCode() == RESULT_OK && result.getData() != null) {
                 ServiceRequestLauncherSetup.parseMapResult(result.getData(), (address, latitude, longitude) -> {
-                    if (address != null && etCustomerAddress != null) {
-                        etCustomerAddress.setText(address);
+                    if (address != null && vh.etCustomerAddress != null) {
+                        vh.etCustomerAddress.setText(address);
                     }
                     currentLat = latitude;
                     currentLng = longitude;
@@ -473,7 +411,7 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
     private void showReceiptPreview(Uri uri) {
         View receiptPlaceholder = findViewById(R.id.receiptPlaceholder);
-        ServiceRequestPhotoHelper.showReceiptPreviewImage(this, uri, imgReceiptPreview, receiptPlaceholder);
+        ServiceRequestPhotoHelper.showReceiptPreviewImage(this, uri, vh.imgReceiptPreview, receiptPlaceholder);
     }
 
     private void showUploadDialog() {
@@ -538,20 +476,20 @@ public class ServiceRequestActivity extends AppCompatActivity {
 
     private void showPreview(Uri uri) {
         View placeholder = findViewById(R.id.idPlaceholder);
-        ServiceRequestPhotoHelper.showPreviewImage(this, uri, imgPreview, placeholder);
+        ServiceRequestPhotoHelper.showPreviewImage(this, uri, vh.imgPreview, placeholder);
     }
 
     private void proceedToAnimation() {
-        String cName = tvCustomerNameValue != null ? tvCustomerNameValue.getText().toString() : "";
-        String cNum = etCustomerNumber != null ? etCustomerNumber.getText().toString() : "";
-        String cAddr = etCustomerAddress != null ? etCustomerAddress.getText().toString().trim() : "";
-        String cRef = etCustomerRef != null ? etCustomerRef.getText().toString() : "";
-        String cDate = displayDate != null ? displayDate.getText().toString() : "";
-        String sTime = startTimeText != null ? startTimeText.getText().toString() : "";
-        String eTime = endTimeText != null ? endTimeText.getText().toString() : "";
-        String rem = remarksInput != null ? remarksInput.getText().toString() : "";
+        String cName = vh.tvCustomerNameValue != null ? vh.tvCustomerNameValue.getText().toString() : "";
+        String cNum = vh.etCustomerNumber != null ? vh.etCustomerNumber.getText().toString() : "";
+        String cAddr = vh.etCustomerAddress != null ? vh.etCustomerAddress.getText().toString().trim() : "";
+        String cRef = vh.etCustomerRef != null ? vh.etCustomerRef.getText().toString() : "";
+        String cDate = vh.displayDate != null ? vh.displayDate.getText().toString() : "";
+        String sTime = vh.startTimeText != null ? vh.startTimeText.getText().toString() : "";
+        String eTime = vh.endTimeText != null ? vh.endTimeText.getText().toString() : "";
+        String rem = vh.remarksInput != null ? vh.remarksInput.getText().toString() : "";
 
-        if (etCustomerAddress != null && !cAddr.isEmpty() && mAuth != null && mAuth.getCurrentUser() != null) {
+        if (vh.etCustomerAddress != null && !cAddr.isEmpty() && mAuth != null && mAuth.getCurrentUser() != null) {
             CheckBox cbSaveAddress = findViewById(R.id.cbSaveAddressToProfile);
             if (cbSaveAddress != null && cbSaveAddress.isChecked()) {
                 FirebaseDatabase.getInstance(DB_URL).getReference("Users")
@@ -576,18 +514,18 @@ public class ServiceRequestActivity extends AppCompatActivity {
         int serviceFee = 0;
 
         String method = "COD";
-        if (rbGCash != null && rbGCash.isChecked()) {
+        if (vh.rbGCash != null && vh.rbGCash.isChecked()) {
             method = "GCash";
-        } else if (rbMaya != null && rbMaya.isChecked()) {
+        } else if (vh.rbMaya != null && vh.rbMaya.isChecked()) {
             method = "Maya";
-        } else if (rbBank != null && rbBank.isChecked()) {
+        } else if (vh.rbBank != null && vh.rbBank.isChecked()) {
             method = "Bank Transfer";
         }
 
-        String bName = (method.equals("Bank Transfer") && bankSpinner != null && bankSpinner.getSelectedItem() != null)
-                ? bankSpinner.getSelectedItem().toString() : "";
-        String bRef = (method.equals("Bank Transfer") && etBankRef != null)
-                ? etBankRef.getText().toString() : "";
+        String bName = (method.equals("Bank Transfer") && vh.bankSpinner != null && vh.bankSpinner.getSelectedItem() != null)
+                ? vh.bankSpinner.getSelectedItem().toString() : "";
+        String bRef = (method.equals("Bank Transfer") && vh.etBankRef != null)
+                ? vh.etBankRef.getText().toString() : "";
 
         ServiceRequestFormSubmitter.submitRequest(
                 this,
@@ -610,20 +548,20 @@ public class ServiceRequestActivity extends AppCompatActivity {
             @Override
             public void onDataChange(@NonNull DataSnapshot s) {
                 ServiceRequestFirebaseListener.parseCustomerSnapshot(s, (fullName, mobile, address, refNo, latitude, longitude) -> {
-                    if (tvCustomerNameValue != null && fullName != null) {
-                        tvCustomerNameValue.setText(fullName);
+                    if (vh.tvCustomerNameValue != null && fullName != null) {
+                        vh.tvCustomerNameValue.setText(fullName);
                     }
 
-                    if (etCustomerNumber != null && mobile != null) {
-                        etCustomerNumber.setText(mobile);
+                    if (vh.etCustomerNumber != null && mobile != null) {
+                        vh.etCustomerNumber.setText(mobile);
                     }
 
-                    if (etCustomerAddress != null && address != null) {
-                        etCustomerAddress.setText(address);
+                    if (vh.etCustomerAddress != null && address != null) {
+                        vh.etCustomerAddress.setText(address);
                     }
 
-                    if (etCustomerRef != null && refNo != null) {
-                        etCustomerRef.setText(refNo);
+                    if (vh.etCustomerRef != null && refNo != null) {
+                        vh.etCustomerRef.setText(refNo);
                     }
 
                     if (latitude != null) {
@@ -673,27 +611,27 @@ public class ServiceRequestActivity extends AppCompatActivity {
         String formattedFee = String.format(Locale.getDefault(), "PHP %,d.00", serviceFee);
         String formattedGrand = String.format(Locale.getDefault(), "PHP %,d.00", grandTotal);
 
-        if (tvServiceFee != null) {
-            tvServiceFee.setText(formattedFee);
+        if (vh.tvServiceFee != null) {
+            vh.tvServiceFee.setText(formattedFee);
         }
 
-        if (tvPaymentTotal != null) {
-            tvPaymentTotal.setText(formattedGrand);
+        if (vh.tvPaymentTotal != null) {
+            vh.tvPaymentTotal.setText(formattedGrand);
         }
 
-        if (tvBankAmount != null) {
-            tvBankAmount.setText(formattedGrand);
+        if (vh.tvBankAmount != null) {
+            vh.tvBankAmount.setText(formattedGrand);
         }
     }
 
     private void setupNavigation() {
         ServiceRequestStepListenerBinder.bindNavigationButtons(this, step -> {
             if (step == 1) {
-                String problem = remarksInput != null ? remarksInput.getText().toString().trim() : "";
+                String problem = vh.remarksInput != null ? vh.remarksInput.getText().toString().trim() : "";
                 if (problem.isEmpty() || problem.length() < 5) {
-                    if (remarksInput != null) {
-                        remarksInput.setError("Detailing your concern is required for a better service assessment.");
-                        remarksInput.requestFocus();
+                    if (vh.remarksInput != null) {
+                        vh.remarksInput.setError("Detailing your concern is required for a better service assessment.");
+                        vh.remarksInput.requestFocus();
                     }
                     Toast.makeText(this, "Please provide a brief description of the issue to proceed.", Toast.LENGTH_SHORT).show();
                     return;
@@ -706,12 +644,12 @@ public class ServiceRequestActivity extends AppCompatActivity {
                 adminWillSchedule = (dayOfWeek == Calendar.SUNDAY || hour >= 17 || hour < 8);
 
                 if (adminWillSchedule) {
-                    if (startTimeText != null) {
-                        startTimeText.setText("To be confirmed");
+                    if (vh.startTimeText != null) {
+                        vh.startTimeText.setText("To be confirmed");
                     }
 
-                    if (endTimeText != null) {
-                        endTimeText.setText("To be confirmed");
+                    if (vh.endTimeText != null) {
+                        vh.endTimeText.setText("To be confirmed");
                     }
                 }
 
@@ -725,8 +663,8 @@ public class ServiceRequestActivity extends AppCompatActivity {
                     return;
                 }
 
-                String start = startTimeText != null ? startTimeText.getText().toString() : "";
-                String end = endTimeText != null ? endTimeText.getText().toString() : "";
+                String start = vh.startTimeText != null ? vh.startTimeText.getText().toString() : "";
+                String end = vh.endTimeText != null ? vh.endTimeText.getText().toString() : "";
 
                 if (ServiceRequestTimeValidator.isOutsideOfficeHours(start) || ServiceRequestTimeValidator.isOutsideOfficeHours(end)) {
                     showTimeWarning();
@@ -808,6 +746,6 @@ public class ServiceRequestActivity extends AppCompatActivity {
             refreshTotal();
         }
 
-        ServiceRequestNavigationManager.updateBackButtonVisibility(btnBackNav, currentStep);
+        ServiceRequestNavigationManager.updateBackButtonVisibility(vh.btnBackNav, currentStep);
     }
 }
