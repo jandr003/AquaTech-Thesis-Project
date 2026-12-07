@@ -542,6 +542,13 @@ public class CustomerDashboardActivity extends AppCompatActivity {
                 startActivity(new Intent(this, AquaBuddyActivity.class));
             });
         }
+
+        View navCustRequest = findViewById(R.id.navCustRequest);
+        if (navCustRequest != null) {
+            navCustRequest.setOnClickListener(v -> {
+                startActivity(new Intent(this, TrackServiceActivity.class));
+            });
+        }
     }
 
     private void showProfileMenu() {
