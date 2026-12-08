@@ -157,8 +157,8 @@
 
                     <com.google.android.material.imageview.ShapeableImageView
                         android:id="@+id/techProfileAvatar"
-                        android:layout_width="68dp"
-                        android:layout_height="68dp"
+                        android:layout_width="82dp"
+                        android:layout_height="82dp"
                         android:contentDescription="Technician Avatar"
                         android:scaleType="centerCrop"
                         android:src="@drawable/technician_avatar1"
