@@ -346,6 +346,11 @@ public class ServiceLogActivity extends AppCompatActivity {
             return "1/4 WAY VALVE";
         }
 
+        String cleaned = k.replace("qty_", "").replace("qty", "").replace("_", " ").trim();
+        if (!cleaned.isEmpty()) {
+            return cleaned.toUpperCase(Locale.ROOT);
+        }
+
         return "REPLACEMENT PART";
     }
 
@@ -384,6 +389,11 @@ public class ServiceLogActivity extends AppCompatActivity {
         }
         if (k.contains("valve") || k.contains("way")) {
             return "VALVE-1/4";
+        }
+
+        String cleaned = k.replace("qty_", "").replace("qty", "").replace("_", "-").trim();
+        if (!cleaned.isEmpty()) {
+            return "PART-" + cleaned.toUpperCase(Locale.ROOT);
         }
 
         return "PART-SERIES";
