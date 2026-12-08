@@ -34,6 +34,11 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.Query;
 import com.google.firebase.database.ValueEventListener;
 
+import org.osmdroid.config.Configuration;
+import org.osmdroid.tileprovider.tilesource.TileSourceFactory;
+import org.osmdroid.util.GeoPoint;
+import org.osmdroid.views.MapView;
+
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
@@ -79,6 +84,16 @@ public class ServiceLogActivity extends AppCompatActivity {
         techProfileAvatar = findViewById(R.id.techProfileAvatar);
         mapTrackCard = findViewById(R.id.mapTrackCard);
         rvOrders = findViewById(R.id.rvOrders);
+
+        MapView mapLog = findViewById(R.id.mapLog);
+        if (mapLog != null) {
+            Configuration.getInstance().setUserAgentValue(getPackageName());
+            mapLog.setTileSource(TileSourceFactory.MAPNIK);
+            mapLog.setMultiTouchControls(false);
+            mapLog.getController().setZoom(15.0);
+            GeoPoint defaultPoint = new GeoPoint(14.558472, 121.032389);
+            mapLog.getController().setCenter(defaultPoint);
+        }
 
         if (rvOrders != null) {
             rvOrders.setLayoutManager(new LinearLayoutManager(this));
