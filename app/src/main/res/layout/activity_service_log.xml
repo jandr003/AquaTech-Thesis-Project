@@ -112,7 +112,7 @@
                         android:fontFamily="@font/poppins"
                         android:letterSpacing="0.05"
                         android:text="ASSIGNED TECHNICIAN"
-                        android:textColor="#0284C7"
+                        android:textColor="#2196F3"
                         android:textSize="11sp"
                         android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
