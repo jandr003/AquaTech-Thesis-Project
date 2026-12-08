@@ -71,7 +71,6 @@ public class TrackServiceActivity extends AppCompatActivity {
         tvTechPhone = findViewById(R.id.tvTechPhone);
         tvEta = findViewById(R.id.tvEtaMins);
         btnChat = findViewById(R.id.btnChat1);
-        btnCall = findViewById(R.id.btnCall1);
         btnBack = findViewById(R.id.btnBack);
 
         if (mMap != null) {
