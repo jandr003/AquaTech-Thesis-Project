@@ -37,6 +37,7 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 
 public class ServiceLogActivity extends AppCompatActivity {
@@ -281,21 +282,24 @@ public class ServiceLogActivity extends AppCompatActivity {
 
         orderList.clear();
         for (DataSnapshot child : ds.getChildren()) {
-            String key = child.getKey();
-            if (key != null && key.startsWith("qty_")) {
-                Object val = child.getValue();
-                int qty = 0;
-                if (val instanceof Number) {
-                    qty = ((Number) val).intValue();
-                }
+            String originalKey = child.getKey();
+            if (originalKey != null) {
+                String key = originalKey.toLowerCase(Locale.ROOT);
+                if (key.startsWith("qty_") || key.startsWith("qty")) {
+                    Object val = child.getValue();
+                    int qty = 0;
+                    if (val instanceof Number) {
+                        qty = ((Number) val).intValue();
+                    }
 
-                if (qty > 0) {
-                    orderList.add(new OrderItem(
-                            getItemNameFromKey(key),
-                            getItemSubFromKey(key),
-                            qty,
-                            getItemImageFromKey(key)
-                    ));
+                    if (qty > 0) {
+                        orderList.add(new OrderItem(
+                                getItemNameFromKey(key),
+                                getItemSubFromKey(key),
+                                qty,
+                                getItemImageFromKey(key)
+                        ));
+                    }
                 }
             }
         }
@@ -307,49 +311,82 @@ public class ServiceLogActivity extends AppCompatActivity {
 
     private String getItemNameFromKey(String key) {
         if (key == null) {
-            return "Service Item";
+            return "REPLACEMENT PART";
         }
 
-        switch (key) {
-            case "qty_cbc":
-                return "Filter 0064-CBC";
-            case "qty_sediment":
-                return "Filter 0055-SEDIMENT";
-            case "qty_uvlamp":
-                return "UV Lamp";
-            case "qty_aquatal":
-                return "Aquatal Filter";
-            case "qty_inline":
-                return "Inline Filter";
-            case "qty_touchpanel":
-                return "Touch Panel";
-            case "qty_pbcboard":
-                return "PBC Board";
-            case "qty_smsf1":
-                return "SMSF 1u CBC";
-            case "qty_smsf10":
-                return "SMSF 10u SED";
-            case "qty_wayvalve":
-                return "3-Way Valve";
-            default:
-                return "Service Item";
+        String k = key.toLowerCase(Locale.ROOT);
+        if (k.contains("cbc") && !k.contains("smsf")) {
+            return "CARBON BLOCK FILTER";
         }
+        if (k.contains("sediment") || k.contains("sed")) {
+            if (k.contains("smsf10") || k.contains("smsf_10")) {
+                return "SMSF 10u SEDIMENT FILTER";
+            }
+            return "SEDIMENT FILTER";
+        }
+        if (k.contains("aquatal")) {
+            return "AQUATAL UNIT";
+        }
+        if (k.contains("inline")) {
+            return "INLINE FILTER";
+        }
+        if (k.contains("uv")) {
+            return "UV LAMP";
+        }
+        if (k.contains("touch")) {
+            return "TOUCH PANEL";
+        }
+        if (k.contains("pbc") || k.contains("pcb") || k.contains("board")) {
+            return "MAIN PBC BOARD";
+        }
+        if (k.contains("smsf1") || k.contains("smsf_1")) {
+            return "SMSF 1u CBC FILTER";
+        }
+        if (k.contains("valve") || k.contains("way")) {
+            return "1/4 WAY VALVE";
+        }
+
+        return "REPLACEMENT PART";
     }
 
     private String getItemSubFromKey(String key) {
         if (key == null) {
-            return "Replacement Part";
+            return "0000-PART";
         }
 
-        if (key.equals("qty_wayvalve")) {
-            return "Installation Kit";
+        String k = key.toLowerCase(Locale.ROOT);
+        if (k.contains("cbc") && !k.contains("smsf")) {
+            return "0064-CBC";
+        }
+        if (k.contains("sediment") && !k.contains("smsf")) {
+            return "0055-SED";
+        }
+        if (k.contains("aquatal")) {
+            return "AQUA-UNIT";
+        }
+        if (k.contains("inline")) {
+            return "0033-INLINE";
+        }
+        if (k.contains("uv")) {
+            return "UV-LAMP-01";
+        }
+        if (k.contains("touch")) {
+            return "TP-DISP-02";
+        }
+        if (k.contains("pbc") || k.contains("board")) {
+            return "PCB-MAIN-03";
+        }
+        if (k.contains("smsf1") || k.contains("smsf_1")) {
+            return "SMSF-01";
+        }
+        if (k.contains("smsf10") || k.contains("smsf_10")) {
+            return "SMSF-10";
+        }
+        if (k.contains("valve") || k.contains("way")) {
+            return "VALVE-1/4";
         }
 
-        if (key.contains("smsf")) {
-            return "Filter Part";
-        }
-
-        return "Replacement Part";
+        return "PART-SERIES";
     }
 
     private int getItemImageFromKey(String key) {
@@ -357,30 +394,39 @@ public class ServiceLogActivity extends AppCompatActivity {
             return R.drawable.cbc0064_carbon_black_filter;
         }
 
-        switch (key) {
-            case "qty_cbc":
-                return R.drawable.cbc0064_carbon_black_filter;
-            case "qty_sediment":
-                return R.drawable.sediment0055_sediment_filter;
-            case "qty_uvlamp":
-                return R.drawable.uv_lamp;
-            case "qty_aquatal":
-                return R.drawable.aquatal_png;
-            case "qty_inline":
-                return R.drawable.inline_filter;
-            case "qty_touchpanel":
-                return R.drawable.touch_panel;
-            case "qty_pbcboard":
-                return R.drawable.pbc_board;
-            case "qty_smsf1":
-                return R.drawable.cbc0064_carbon_black_filter;
-            case "qty_smsf10":
-                return R.drawable.sediment0055_sediment_filter;
-            case "qty_wayvalve":
-                return R.drawable._3_way_valve;
-            default:
-                return R.drawable.cbc0064_carbon_black_filter;
+        String k = key.toLowerCase(Locale.ROOT);
+        if (k.contains("cbc") && !k.contains("smsf")) {
+            return R.drawable.cbc0064_carbon_black_filter;
         }
+        if (k.contains("sediment") && !k.contains("smsf")) {
+            return R.drawable.sediment0055_sediment_filter;
+        }
+        if (k.contains("aquatal")) {
+            return R.drawable.aquatal_png;
+        }
+        if (k.contains("inline")) {
+            return R.drawable.inline_filter;
+        }
+        if (k.contains("uv")) {
+            return R.drawable.uv_lamp;
+        }
+        if (k.contains("touch")) {
+            return R.drawable.touch_panel;
+        }
+        if (k.contains("pbc") || k.contains("board")) {
+            return R.drawable.pbc_board;
+        }
+        if (k.contains("smsf10") || k.contains("smsf_10")) {
+            return R.drawable.sediment0055_sediment_filter;
+        }
+        if (k.contains("smsf1") || k.contains("smsf_1")) {
+            return R.drawable.cbc0064_carbon_black_filter;
+        }
+        if (k.contains("valve") || k.contains("way")) {
+            return R.drawable._3_way_valve;
+        }
+
+        return R.drawable.cbc0064_carbon_black_filter;
     }
 
     private int getTechAvatarDrawable(String avatarName, String techId) {
