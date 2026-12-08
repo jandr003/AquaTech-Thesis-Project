@@ -89,20 +89,24 @@
                         android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        tools:text="TICKET STATUS" />
+                        tools:text="OPEN" />
 
                     <TextView
                         android:id="@+id/SroNumber"
-                        android:layout_width="wrap_content"
+                        android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:fontFamily="@font/poppins_black_ttf"
+                        android:layout_marginEnd="12dp"
+                        android:ellipsize="end"
+                        android:fontFamily="@font/poppins"
+                        android:maxLines="1"
                         android:textColor="#0F172A"
                         android:textSize="18sp"
                         android:textStyle="bold"
+                        app:layout_constraintEnd_toStartOf="@id/techProfileAvatar"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/assignedTech"
-                        tools:text="TICKET REFERENCE CODE" />
+                        tools:text="#ASC2026-99991" />
 
                     <TextView
                         android:id="@+id/tvAquaTechnician"
@@ -123,32 +127,38 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
+                        android:layout_marginEnd="12dp"
+                        android:ellipsize="end"
                         android:fontFamily="@font/poppins"
+                        android:maxLines="1"
                         android:textColor="#1E293B"
                         android:textSize="15.5sp"
                         android:textStyle="bold"
                         app:layout_constraintEnd_toStartOf="@id/techProfileAvatar"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/tvAquaTechnician"
-                        tools:text="Technician Name" />
+                        tools:text="Jonnifer Iglesias" />
 
                     <TextView
                         android:id="@+id/tvDateTime"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
+                        android:layout_marginEnd="12dp"
+                        android:ellipsize="end"
                         android:fontFamily="@font/poppins"
+                        android:maxLines="1"
                         android:textColor="#64748B"
                         android:textSize="12.5sp"
                         app:layout_constraintEnd_toStartOf="@id/techProfileAvatar"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/tvTechName"
-                        tools:text="Scheduled Appointment Date &amp; Time" />
+                        tools:text="March 30, 2026 | 8:00 AM - 10:00 AM" />
 
                     <com.google.android.material.imageview.ShapeableImageView
                         android:id="@+id/techProfileAvatar"
-                        android:layout_width="72dp"
-                        android:layout_height="72dp"
+                        android:layout_width="68dp"
+                        android:layout_height="68dp"
                         android:contentDescription="Technician Avatar"
                         android:scaleType="centerCrop"
                         android:src="@drawable/technician_avatar1"
@@ -156,7 +166,8 @@
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
                         app:shapeAppearanceOverlay="@style/CircleImage"
-                        app:strokeWidth="0dp" />
+                        app:strokeColor="#E2E8F0"
+                        app:strokeWidth="1.5dp" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
             </com.google.android.material.card.MaterialCardView>
