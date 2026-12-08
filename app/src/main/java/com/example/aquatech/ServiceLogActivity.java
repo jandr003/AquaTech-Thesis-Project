@@ -172,17 +172,15 @@ public class ServiceLogActivity extends AppCompatActivity {
                 "Cancelled".equalsIgnoreCase(currentStatus);
 
         if (tvTechName != null) {
-            if (isFinished) {
-                tvTechName.setText("Service Finished");
-            } else {
-                tvTechName.setText((assignedTechName != null && !assignedTechName.isEmpty()) ? assignedTechName : "Waiting for technician...");
+            String nameToDisplay = (assignedTechName != null && !assignedTechName.trim().isEmpty()) ? assignedTechName : "Waiting for technician...";
+            if (isFinished && assignedTechName != null && !assignedTechName.trim().isEmpty()) {
+                nameToDisplay += " (Service Finished)";
             }
+            tvTechName.setText(nameToDisplay);
         }
 
         if (techProfileAvatar != null) {
-            if (isFinished) {
-                techProfileAvatar.setImageResource(R.drawable.technician_avatar1);
-            } else if (assignedTechId == null || assignedTechId.isEmpty()) {
+            if (assignedTechId == null || assignedTechId.trim().isEmpty()) {
                 techProfileAvatar.setImageResource(R.drawable.technician_avatar1);
             } else if (avatarUrl != null && !avatarUrl.isEmpty() && avatarUrl.startsWith("http")) {
                 Glide.with(ServiceLogActivity.this)
