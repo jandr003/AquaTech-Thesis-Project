@@ -200,7 +200,7 @@ public class TrackServiceActivity extends AppCompatActivity {
     }
 
     private void updateCommunicationUI(boolean enabled) {
-        int color = enabled ? Color.parseColor("#37AAFD") : Color.GRAY;
+        int color = enabled ? Color.parseColor("#2196F3") : Color.parseColor("#94A3B8");
 
         if (btnChat != null) {
             btnChat.setColorFilter(color);
