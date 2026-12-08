@@ -89,7 +89,7 @@
                         android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        tools:text="STATUS" />
+                        tools:text="OPEN" />
 
                     <TextView
                         android:id="@+id/SroNumber"
@@ -137,7 +137,7 @@
                         app:layout_constraintEnd_toStartOf="@id/techProfileAvatar"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toBottomOf="@id/tvAquaTechnician"
-                        tools:text="Technician Name" />
+                        tools:text="Waiting for technician..." />
 
                     <TextView
                         android:id="@+id/tvDateTime"
