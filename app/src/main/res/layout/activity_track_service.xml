@@ -138,7 +138,7 @@
                 app:layout_constraintEnd_toStartOf="@id/btnChat1"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                tools:text="Jonnifer Iglesias" />
+                tools:text="Technician Name" />
 
             <TextView
                 android:id="@+id/tvTechPhone"
@@ -151,7 +151,7 @@
                 app:layout_constraintEnd_toStartOf="@id/btnChat1"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvTechName"
-                tools:text="+63 917 123 4567" />
+                tools:text="+63 900 000 0000" />
 
             <TextView
                 android:id="@+id/tvEtaMins"
@@ -167,7 +167,7 @@
                 android:textStyle="bold"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvTechPhone"
-                tools:text="ETA: 12 Mins" />
+                tools:text="Calculating ETA..." />
 
             <ImageView
                 android:id="@+id/btnChat1"
