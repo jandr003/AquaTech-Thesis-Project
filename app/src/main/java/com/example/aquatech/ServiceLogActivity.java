@@ -606,6 +606,37 @@ public class ServiceLogActivity extends AppCompatActivity {
         if (greaterThanIcon != null) {
             greaterThanIcon.setOnClickListener(trackClick);
         }
+
+        View navCustHome = findViewById(R.id.navCustHome);
+        if (navCustHome != null) {
+            navCustHome.setOnClickListener(v -> {
+                Intent intent = new Intent(this, CustomerDashboardActivity.class);
+                intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                startActivity(intent);
+                finish();
+            });
+        }
+
+        View navCustMessages = findViewById(R.id.navCustMessages);
+        if (navCustMessages != null) {
+            navCustMessages.setOnClickListener(v -> {
+                startActivity(new Intent(this, CustomerChatListActivity.class));
+            });
+        }
+
+        View navCustHistory = findViewById(R.id.navCustHistory);
+        if (navCustHistory != null) {
+            navCustHistory.setOnClickListener(v -> {
+                startActivity(new Intent(this, ServiceHistoryActivity.class));
+            });
+        }
+
+        View navCustProfile = findViewById(R.id.navCustProfile);
+        if (navCustProfile != null) {
+            navCustProfile.setOnClickListener(v -> {
+                startActivity(new Intent(this, CustomerProfileActivity.class));
+            });
+        }
     }
 
     private void setupStatusBar() {
