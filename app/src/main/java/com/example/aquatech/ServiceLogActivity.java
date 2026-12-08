@@ -182,11 +182,16 @@ public class ServiceLogActivity extends AppCompatActivity {
         if (techProfileAvatar != null) {
             if (isFinished) {
                 techProfileAvatar.setImageResource(R.drawable.technician_avatar1);
+            } else if (assignedTechId == null || assignedTechId.isEmpty()) {
+                techProfileAvatar.setImageResource(R.drawable.technician_avatar1);
             } else if (avatarUrl != null && !avatarUrl.isEmpty() && avatarUrl.startsWith("http")) {
-                Glide.with(ServiceLogActivity.this).load(avatarUrl).placeholder(R.drawable.technician_avatar1).circleCrop().into(techProfileAvatar);
+                Glide.with(ServiceLogActivity.this)
+                        .load(avatarUrl)
+                        .placeholder(R.drawable.technician_avatar1)
+                        .circleCrop()
+                        .into(techProfileAvatar);
             } else {
-                int avatarRes = getTechAvatarDrawable(avatarUrl, assignedTechId);
-                techProfileAvatar.setImageResource(avatarRes);
+                fetchTechAvatarDirectFromFirebase(assignedTechId, avatarUrl);
             }
         }
 
@@ -210,6 +215,48 @@ public class ServiceLogActivity extends AppCompatActivity {
             boolean canTrack = assignedTechId != null && !isFinished;
             mapTrackCard.setAlpha(canTrack ? 1.0f : 0.4f);
         }
+    }
+
+    private void fetchTechAvatarDirectFromFirebase(String techId, String fallbackAvatar) {
+        if (techId == null || techId.isEmpty()) {
+            if (techProfileAvatar != null) {
+                techProfileAvatar.setImageResource(R.drawable.technician_avatar1);
+            }
+            return;
+        }
+
+        FirebaseDatabase.getInstance(DB_URL).getReference("Technicians").child(techId)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        String imgUrl = snapshot.child("profileImageUrl").getValue(String.class);
+                        if (imgUrl == null) {
+                            imgUrl = snapshot.child("avatar").getValue(String.class);
+                        }
+
+                        if (imgUrl != null && !imgUrl.isEmpty() && imgUrl.startsWith("http") && !isFinishing() && techProfileAvatar != null) {
+                            Glide.with(ServiceLogActivity.this)
+                                    .load(imgUrl)
+                                    .placeholder(R.drawable.technician_avatar1)
+                                    .circleCrop()
+                                    .into(techProfileAvatar);
+                        } else {
+                            String avatarName = imgUrl != null ? imgUrl : fallbackAvatar;
+                            int avatarRes = getTechAvatarDrawable(avatarName, techId);
+                            if (techProfileAvatar != null) {
+                                techProfileAvatar.setImageResource(avatarRes);
+                            }
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        int avatarRes = getTechAvatarDrawable(fallbackAvatar, techId);
+                        if (techProfileAvatar != null) {
+                            techProfileAvatar.setImageResource(avatarRes);
+                        }
+                    }
+                });
     }
 
     private void showRatingDialog(String ticketId, String techName, String techId) {
