@@ -46,7 +46,7 @@ public class TrackServiceActivity extends AppCompatActivity {
 
     private MapView mMap;
     private TextView tvTechName, tvTechPhone, tvEta;
-    private ImageView btnChat, btnCall, btnBack;
+    private ImageView btnChat, btnBack;
     private DatabaseReference requestsRef, usersRef;
     private String currentUid, assignedTechId, assignedTechName;
 
@@ -96,39 +96,6 @@ public class TrackServiceActivity extends AppCompatActivity {
                     intent.putExtra("TECH_ID", assignedTechId);
                     intent.putExtra("TECH_NAME", assignedTechName);
                     startActivity(intent);
-                } else {
-                    Toast.makeText(this, "No technician assigned yet", Toast.LENGTH_SHORT).show();
-                }
-            });
-        }
-
-        if (btnCall != null) {
-            btnCall.setOnClickListener(v -> {
-                if (assignedTechId != null && currentUid != null) {
-                    String chatId = assignedTechId + "_" + currentUid;
-                    FirebaseDatabase.getInstance(DB_URL).getReference("UserChats")
-                            .child(chatId).child("callStatus").setValue("calling");
-
-                    DatabaseReference techNotifRef = FirebaseDatabase.getInstance(DB_URL)
-                            .getReference("Notifications").child(assignedTechId);
-
-                    String notifId = techNotifRef.push().getKey();
-                    if (notifId != null) {
-                        HashMap<String, Object> callData = new HashMap<>();
-                        callData.put("id", notifId);
-                        callData.put("type", "CALL");
-                        callData.put("message", "<b>Customer</b> is calling you...");
-                        callData.put("ticketId", currentUid);
-                        callData.put("timestamp", System.currentTimeMillis());
-
-                        techNotifRef.child(notifId).setValue(callData).addOnSuccessListener(aVoid -> {
-                            Intent intent = new Intent(this, CustomerVoiceCallActivity.class);
-                            intent.putExtra("TECH_ID", assignedTechId);
-                            intent.putExtra("CUSTOMER_ID", currentUid);
-                            intent.putExtra("NAME", assignedTechName);
-                            startActivity(intent);
-                        });
-                    }
                 } else {
                     Toast.makeText(this, "No technician assigned yet", Toast.LENGTH_SHORT).show();
                 }
@@ -204,11 +171,6 @@ public class TrackServiceActivity extends AppCompatActivity {
         if (btnChat != null) {
             btnChat.setColorFilter(color);
             btnChat.setEnabled(enabled);
-        }
-
-        if (btnCall != null) {
-            btnCall.setColorFilter(color);
-            btnCall.setEnabled(enabled);
         }
     }
 
