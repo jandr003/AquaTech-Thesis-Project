@@ -59,49 +59,47 @@
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/btnZoomIn"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
             app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="12dp"
+            app:cardCornerRadius="20dp"
             app:cardElevation="6dp"
             app:strokeColor="#E2E8F0"
             app:strokeWidth="1dp">
 
-            <TextView
+            <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="+"
-                android:textColor="#2196F3"
-                android:textSize="24sp"
-                android:textStyle="bold" />
+                android:contentDescription="Zoom In"
+                android:padding="9dp"
+                android:src="@drawable/ic_zoom_in_vector"
+                app:tint="#2196F3" />
         </com.google.android.material.card.MaterialCardView>
 
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/btnZoomOut"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
             android:layout_marginTop="10dp"
             android:clickable="true"
             android:focusable="true"
             android:foreground="?attr/selectableItemBackground"
             app:cardBackgroundColor="@color/white"
-            app:cardCornerRadius="12dp"
+            app:cardCornerRadius="20dp"
             app:cardElevation="6dp"
             app:strokeColor="#E2E8F0"
             app:strokeWidth="1dp">
 
-            <TextView
+            <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:gravity="center"
-                android:text="—"
-                android:textColor="#2196F3"
-                android:textSize="20sp"
-                android:textStyle="bold" />
+                android:contentDescription="Zoom Out"
+                android:padding="9dp"
+                android:src="@drawable/ic_zoom_out_vector"
+                app:tint="#2196F3" />
         </com.google.android.material.card.MaterialCardView>
     </LinearLayout>
 
