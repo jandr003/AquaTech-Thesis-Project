@@ -230,4 +230,12 @@
     <string name="mins_away_format">%1$d mins away</string>
     <string name="aquatech_hub_label">AquaTech Hub</string>
     <string name="aqua_technician_fallback">Aqua Technician</string>
+
+    <string name="type_message_hint">Type a message...</string>
+    <string name="attach_doc_desc">Attach PDF Document</string>
+    <string name="attach_image_desc">Attach Gallery Image</string>
+    <string name="send_desc">Send</string>
+    <string name="voice_call_desc">Voice Call</string>
+    <string name="tech_partner_online">Technician Partner • Online</string>
+    <string name="cust_online">Customer • Online</string>
 </resources>
