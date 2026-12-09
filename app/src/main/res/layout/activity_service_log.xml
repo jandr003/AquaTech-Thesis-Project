@@ -176,7 +176,7 @@
                         android:id="@+id/techProfileAvatar"
                         android:layout_width="82dp"
                         android:layout_height="82dp"
-                        android:contentDescription="Technician Avatar"
+                        android:contentDescription="@string/technician_icon_desc"
                         android:scaleType="centerCrop"
                         android:src="@drawable/technician_avatar1"
                         app:layout_constraintBottom_toBottomOf="parent"
@@ -227,7 +227,7 @@
                             android:id="@+id/greaterThanIcon"
                             android:layout_width="22dp"
                             android:layout_height="22dp"
-                            android:contentDescription="Track Icon"
+                            android:contentDescription="@string/technician_icon_desc"
                             android:src="@drawable/ic_location_pin_vector"
                             app:tint="#2196F3" />
 
@@ -301,7 +301,7 @@
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
-                    android:contentDescription="Home Nav"
+                    android:contentDescription="@string/nav_home"
                     android:src="@drawable/ic_pdf_house"
                     app:tint="#64748B" />
 
@@ -330,7 +330,7 @@
                 <ImageView
                     android:layout_width="26dp"
                     android:layout_height="26dp"
-                    android:contentDescription="Request Nav"
+                    android:contentDescription="@string/nav_track_request"
                     android:src="@drawable/maps_and_flags__2__1"
                     app:tint="#2196F3" />
 
@@ -360,7 +360,7 @@
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
-                    android:contentDescription="Messages Nav"
+                    android:contentDescription="@string/nav_messages"
                     android:src="@drawable/ic_sleek_messages_vector"
                     app:tint="#64748B" />
 
@@ -389,7 +389,7 @@
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
-                    android:contentDescription="History Nav"
+                    android:contentDescription="@string/nav_history"
                     android:src="@drawable/ic_history_book_vector"
                     app:tint="#64748B" />
 
@@ -418,7 +418,7 @@
                 <ImageView
                     android:layout_width="22dp"
                     android:layout_height="22dp"
-                    android:contentDescription="Profile Nav"
+                    android:contentDescription="@string/nav_profile"
                     android:src="@drawable/ic_nav_profile"
                     app:tint="#64748B" />
 
