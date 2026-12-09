@@ -34,7 +34,7 @@
                     android:layout_alignParentEnd="true"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:clickable="true"
-                    android:contentDescription="Close"
+                    android:contentDescription="@string/back"
                     android:focusable="true"
                     android:padding="6dp"
                     android:src="@android:drawable/ic_menu_close_clear_cancel"
@@ -55,7 +55,7 @@
                     android:id="@+id/ivCallCenterIcon"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:contentDescription="Call Icon"
+                    android:contentDescription="@string/voice_call_desc"
                     android:padding="16dp"
                     android:src="@drawable/ic_call"
                     app:tint="#FFFFFF" />
@@ -69,7 +69,7 @@
                 android:layout_marginTop="16dp"
                 android:fontFamily="@font/poppins"
                 android:gravity="center"
-                android:text="Start Voice Call?"
+                android:text="@string/start_voice_call_title"
                 android:textColor="#1E293B"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -81,7 +81,7 @@
                 android:fontFamily="@font/poppins"
                 android:gravity="center"
                 android:lineSpacingExtra="2dp"
-                android:text="Initiate a direct voice call with your service partner for live updates."
+                android:text="@string/start_voice_call_sub"
                 android:textColor="#64748B"
                 android:textSize="12.5sp" />
 
@@ -92,7 +92,7 @@
                 android:layout_marginTop="20dp"
                 android:backgroundTint="#2196F3"
                 android:fontFamily="@font/poppins"
-                android:text="START CALL"
+                android:text="@string/start_call_btn"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
                 android:textSize="14sp"

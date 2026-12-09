@@ -238,4 +238,9 @@
     <string name="voice_call_desc">Voice Call</string>
     <string name="tech_partner_online">Technician Partner • Online</string>
     <string name="cust_online">Customer • Online</string>
+
+    <string name="start_voice_call_title">Start Voice Call?</string>
+    <string name="start_voice_call_sub">Initiate a direct voice call with your service partner for live updates.</string>
+    <string name="start_call_btn">START CALL</string>
+    <string name="call_target_format">Call %1$s?</string>
 </resources>
