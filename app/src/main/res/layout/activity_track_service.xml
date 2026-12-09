@@ -23,7 +23,7 @@
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
-            android:contentDescription="Back"
+            android:contentDescription="@string/back"
             android:focusable="true"
             android:padding="8dp"
             android:src="@drawable/arrow_back"
@@ -34,7 +34,7 @@
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins"
-            android:text="Track Technician Live"
+            android:text="@string/track_technician_live_title"
             android:textColor="@color/white"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -76,7 +76,7 @@
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:contentDescription="Zoom In"
+                android:contentDescription="@string/zoom_in_desc"
                 android:padding="9dp"
                 android:src="@drawable/ic_zoom_in_vector"
                 app:tint="#2196F3" />
@@ -99,7 +99,7 @@
             <ImageView
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:contentDescription="Zoom Out"
+                android:contentDescription="@string/zoom_out_desc"
                 android:padding="9dp"
                 android:src="@drawable/ic_zoom_out_vector"
                 app:tint="#2196F3" />

@@ -220,4 +220,14 @@
 
     <string name="ticket_req_code_format">#ASC%1$d-%2$s</string>
     <string name="sro_format">SRO-%1$s</string>
+
+    <string name="track_technician_live_title">Track Technician Live</string>
+    <string name="zoom_in_desc">Zoom In</string>
+    <string name="zoom_out_desc">Zoom Out</string>
+    <string name="calculating_eta">Calculating ETA...</string>
+    <string name="mins_away_placeholder">-- mins away</string>
+    <string name="arriving_soon">Arriving soon</string>
+    <string name="mins_away_format">%1$d mins away</string>
+    <string name="aquatech_hub_label">AquaTech Hub</string>
+    <string name="aqua_technician_fallback">Aqua Technician</string>
 </resources>

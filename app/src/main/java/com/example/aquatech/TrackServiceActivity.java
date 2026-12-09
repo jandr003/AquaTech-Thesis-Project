@@ -97,7 +97,7 @@ public class TrackServiceActivity extends AppCompatActivity {
                     intent.putExtra("TECH_NAME", assignedTechName);
                     startActivity(intent);
                 } else {
-                    Toast.makeText(this, "No technician assigned yet", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(this, getString(R.string.tech_not_assigned_toast), Toast.LENGTH_SHORT).show();
                 }
             });
         }
@@ -133,19 +133,19 @@ public class TrackServiceActivity extends AppCompatActivity {
 
                             if (assignedTechId == null || assignedTechId.isEmpty()) {
                                 if (tvTechName != null) {
-                                    tvTechName.setText("Waiting for Technician...");
+                                    tvTechName.setText(getString(R.string.waiting_for_technician));
                                 }
 
                                 updateCommunicationUI(false);
 
                                 if (tvEta != null) {
-                                    tvEta.setText("-- mins away");
+                                    tvEta.setText(getString(R.string.mins_away_placeholder));
                                 }
 
-                                updateTechAndRoute(COMPANY_LOC, "AquaTech Hub", custLoc);
+                                updateTechAndRoute(COMPANY_LOC, getString(R.string.aquatech_hub_label), custLoc);
                             } else {
                                 if (tvTechName != null) {
-                                    tvTechName.setText(assignedTechName != null ? assignedTechName : "Aqua Technician");
+                                    tvTechName.setText(assignedTechName != null ? assignedTechName : getString(R.string.aqua_technician_fallback));
                                 }
 
                                 if (tvTechPhone != null) {
@@ -187,9 +187,9 @@ public class TrackServiceActivity extends AppCompatActivity {
 
                 if (tLat != null && tLng != null && tLat != 0) {
                     GeoPoint techLoc = new GeoPoint(tLat, tLng);
-                    updateTechAndRoute(techLoc, "Technician", custLoc);
+                    updateTechAndRoute(techLoc, getString(R.string.tech_name_fallback), custLoc);
                 } else {
-                    updateTechAndRoute(COMPANY_LOC, "AquaTech Hub", custLoc);
+                    updateTechAndRoute(COMPANY_LOC, getString(R.string.aquatech_hub_label), custLoc);
                 }
             }
 
@@ -211,7 +211,7 @@ public class TrackServiceActivity extends AppCompatActivity {
         }
 
         techMarker.setPosition(techLoc);
-        techMarker.setTitle(label != null ? label : "Technician");
+        techMarker.setTitle(label != null ? label : getString(R.string.tech_name_fallback));
 
         long currentTime = System.currentTimeMillis();
         if (custLoc != null && (currentTime - lastRouteRequestTime > 3000)) {
@@ -301,9 +301,9 @@ public class TrackServiceActivity extends AppCompatActivity {
 
                 if (tvEta != null) {
                     if (minutes <= 1) {
-                        tvEta.setText("Arriving soon");
+                        tvEta.setText(getString(R.string.arriving_soon));
                     } else {
-                        tvEta.setText(minutes + " mins away");
+                        tvEta.setText(getString(R.string.mins_away_format, minutes));
                     }
                 }
 
