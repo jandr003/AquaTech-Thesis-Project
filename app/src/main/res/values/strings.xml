@@ -275,4 +275,13 @@
     <string name="report_reason_pricing">Incorrect Pricing or Overcharging</string>
     <string name="report_reason_safety">Safety or Compliance Concern</string>
     <string name="report_submitted_toast">Report submitted to Dispatch Admin. Thank you.</string>
+
+    <string name="customer_details_title">Customer Details</string>
+    <string name="contact_location_info_label">CONTACT &amp; LOCATION INFO</string>
+    <string name="service_address_label">Service Address</string>
+    <string name="active_service_ticket_label">ACTIVE SERVICE TICKET</string>
+    <string name="sro_ticket_code_label">SRO Ticket Code</string>
+    <string name="purifier_unit_label">Purifier Unit</string>
+    <string name="scheduled_time_label">Scheduled Time</string>
+    <string name="scheduled_appointment_fallback">Scheduled Appointment</string>
 </resources>

@@ -189,7 +189,7 @@ public class CustomerDetailActivity extends AppCompatActivity {
 
                         if (tvCustSchedule != null) {
                             String displaySched = (date != null ? date : "") + (timeRange != null ? " | " + timeRange : "");
-                            tvCustSchedule.setText(displaySched.isEmpty() ? "Scheduled Appointment" : displaySched);
+                            tvCustSchedule.setText(displaySched.isEmpty() ? getString(R.string.scheduled_appointment_fallback) : displaySched);
                         }
 
                         String reqAddress = ds.child("address").getValue(String.class);

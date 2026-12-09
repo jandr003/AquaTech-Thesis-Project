@@ -138,9 +138,9 @@ public class TechnicianDetailActivity extends AppCompatActivity {
 
                     if (tvTechDetailExperience != null) {
                         if (experience != null && !experience.isEmpty()) {
-                            tvTechDetailExperience.setText(experience + " Experience with AquaTech");
+                            tvTechDetailExperience.setText(getString(R.string.tech_experience_format, experience));
                         } else {
-                            tvTechDetailExperience.setText("3+ Years Experience with AquaTech");
+                            tvTechDetailExperience.setText(getString(R.string.tech_experience_fallback));
                         }
                     }
 
@@ -152,18 +152,18 @@ public class TechnicianDetailActivity extends AppCompatActivity {
                     Double ratingVal = snapshot.child("rating").getValue(Double.class);
                     if (tvTechDetailRating != null) {
                         if (ratingVal != null && ratingVal > 0) {
-                            tvTechDetailRating.setText(String.format(Locale.US, "⭐ %.1f / 5.0", ratingVal));
+                            tvTechDetailRating.setText(getString(R.string.tech_rating_format, ratingVal));
                         } else {
-                            tvTechDetailRating.setText("⭐ 4.9 / 5.0");
+                            tvTechDetailRating.setText(getString(R.string.tech_rating_fallback));
                         }
                     }
 
                     Long jobsCount = snapshot.child("completedJobs").getValue(Long.class);
                     if (tvTechDetailJobs != null) {
                         if (jobsCount != null && jobsCount > 0) {
-                            tvTechDetailJobs.setText(jobsCount + "+ Jobs");
+                            tvTechDetailJobs.setText(getString(R.string.tech_jobs_format, jobsCount));
                         } else {
-                            tvTechDetailJobs.setText("120+ Jobs");
+                            tvTechDetailJobs.setText(getString(R.string.tech_jobs_fallback));
                         }
                     }
 
@@ -317,17 +317,17 @@ public class TechnicianDetailActivity extends AppCompatActivity {
 
         if (btnSubmit != null) {
             btnSubmit.setOnClickListener(v -> {
-                String reason = "Unprofessional Behavior or Rude Conduct";
+                String reason = getString(R.string.report_reason_rude);
                 if (rgReasons != null) {
                     int checkedId = rgReasons.getCheckedRadioButtonId();
                     if (checkedId == R.id.rbReason2) {
-                        reason = "Late Arrival or No Show";
+                        reason = getString(R.string.report_reason_late);
                     } else if (checkedId == R.id.rbReason3) {
-                        reason = "Incomplete or Poor Installation Work";
+                        reason = getString(R.string.report_reason_poor);
                     } else if (checkedId == R.id.rbReason4) {
-                        reason = "Incorrect Pricing or Overcharging";
+                        reason = getString(R.string.report_reason_pricing);
                     } else if (checkedId == R.id.rbReason5) {
-                        reason = "Safety or Compliance Concern";
+                        reason = getString(R.string.report_reason_safety);
                     }
                 }
 
@@ -368,7 +368,7 @@ public class TechnicianDetailActivity extends AppCompatActivity {
         );
 
         adminLogsRef.setValue(logModel).addOnSuccessListener(aVoid -> {
-            Toast.makeText(TechnicianDetailActivity.this, "Report submitted to Dispatch Admin. Thank you.", Toast.LENGTH_LONG).show();
+            Toast.makeText(TechnicianDetailActivity.this, getString(R.string.report_submitted_toast), Toast.LENGTH_LONG).show();
         });
     }
 }
