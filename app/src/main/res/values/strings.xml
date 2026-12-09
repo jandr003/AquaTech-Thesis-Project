@@ -202,4 +202,22 @@
     <string name="part_smsf_10u_sediment">SMSF 10u SEDIMENT FILTER</string>
     <string name="part_way_valve">1/4 WAY VALVE</string>
     <string name="part_replacement_part">REPLACEMENT PART</string>
+
+    <string name="status_no_active_request">NO ACTIVE REQUEST</string>
+    <string name="status_open">OPEN</string>
+    <string name="status_in_progress">IN PROGRESS</string>
+    <string name="status_completed">COMPLETED</string>
+
+    <string name="completed_by_label">COMPLETED BY</string>
+    <string name="no_assigned_tech">No assigned technician</string>
+    <string name="no_active_schedule">No active schedule</string>
+    <string name="no_active_ticket">No active ticket</string>
+    <string name="service_fulfilled">SERVICE FULFILLED</string>
+
+    <string name="map_waiting_no_req">Waiting for active service request...</string>
+    <string name="map_waiting_tech_accept">Waiting for technician to accept your ticket...</string>
+    <string name="map_service_completed_notice">Service completed. Submit new request to track.</string>
+
+    <string name="ticket_req_code_format">#ASC%1$d-%2$s</string>
+    <string name="sro_format">SRO-%1$s</string>
 </resources>

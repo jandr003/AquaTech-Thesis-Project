@@ -42,12 +42,15 @@ import org.osmdroid.views.MapView;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Calendar;
+import java.util.HashMap;
+import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 
 public class ServiceLogActivity extends AppCompatActivity {
 
-    private TextView SroNumber, tvTechName, tvDateTime;
+    private TextView SroNumber, tvTicketReqCode, tvAquaTechnician, tvTechName, tvDateTime, tvTrackLabel;
     private RecyclerView rvOrders;
     private ImageView greaterThanIcon, btnBack, techProfileAvatar;
     private CardView mapTrackCard;
@@ -78,8 +81,11 @@ public class ServiceLogActivity extends AppCompatActivity {
     private void initializeViews() {
         btnBack = findViewById(R.id.btnBack);
         SroNumber = findViewById(R.id.SroNumber);
+        tvTicketReqCode = findViewById(R.id.tvTicketReqCode);
+        tvAquaTechnician = findViewById(R.id.tvAquaTechnician);
         tvTechName = findViewById(R.id.tvTechName);
         tvDateTime = findViewById(R.id.tvDateTime);
+        tvTrackLabel = findViewById(R.id.tvTrackLabel);
         greaterThanIcon = findViewById(R.id.greaterThanIcon);
         techProfileAvatar = findViewById(R.id.techProfileAvatar);
         mapTrackCard = findViewById(R.id.mapTrackCard);
@@ -112,6 +118,7 @@ public class ServiceLogActivity extends AppCompatActivity {
 
     private void setupFirebaseRequestListener() {
         if (currentUid == null) {
+            displayEmptyState();
             return;
         }
 
@@ -125,58 +132,172 @@ public class ServiceLogActivity extends AppCompatActivity {
                     for (DataSnapshot ds : snapshot.getChildren()) {
                         displayRequestData(ds);
                     }
-                } else if (tvTechName != null) {
-                    tvTechName.setText(getString(R.string.no_active_request));
+                } else {
+                    displayEmptyState();
                 }
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
                 Log.e("SERVICE_LOG", "Error: " + error.getMessage());
+                displayEmptyState();
             }
         });
     }
 
+    private void displayEmptyState() {
+        TextView tvStatusPill = findViewById(R.id.assignedTech);
+        if (tvStatusPill != null) {
+            tvStatusPill.setText(getString(R.string.status_no_active_request));
+        }
+
+        fetchUserReferenceNumber();
+
+        if (tvTicketReqCode != null) {
+            tvTicketReqCode.setText(getString(R.string.no_active_ticket));
+        }
+
+        if (tvAquaTechnician != null) {
+            tvAquaTechnician.setText(getString(R.string.assigned_technician_label));
+        }
+
+        if (tvTechName != null) {
+            tvTechName.setText(getString(R.string.no_assigned_tech));
+        }
+
+        if (tvDateTime != null) {
+            tvDateTime.setText(getString(R.string.no_active_schedule));
+        }
+
+        if (tvTrackLabel != null) {
+            tvTrackLabel.setText(getString(R.string.map_waiting_no_req));
+        }
+
+        if (techProfileAvatar != null) {
+            techProfileAvatar.setImageResource(R.drawable.technician_avatar1);
+        }
+
+        orderList.clear();
+        if (orderAdapter != null) {
+            orderAdapter.notifyDataSetChanged();
+        }
+
+        if (mapTrackCard != null) {
+            mapTrackCard.setAlpha(0.4f);
+        }
+    }
+
+    private void fetchUserReferenceNumber() {
+        if (currentUid == null) {
+            if (SroNumber != null) {
+                SroNumber.setText(getString(R.string.ref_no_fallback));
+            }
+            return;
+        }
+
+        FirebaseDatabase.getInstance(DB_URL).getReference("Users").child(currentUid)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
+                    @Override
+                    public void onDataChange(@NonNull DataSnapshot snapshot) {
+                        String ref = snapshot.child("referenceNo").getValue(String.class);
+                        if (ref != null && !ref.isEmpty()) {
+                            String formatted = ref.toUpperCase(Locale.ROOT).startsWith("SRO-") ? ref.toUpperCase(Locale.ROOT) : "SRO-" + ref;
+                            if (SroNumber != null) {
+                                SroNumber.setText(formatted);
+                            }
+                        } else if (SroNumber != null) {
+                            SroNumber.setText(getString(R.string.ref_no_fallback));
+                        }
+                    }
+
+                    @Override
+                    public void onCancelled(@NonNull DatabaseError error) {
+                        if (SroNumber != null) {
+                            SroNumber.setText(getString(R.string.ref_no_fallback));
+                        }
+                    }
+                });
+    }
+
     private void displayRequestData(DataSnapshot ds) {
         if (ds == null) {
+            displayEmptyState();
             return;
         }
 
         currentTicketId = ds.getKey();
-        String sro = ds.child("referenceNo").getValue(String.class);
-        if (sro == null) {
-            sro = ds.child("sroNumber").getValue(String.class);
-        }
-        if (sro == null) {
-            sro = ds.child("refNo").getValue(String.class);
-        }
-
-        if (SroNumber != null && sro != null) {
-            String cleanTicket = sro.startsWith("SRO-") ? sro.substring(4) : sro;
-            SroNumber.setText(cleanTicket);
-        }
-
         currentStatus = ds.child("status").getValue(String.class);
         assignedTechId = ds.child("assignedTechId").getValue(String.class);
         String assignedTechName = ds.child("assignedTechName").getValue(String.class);
         String avatarUrl = ds.child("techAvatarUrl").getValue(String.class);
 
-        TextView tvStatusPill = findViewById(R.id.assignedTech);
-        if (tvStatusPill != null) {
-            String statusUpper = currentStatus != null ? currentStatus.toUpperCase() : "PENDING";
-            tvStatusPill.setText(statusUpper);
+        String rawSro = ds.child("referenceNo").getValue(String.class);
+        if (rawSro == null) {
+            rawSro = ds.child("sroNumber").getValue(String.class);
+        }
+        if (rawSro == null) {
+            rawSro = ds.child("refNo").getValue(String.class);
         }
 
-        boolean isFinished = "Completed".equalsIgnoreCase(currentStatus) ||
-                "Submission".equalsIgnoreCase(currentStatus) ||
-                "Cancelled".equalsIgnoreCase(currentStatus);
+        if (SroNumber != null) {
+            if (rawSro != null && !rawSro.isEmpty()) {
+                String formattedSro = rawSro.toUpperCase(Locale.ROOT).startsWith("SRO-") ? rawSro.toUpperCase(Locale.ROOT) : "SRO-" + rawSro;
+                SroNumber.setText(formattedSro);
+            } else {
+                fetchUserReferenceNumber();
+            }
+        }
+
+        int currentYear = Calendar.getInstance().get(Calendar.YEAR);
+        String ticketNumStr = currentTicketId != null ? currentTicketId : "00001";
+        if (ticketNumStr.startsWith("-") || ticketNumStr.length() > 8) {
+            ticketNumStr = String.format(Locale.ROOT, "%05d", Math.abs(ticketNumStr.hashCode() % 100000));
+        }
+
+        boolean isCompleted = "Completed".equalsIgnoreCase(currentStatus) ||
+                "Submission".equalsIgnoreCase(currentStatus);
+        boolean isCancelled = "Cancelled".equalsIgnoreCase(currentStatus) ||
+                "Rejected".equalsIgnoreCase(currentStatus);
+        boolean isAccepted = "In Progress".equalsIgnoreCase(currentStatus) ||
+                "Accepted".equalsIgnoreCase(currentStatus);
+
+        TextView tvStatusPill = findViewById(R.id.assignedTech);
+        if (tvStatusPill != null) {
+            if (isCompleted) {
+                tvStatusPill.setText(getString(R.string.status_completed));
+            } else if (isAccepted) {
+                tvStatusPill.setText(getString(R.string.status_in_progress));
+            } else if (isCancelled) {
+                tvStatusPill.setText(currentStatus.toUpperCase(Locale.ROOT));
+            } else {
+                tvStatusPill.setText(getString(R.string.status_open));
+            }
+        }
+
+        if (tvTicketReqCode != null) {
+            if (isCompleted) {
+                tvTicketReqCode.setText(getString(R.string.service_fulfilled));
+            } else {
+                tvTicketReqCode.setText(getString(R.string.ticket_req_code_format, currentYear, ticketNumStr));
+            }
+        }
+
+        if (tvAquaTechnician != null) {
+            if (isCompleted) {
+                tvAquaTechnician.setText(getString(R.string.completed_by_label));
+            } else {
+                tvAquaTechnician.setText(getString(R.string.assigned_technician_label));
+            }
+        }
 
         if (tvTechName != null) {
-            String nameToDisplay = (assignedTechName != null && !assignedTechName.trim().isEmpty()) ? assignedTechName : getString(R.string.waiting_for_technician);
-            if (isFinished && assignedTechName != null && !assignedTechName.trim().isEmpty()) {
-                nameToDisplay += getString(R.string.service_finished_suffix);
+            if (assignedTechName != null && !assignedTechName.trim().isEmpty()) {
+                tvTechName.setText(assignedTechName);
+            } else if (isCompleted) {
+                tvTechName.setText(getString(R.string.tech_name_fallback));
+            } else {
+                tvTechName.setText(getString(R.string.waiting_for_technician));
             }
-            tvTechName.setText(nameToDisplay);
         }
 
         if (techProfileAvatar != null) {
@@ -193,13 +314,6 @@ public class ServiceLogActivity extends AppCompatActivity {
             }
         }
 
-        if ("Completed".equalsIgnoreCase(currentStatus)) {
-            Boolean rated = ds.child("rated").getValue(Boolean.class);
-            if (rated == null || !rated) {
-                showRatingDialog(currentTicketId, assignedTechName, assignedTechId);
-            }
-        }
-
         String dateStr = ds.child("date").getValue(String.class);
         String timeRange = ds.child("timeRange").getValue(String.class);
         if (tvDateTime != null) {
@@ -207,11 +321,35 @@ public class ServiceLogActivity extends AppCompatActivity {
             tvDateTime.setText(display.isEmpty() ? getString(R.string.not_scheduled) : display);
         }
 
-        updateOrdersList(ds);
+        if (tvTrackLabel != null) {
+            if (isCompleted) {
+                tvTrackLabel.setText(getString(R.string.map_service_completed_notice));
+            } else if (isAccepted && assignedTechId != null) {
+                tvTrackLabel.setText(getString(R.string.tap_to_track_live));
+            } else {
+                tvTrackLabel.setText(getString(R.string.map_waiting_tech_accept));
+            }
+        }
+
+        if (isCompleted) {
+            orderList.clear();
+            if (orderAdapter != null) {
+                orderAdapter.notifyDataSetChanged();
+            }
+        } else {
+            updateOrdersList(ds);
+        }
 
         if (mapTrackCard != null) {
-            boolean canTrack = assignedTechId != null && !isFinished;
+            boolean canTrack = isAccepted && assignedTechId != null;
             mapTrackCard.setAlpha(canTrack ? 1.0f : 0.4f);
+        }
+
+        if ("Completed".equalsIgnoreCase(currentStatus)) {
+            Boolean rated = ds.child("rated").getValue(Boolean.class);
+            if (rated == null || !rated) {
+                showRatingDialog(currentTicketId, assignedTechName, assignedTechId);
+            }
         }
     }
 
