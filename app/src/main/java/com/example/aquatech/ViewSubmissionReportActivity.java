@@ -105,27 +105,29 @@ public class ViewSubmissionReportActivity extends AppCompatActivity {
                         }
 
                         if (tvTicketID != null) {
-                            tvTicketID.setText("#" + (tId != null ? tId : ticketId));
+                            tvTicketID.setText(getString(R.string.ticket_id_format, (tId != null ? tId : ticketId)));
                         }
 
                         String refNo = ds.child("referenceNo").getValue(String.class);
                         if (tvRefSro != null) {
-                            tvRefSro.setText("Reference Number: " + (refNo != null && !refNo.isEmpty() ? refNo : "SRO-000000001"));
+                            String validRef = (refNo != null && !refNo.isEmpty()) ? refNo : getString(R.string.ref_no_fallback);
+                            tvRefSro.setText(getString(R.string.ref_no_format, validRef));
                         }
 
                         String tech = ds.child("assignedTechName").getValue(String.class);
                         if (tvTechName != null) {
-                            tvTechName.setText(tech != null ? tech : "Technician");
+                            tvTechName.setText(tech != null ? tech : getString(R.string.tech_name_fallback));
                         }
 
                         String techPhone = ds.child("techPhone").getValue(String.class);
                         if (tvTechPhone != null) {
-                            tvTechPhone.setText("Phone: " + (techPhone != null && !techPhone.isEmpty() ? techPhone : "+63 912 345 6789"));
+                            String validPhone = (techPhone != null && !techPhone.isEmpty()) ? techPhone : getString(R.string.tech_phone_fallback);
+                            tvTechPhone.setText(getString(R.string.phone_format, validPhone));
                         }
 
                         String customer = ds.child("customerName").getValue(String.class);
                         if (tvCustomerName != null) {
-                            tvCustomerName.setText(customer != null ? customer : "Customer");
+                            tvCustomerName.setText(customer != null ? customer : getString(R.string.customer_name_fallback));
                         }
 
                         String custPhone = ds.child("contactNumber").getValue(String.class);
@@ -134,12 +136,14 @@ public class ViewSubmissionReportActivity extends AppCompatActivity {
                         }
 
                         if (tvCustomerPhone != null) {
-                            tvCustomerPhone.setText("Phone: " + (custPhone != null && !custPhone.isEmpty() ? custPhone : "+63 998 961 9845"));
+                            String validCustPhone = (custPhone != null && !custPhone.isEmpty()) ? custPhone : getString(R.string.cust_phone_fallback);
+                            tvCustomerPhone.setText(getString(R.string.phone_format, validCustPhone));
                         }
 
                         String address = ds.child("address").getValue(String.class);
                         if (tvAddress != null) {
-                            tvAddress.setText("Address: " + (address != null ? address : "N/A"));
+                            String validAddr = (address != null ? address : getString(R.string.address_na));
+                            tvAddress.setText(getString(R.string.address_format, validAddr));
                         }
 
                         String serviceType = getServiceTypeFromSnapshot(ds);
@@ -149,12 +153,12 @@ public class ViewSubmissionReportActivity extends AppCompatActivity {
 
                         String partsList = getPartsReplacedSummary(ds);
                         if (tvPartsUsed != null) {
-                            tvPartsUsed.setText("Items Replaced: " + partsList);
+                            tvPartsUsed.setText(getString(R.string.items_replaced_format, partsList));
                         }
 
                         String remarks = ds.child("technicianRemarks").getValue(String.class);
                         if (tvRemarks != null) {
-                            tvRemarks.setText(remarks != null && !remarks.isEmpty() ? remarks : "No technician remarks provided.");
+                            tvRemarks.setText(remarks != null && !remarks.isEmpty() ? remarks : getString(R.string.no_remarks_provided));
                         }
 
                         String proofUrl = ds.child("proofImageUrl").getValue(String.class);
@@ -177,19 +181,19 @@ public class ViewSubmissionReportActivity extends AppCompatActivity {
     private String getServiceTypeFromSnapshot(DataSnapshot ds) {
         List<String> categories = new ArrayList<>();
         if (hasQty(ds, "qty_wayvalve")) {
-            categories.add("Installation Kit");
+            categories.add(getString(R.string.service_installation_kit));
         }
 
         if (hasQty(ds, "qty_aquatal") || hasQty(ds, "qty_uvlamp") || hasQty(ds, "qty_touchpanel") || hasQty(ds, "qty_pbcboard")) {
-            categories.add("Other Parts");
+            categories.add(getString(R.string.service_other_parts));
         }
 
         if (hasQty(ds, "qty_cbc") || hasQty(ds, "qty_sediment") || hasQty(ds, "qty_inline") || hasQty(ds, "qty_smsf1") || hasQty(ds, "qty_smsf10")) {
-            categories.add("Filter Preventive");
+            categories.add(getString(R.string.service_filter_preventive));
         }
 
         if (categories.isEmpty()) {
-            return "General Service";
+            return getString(R.string.service_general);
         }
 
         if (categories.size() == 1) {
@@ -217,7 +221,7 @@ public class ViewSubmissionReportActivity extends AppCompatActivity {
         addPartIfQty(ds, "qty_smsf10", "SMSF-10 Filter", parts);
 
         if (parts.isEmpty()) {
-            return "General Inspection & Maintenance (No replacement parts needed)";
+            return getString(R.string.no_parts_needed);
         }
 
         StringBuilder sb = new StringBuilder();

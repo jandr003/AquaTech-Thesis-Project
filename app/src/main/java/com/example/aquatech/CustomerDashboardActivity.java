@@ -173,11 +173,11 @@ public class CustomerDashboardActivity extends AppCompatActivity {
                             unitValue.setText(rootUnit);
                         }
                         if (unitName != null) {
-                            unitName.setText(rootSerial != null ? rootSerial : "---");
+                            unitName.setText(rootSerial != null ? rootSerial : getString(R.string.dash_dash_placeholder));
                             unitName.setVisibility(showSerial ? View.VISIBLE : View.GONE);
                         }
                         if (refValue != null) {
-                            refValue.setText(rootRef != null ? rootRef : "---");
+                            refValue.setText(rootRef != null ? rootRef : getString(R.string.dash_dash_placeholder));
                             refValue.setVisibility(showTicket ? View.VISIBLE : View.GONE);
                         }
                         View refLabel = findViewById(R.id.refNumber);
@@ -235,10 +235,10 @@ public class CustomerDashboardActivity extends AppCompatActivity {
                                 unitValue.setText(rootUnit);
                             }
                             if (unitName != null) {
-                                unitName.setText(rootSerial != null ? rootSerial : "---");
+                                unitName.setText(rootSerial != null ? rootSerial : getString(R.string.dash_dash_placeholder));
                             }
                             if (refValue != null) {
-                                refValue.setText(rootRef != null ? rootRef : "---");
+                                refValue.setText(rootRef != null ? rootRef : getString(R.string.dash_dash_placeholder));
                             }
                             if (imgDispenser != null) {
                                 imgDispenser.setImageResource(getImageForUnit(rootUnit));
@@ -256,13 +256,13 @@ public class CustomerDashboardActivity extends AppCompatActivity {
                                     String sro = lastUnit.child("referenceNo").getValue(String.class);
 
                                     if (unitValue != null) {
-                                        unitValue.setText(uLabel != null ? uLabel : "---");
+                                        unitValue.setText(uLabel != null ? uLabel : getString(R.string.dash_dash_placeholder));
                                     }
                                     if (unitName != null) {
-                                        unitName.setText(uSerial != null ? uSerial : "---");
+                                        unitName.setText(uSerial != null ? uSerial : getString(R.string.dash_dash_placeholder));
                                     }
                                     if (refValue != null) {
-                                        refValue.setText(sro != null ? sro : "---");
+                                        refValue.setText(sro != null ? sro : getString(R.string.dash_dash_placeholder));
                                     }
                                     if (imgDispenser != null && uLabel != null) {
                                         imgDispenser.setImageResource(getImageForUnit(uLabel));
@@ -282,16 +282,16 @@ public class CustomerDashboardActivity extends AppCompatActivity {
 
     private void clearSampleData() {
         if (customerUserName != null) {
-            customerUserName.setText("Loading...");
+            customerUserName.setText(getString(R.string.dash_loading));
         }
         if (refValue != null) {
-            refValue.setText("---");
+            refValue.setText(getString(R.string.dash_dash_placeholder));
         }
         if (unitValue != null) {
-            unitValue.setText("---");
+            unitValue.setText(getString(R.string.dash_dash_placeholder));
         }
         if (unitName != null) {
-            unitName.setText("---");
+            unitName.setText(getString(R.string.dash_dash_placeholder));
         }
         if (imgDispenser != null) {
             imgDispenser.setImageDrawable(null);
@@ -339,7 +339,7 @@ public class CustomerDashboardActivity extends AppCompatActivity {
                 String oldStatus = currentRequestStatus;
                 hasActiveRequest = false;
                 assignedTechId = null;
-                assignedTechName = "Technician";
+                assignedTechName = getString(R.string.tech_name_fallback);
                 currentRequestStatus = null;
                 currentTicketId = null;
 
@@ -363,7 +363,7 @@ public class CustomerDashboardActivity extends AppCompatActivity {
                             String tId = ds.child("assignedTechId").getValue(String.class);
                             if (tId != null && !tId.isEmpty()) {
                                 assignedTechId = tId;
-                                assignedTechName = (tName != null && !tName.isEmpty()) ? tName : "Technician";
+                                assignedTechName = (tName != null && !tName.isEmpty()) ? tName : getString(R.string.tech_name_fallback);
                             }
 
                             if (!isInitialRequestLoad && "In Progress".equalsIgnoreCase(status)) {
