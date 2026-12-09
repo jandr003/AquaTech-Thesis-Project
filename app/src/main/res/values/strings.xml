@@ -178,4 +178,28 @@
     <string name="submit_request_icon_desc">Submit Request Icon</string>
     <string name="swap_unit_icon_desc">Swap Registered Unit Icon</string>
     <string name="ask_aquabuddy_icon_desc">Ask AquaBuddy Icon</string>
+
+    <string name="track_service_request_title">Track Service Request</string>
+    <string name="assigned_technician_label">ASSIGNED TECHNICIAN</string>
+    <string name="tap_to_track_live">Tap to track your technician live ›</string>
+    <string name="ordered_service_parts_label">ORDERED SERVICE PARTS</string>
+    <string name="fetching_sro">Fetching SRO...</string>
+    <string name="no_active_request">No active request</string>
+    <string name="waiting_for_technician">Waiting for technician...</string>
+    <string name="service_finished_suffix"> (Service Finished)</string>
+    <string name="not_scheduled">Not scheduled</string>
+    <string name="tech_not_assigned_toast">Technician not yet assigned.</string>
+    <string name="ticket_finished_toast">Ticket finished. Tracking is no longer available.</string>
+
+    <string name="part_carbon_block_filter">CARBON BLOCK FILTER</string>
+    <string name="part_sediment_filter">SEDIMENT FILTER</string>
+    <string name="part_aquatal_unit">AQUATAL UNIT</string>
+    <string name="part_inline_filter">INLINE FILTER</string>
+    <string name="part_uv_lamp">UV LAMP</string>
+    <string name="part_touch_panel">TOUCH PANEL</string>
+    <string name="part_main_pbc_board">MAIN PBC BOARD</string>
+    <string name="part_smsf_1u_cbc">SMSF 1u CBC FILTER</string>
+    <string name="part_smsf_10u_sediment">SMSF 10u SEDIMENT FILTER</string>
+    <string name="part_way_valve">1/4 WAY VALVE</string>
+    <string name="part_replacement_part">REPLACEMENT PART</string>
 </resources>

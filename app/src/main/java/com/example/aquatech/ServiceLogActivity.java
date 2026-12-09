@@ -102,11 +102,11 @@ public class ServiceLogActivity extends AppCompatActivity {
         }
 
         if (tvTechName != null) {
-            tvTechName.setText("Loading...");
+            tvTechName.setText(getString(R.string.dash_loading));
         }
 
         if (SroNumber != null) {
-            SroNumber.setText("Fetching SRO...");
+            SroNumber.setText(getString(R.string.fetching_sro));
         }
     }
 
@@ -126,7 +126,7 @@ public class ServiceLogActivity extends AppCompatActivity {
                         displayRequestData(ds);
                     }
                 } else if (tvTechName != null) {
-                    tvTechName.setText("No active request");
+                    tvTechName.setText(getString(R.string.no_active_request));
                 }
             }
 
@@ -172,9 +172,9 @@ public class ServiceLogActivity extends AppCompatActivity {
                 "Cancelled".equalsIgnoreCase(currentStatus);
 
         if (tvTechName != null) {
-            String nameToDisplay = (assignedTechName != null && !assignedTechName.trim().isEmpty()) ? assignedTechName : "Waiting for technician...";
+            String nameToDisplay = (assignedTechName != null && !assignedTechName.trim().isEmpty()) ? assignedTechName : getString(R.string.waiting_for_technician);
             if (isFinished && assignedTechName != null && !assignedTechName.trim().isEmpty()) {
-                nameToDisplay += " (Service Finished)";
+                nameToDisplay += getString(R.string.service_finished_suffix);
             }
             tvTechName.setText(nameToDisplay);
         }
@@ -204,7 +204,7 @@ public class ServiceLogActivity extends AppCompatActivity {
         String timeRange = ds.child("timeRange").getValue(String.class);
         if (tvDateTime != null) {
             String display = (dateStr != null ? dateStr : "") + (timeRange != null ? " | " + timeRange : "");
-            tvDateTime.setText(display.isEmpty() ? "Not scheduled" : display);
+            tvDateTime.setText(display.isEmpty() ? getString(R.string.not_scheduled) : display);
         }
 
         updateOrdersList(ds);
@@ -371,39 +371,39 @@ public class ServiceLogActivity extends AppCompatActivity {
 
     private String getItemNameFromKey(String key) {
         if (key == null) {
-            return "REPLACEMENT PART";
+            return getString(R.string.part_replacement_part);
         }
 
         String k = key.toLowerCase(Locale.ROOT);
         if (k.contains("cbc") && !k.contains("smsf")) {
-            return "CARBON BLOCK FILTER";
+            return getString(R.string.part_carbon_block_filter);
         }
         if (k.contains("sediment") || k.contains("sed")) {
             if (k.contains("smsf10") || k.contains("smsf_10")) {
-                return "SMSF 10u SEDIMENT FILTER";
+                return getString(R.string.part_smsf_10u_sediment);
             }
-            return "SEDIMENT FILTER";
+            return getString(R.string.part_sediment_filter);
         }
         if (k.contains("aquatal")) {
-            return "AQUATAL UNIT";
+            return getString(R.string.part_aquatal_unit);
         }
         if (k.contains("inline")) {
-            return "INLINE FILTER";
+            return getString(R.string.part_inline_filter);
         }
         if (k.contains("uv")) {
-            return "UV LAMP";
+            return getString(R.string.part_uv_lamp);
         }
         if (k.contains("touch")) {
-            return "TOUCH PANEL";
+            return getString(R.string.part_touch_panel);
         }
         if (k.contains("pbc") || k.contains("pcb") || k.contains("board")) {
-            return "MAIN PBC BOARD";
+            return getString(R.string.part_main_pbc_board);
         }
         if (k.contains("smsf1") || k.contains("smsf_1")) {
-            return "SMSF 1u CBC FILTER";
+            return getString(R.string.part_smsf_1u_cbc);
         }
         if (k.contains("valve") || k.contains("way")) {
-            return "1/4 WAY VALVE";
+            return getString(R.string.part_way_valve);
         }
 
         String cleaned = k.replace("qty_", "")
@@ -414,7 +414,7 @@ public class ServiceLogActivity extends AppCompatActivity {
             return cleaned.toUpperCase(Locale.ROOT);
         }
 
-        return "REPLACEMENT PART";
+        return getString(R.string.part_replacement_part);
     }
 
     private String getItemSubFromKey(String key) {
@@ -478,7 +478,7 @@ public class ServiceLogActivity extends AppCompatActivity {
             return R.drawable.sediment0055_sediment_filter;
         }
         if (k.contains("aquatal")) {
-            return R.drawable.aquatal_png;
+            return R.drawable.AQUATAL_png;
         }
         if (k.contains("inline")) {
             return R.drawable.inline_filter;
@@ -641,7 +641,7 @@ public class ServiceLogActivity extends AppCompatActivity {
 
         View.OnClickListener trackClick = v -> {
             if (assignedTechId == null) {
-                Toast.makeText(this, "Technician not yet assigned.", Toast.LENGTH_SHORT).show();
+                Toast.makeText(this, getString(R.string.tech_not_assigned_toast), Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -650,7 +650,7 @@ public class ServiceLogActivity extends AppCompatActivity {
                     "Cancelled".equalsIgnoreCase(currentStatus);
 
             if (isFinished) {
-                Toast.makeText(this, "Ticket finished. Tracking is no longer available.", Toast.LENGTH_LONG).show();
+                Toast.makeText(this, getString(R.string.ticket_finished_toast), Toast.LENGTH_LONG).show();
                 return;
             }
 

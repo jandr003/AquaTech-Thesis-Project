@@ -23,7 +23,7 @@
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
-            android:contentDescription="Back"
+            android:contentDescription="@string/back"
             android:focusable="true"
             android:padding="8dp"
             android:src="@drawable/arrow_back"
@@ -35,7 +35,7 @@
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
             android:fontFamily="@font/poppins"
-            android:text="Track Service Request"
+            android:text="@string/track_service_request_title"
             android:textColor="@color/white"
             android:textSize="18sp"
             android:textStyle="bold" />
@@ -115,7 +115,7 @@
                         android:layout_marginTop="12dp"
                         android:fontFamily="@font/poppins"
                         android:letterSpacing="0.05"
-                        android:text="ASSIGNED TECHNICIAN"
+                        android:text="@string/assigned_technician_label"
                         android:textColor="#2196F3"
                         android:textSize="11sp"
                         android:textStyle="bold"
@@ -220,7 +220,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="6dp"
                             android:fontFamily="@font/poppins"
-                            android:text="Tap to track your technician live ›"
+                            android:text="@string/tap_to_track_live"
                             android:textColor="#2196F3"
                             android:textSize="14sp"
                             android:textStyle="bold" />
@@ -237,7 +237,7 @@
                 android:layout_marginTop="20dp"
                 android:fontFamily="@font/poppins"
                 android:letterSpacing="0.05"
-                android:text="ORDERED SERVICE PARTS"
+                android:text="@string/ordered_service_parts_label"
                 android:textColor="#333333"
                 android:textSize="11.5sp"
                 android:textStyle="bold" />
@@ -293,7 +293,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/poppins"
-                    android:text="Home"
+                    android:text="@string/nav_home"
                     android:textColor="#64748B"
                     android:textSize="11sp" />
 
@@ -322,7 +322,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/poppins"
-                    android:text="Track Request"
+                    android:text="@string/nav_track_request"
                     android:textColor="#2196F3"
                     android:textSize="11sp"
                     android:textStyle="bold" />
@@ -352,7 +352,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/poppins"
-                    android:text="Messages"
+                    android:text="@string/nav_messages"
                     android:textColor="#64748B"
                     android:textSize="11sp" />
 
@@ -381,7 +381,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/poppins"
-                    android:text="History"
+                    android:text="@string/nav_history"
                     android:textColor="#64748B"
                     android:textSize="11sp" />
 
@@ -410,7 +410,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/poppins"
-                    android:text="Profile"
+                    android:text="@string/nav_profile"
                     android:textColor="#64748B"
                     android:textSize="11sp" />
 
