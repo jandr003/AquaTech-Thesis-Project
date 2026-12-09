@@ -176,6 +176,7 @@
                 android:layout_height="32dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
+                android:contentDescription="@string/nav_messages"
                 android:focusable="true"
                 android:scaleType="fitCenter"
                 android:src="@drawable/chat_1"
