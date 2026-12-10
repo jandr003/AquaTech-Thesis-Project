@@ -42,6 +42,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
 
     private SharedMediaAdapter mediaAdapter;
     private final List<ChatMessage> mediaList = new ArrayList<>();
+    private final List<ChatMessage> masterMediaList = new ArrayList<>();
 
     private int currentTab = 1;
     private final String DB_URL = "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
@@ -193,6 +194,8 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
                 rvMedia.setLayoutManager(new LinearLayoutManager(this));
             }
         }
+
+        filterMediaList();
     }
 
     private void loadGroupMediaData() {
@@ -212,33 +215,54 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
                     return;
                 }
 
-                mediaList.clear();
+                masterMediaList.clear();
                 for (DataSnapshot ds : snapshot.getChildren()) {
                     ChatMessage msg = ds.getValue(ChatMessage.class);
                     if (msg != null) {
                         boolean hasMedia = msg.getFileUri() != null || msg.getFileUrl() != null;
                         boolean hasLink = msg.getText() != null && msg.getText().contains("http");
                         if (hasMedia || hasLink) {
-                            mediaList.add(msg);
+                            masterMediaList.add(msg);
                         }
                     }
                 }
 
-                if (tvEmpty != null) {
-                    tvEmpty.setVisibility(mediaList.isEmpty() ? View.VISIBLE : View.GONE);
-                }
-                if (rvMedia != null) {
-                    rvMedia.setVisibility(mediaList.isEmpty() ? View.GONE : View.VISIBLE);
-                }
-                if (mediaAdapter != null) {
-                    mediaAdapter.notifyDataSetChanged();
-                }
+                filterMediaList();
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
             }
         });
+    }
+
+    private void filterMediaList() {
+        mediaList.clear();
+        for (ChatMessage msg : masterMediaList) {
+            String name = msg.getFileName();
+            String text = msg.getText();
+            boolean isPdf = (name != null && name.toLowerCase().endsWith(".pdf")) || (text != null && text.toLowerCase().contains(".pdf"));
+            boolean isLink = text != null && text.contains("http") && !isPdf;
+            boolean isImage = !isPdf && !isLink;
+
+            if (currentTab == 1 && isImage) {
+                mediaList.add(msg);
+            } else if (currentTab == 2 && isPdf) {
+                mediaList.add(msg);
+            } else if (currentTab == 3 && isLink) {
+                mediaList.add(msg);
+            }
+        }
+
+        if (tvEmpty != null) {
+            tvEmpty.setVisibility(mediaList.isEmpty() ? View.VISIBLE : View.GONE);
+        }
+        if (rvMedia != null) {
+            rvMedia.setVisibility(mediaList.isEmpty() ? View.GONE : View.VISIBLE);
+        }
+        if (mediaAdapter != null) {
+            mediaAdapter.notifyDataSetChanged();
+        }
     }
 
     private void showSharedByFilterDialog() {
