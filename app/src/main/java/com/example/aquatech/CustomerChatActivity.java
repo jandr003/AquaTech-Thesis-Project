@@ -69,7 +69,10 @@ public class CustomerChatActivity extends AppCompatActivity {
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
             Window window = getWindow();
-            window.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN);
+            window.getDecorView().setSystemUiVisibility(
+                    View.SYSTEM_UI_FLAG_LAYOUT_STABLE |
+                    View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
+            );
             window.setStatusBarColor(Color.TRANSPARENT);
         }
 
@@ -215,15 +218,21 @@ public class CustomerChatActivity extends AppCompatActivity {
     }
 
     private void findActiveRequestByUsers() {
-        DatabaseReference serviceRequests = FirebaseDatabase.getInstance(DB_URL).getReference("ServiceRequests");
-        serviceRequests.orderByChild("userId").equalTo(customerId).addListenerForSingleValueEvent(new ValueEventListener() {
+        DatabaseReference serviceRequests = FirebaseDatabase.getInstance(DB_URL)
+                .getReference("ServiceRequests");
+        serviceRequests.orderByChild("userId")
+                .equalTo(customerId)
+                .addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
                 if (snapshot.exists()) {
                     for (DataSnapshot ds : snapshot.getChildren()) {
                         String assignedId = ds.child("assignedTechId").getValue(String.class);
                         String status = ds.child("status").getValue(String.class);
-                        if (techId != null && techId.equals(assignedId) && !"Completed".equalsIgnoreCase(status) && !"Cancelled".equalsIgnoreCase(status)) {
+                        boolean isAssignedTech = techId != null && techId.equals(assignedId);
+                        boolean isActive = !"Completed".equalsIgnoreCase(status) &&
+                                           !"Cancelled".equalsIgnoreCase(status);
+                        if (isAssignedTech && isActive) {
                             setupTicketStatusListener(ds.child("ticketId").getValue(String.class));
                             return;
                         }
