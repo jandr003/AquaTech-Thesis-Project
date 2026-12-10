@@ -40,7 +40,9 @@ public class TechnicianDetailActivity extends AppCompatActivity {
     private RecyclerView rvSharedMedia;
     private TextView tvEmptySharedMedia;
     private SharedMediaAdapter sharedMediaAdapter;
+    private final List<ChatMessage> allMessagesList = new ArrayList<>();
     private List<ChatMessage> sharedMediaList;
+    private int currentMediaTab = 1;
     private DatabaseReference dbRef;
     private final String DB_URL = "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
 
@@ -205,33 +207,18 @@ public class TechnicianDetailActivity extends AppCompatActivity {
         rvSharedMedia = findViewById(R.id.rvSharedMedia);
         tvEmptySharedMedia = findViewById(R.id.tvEmptySharedMedia);
 
-        View chipMedia = findViewById(R.id.chipTechMedia);
-        View chipFiles = findViewById(R.id.chipTechFiles);
-        View chipLinks = findViewById(R.id.chipTechLinks);
-
-        View.OnClickListener openFullSharedMedia = v -> {
-            String techId = getIntent().getStringExtra("TECH_ID");
-            String myUid = FirebaseAuth.getInstance().getUid();
-            String chatId = null;
-            if (techId != null && myUid != null) {
-                chatId = techId + "_" + myUid;
-            }
-
-            Intent intent = new Intent(TechnicianDetailActivity.this, GroupSharedMediaActivity.class);
-            if (chatId != null) {
-                intent.putExtra("CHAT_ID", chatId);
-            }
-            startActivity(intent);
-        };
+        TextView chipMedia = findViewById(R.id.chipTechMedia);
+        TextView chipFiles = findViewById(R.id.chipTechFiles);
+        TextView chipLinks = findViewById(R.id.chipTechLinks);
 
         if (chipMedia != null) {
-            chipMedia.setOnClickListener(openFullSharedMedia);
+            chipMedia.setOnClickListener(v -> selectMediaTab(1, chipMedia, chipFiles, chipLinks));
         }
         if (chipFiles != null) {
-            chipFiles.setOnClickListener(openFullSharedMedia);
+            chipFiles.setOnClickListener(v -> selectMediaTab(2, chipMedia, chipFiles, chipLinks));
         }
         if (chipLinks != null) {
-            chipLinks.setOnClickListener(openFullSharedMedia);
+            chipLinks.setOnClickListener(v -> selectMediaTab(3, chipMedia, chipFiles, chipLinks));
         }
 
         if (rvSharedMedia != null) {
@@ -244,6 +231,71 @@ public class TechnicianDetailActivity extends AppCompatActivity {
         }
     }
 
+    private void selectMediaTab(int tab, TextView chipMedia, TextView chipFiles, TextView chipLinks) {
+        currentMediaTab = tab;
+        int activeTextColor = Color.parseColor("#2196F3");
+        int inactiveTextColor = Color.parseColor("#64748B");
+
+        if (chipMedia != null) {
+            chipMedia.setTextColor(tab == 1 ? activeTextColor : inactiveTextColor);
+        }
+        if (chipFiles != null) {
+            chipFiles.setTextColor(tab == 2 ? activeTextColor : inactiveTextColor);
+        }
+        if (chipLinks != null) {
+            chipLinks.setTextColor(tab == 3 ? activeTextColor : inactiveTextColor);
+        }
+
+        filterAndDisplayMedia();
+    }
+
+    private void filterAndDisplayMedia() {
+        if (sharedMediaList == null) {
+            return;
+        }
+
+        sharedMediaList.clear();
+        for (ChatMessage msg : allMessagesList) {
+            if (msg == null) {
+                continue;
+            }
+
+            String name = msg.getFileName();
+            boolean isPdf = name != null && name.toLowerCase(Locale.ROOT).endsWith(".pdf");
+            String uriStr = msg.getFileUri();
+            if (uriStr == null || uriStr.isEmpty()) {
+                uriStr = msg.getFileUrl();
+            }
+            boolean hasMedia = uriStr != null && !uriStr.isEmpty();
+            String text = msg.getText();
+            boolean isLink = text != null && text.toLowerCase(Locale.ROOT).contains("http");
+
+            if (currentMediaTab == 1 && (hasMedia || !isPdf) && !isLink) {
+                if (hasMedia && !isPdf) {
+                    sharedMediaList.add(msg);
+                }
+            } else if (currentMediaTab == 2 && isPdf) {
+                sharedMediaList.add(msg);
+            } else if (currentMediaTab == 3 && isLink) {
+                sharedMediaList.add(msg);
+            }
+        }
+
+        boolean hasItems = !sharedMediaList.isEmpty();
+
+        if (tvEmptySharedMedia != null) {
+            tvEmptySharedMedia.setVisibility(hasItems ? View.GONE : View.VISIBLE);
+        }
+
+        if (rvSharedMedia != null) {
+            rvSharedMedia.setVisibility(hasItems ? View.VISIBLE : View.GONE);
+        }
+
+        if (sharedMediaAdapter != null) {
+            sharedMediaAdapter.notifyDataSetChanged();
+        }
+    }
+
     private void loadSharedMediaData() {
         String techId = getIntent().getStringExtra("TECH_ID");
         String myUid = FirebaseAuth.getInstance().getUid();
@@ -252,39 +304,44 @@ public class TechnicianDetailActivity extends AppCompatActivity {
         }
 
         String chatId1 = techId + "_" + myUid;
+        String chatId2 = myUid + "_" + techId;
+
         DatabaseReference chatRef = FirebaseDatabase.getInstance(DB_URL).getReference("UserChats").child(chatId1).child("messages");
 
         chatRef.addValueEventListener(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
-                if (sharedMediaList != null) {
-                    sharedMediaList.clear();
-                    for (DataSnapshot ds : snapshot.getChildren()) {
-                        ChatMessage msg = ds.getValue(ChatMessage.class);
-                        if (msg != null && (msg.getFileUri() != null || msg.getFileUrl() != null)) {
-                            sharedMediaList.add(msg);
+                allMessagesList.clear();
+                for (DataSnapshot ds : snapshot.getChildren()) {
+                    ChatMessage msg = ds.getValue(ChatMessage.class);
+                    if (msg != null) {
+                        allMessagesList.add(msg);
+                    }
+                }
+
+                if (allMessagesList.isEmpty()) {
+                    DatabaseReference chatRef2 = FirebaseDatabase.getInstance(DB_URL).getReference("UserChats").child(chatId2).child("messages");
+                    chatRef2.addListenerForSingleValueEvent(new ValueEventListener() {
+                        @Override
+                        public void onDataChange(@NonNull DataSnapshot snap2) {
+                            if (snap2.exists()) {
+                                for (DataSnapshot ds2 : snap2.getChildren()) {
+                                    ChatMessage msg2 = ds2.getValue(ChatMessage.class);
+                                    if (msg2 != null) {
+                                        allMessagesList.add(msg2);
+                                    }
+                                }
+                            }
+                            filterAndDisplayMedia();
                         }
-                    }
-                }
 
-                if (tvEmptySharedMedia != null && sharedMediaList != null) {
-                    if (sharedMediaList.isEmpty()) {
-                        tvEmptySharedMedia.setVisibility(View.VISIBLE);
-                    } else {
-                        tvEmptySharedMedia.setVisibility(View.GONE);
-                    }
-                }
-
-                if (rvSharedMedia != null && sharedMediaList != null) {
-                    if (sharedMediaList.isEmpty()) {
-                        rvSharedMedia.setVisibility(View.GONE);
-                    } else {
-                        rvSharedMedia.setVisibility(View.VISIBLE);
-                    }
-                }
-
-                if (sharedMediaAdapter != null) {
-                    sharedMediaAdapter.notifyDataSetChanged();
+                        @Override
+                        public void onCancelled(@NonNull DatabaseError error) {
+                            filterAndDisplayMedia();
+                        }
+                    });
+                } else {
+                    filterAndDisplayMedia();
                 }
             }
 

@@ -441,7 +441,8 @@
                         android:gravity="center"
                         android:text="@string/empty_shared_media"
                         android:textColor="#94A3B8"
-                        android:textSize="12sp" />
+                        android:textSize="12sp"
+                        tools:visibility="gone" />
 
                     <androidx.recyclerview.widget.RecyclerView
                         android:id="@+id/rvCustSharedMedia"
