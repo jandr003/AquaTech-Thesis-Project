@@ -1,10 +1,15 @@
 package com.example.aquatech;
 
 import android.app.AlertDialog;
+import android.app.Dialog;
 import android.graphics.Color;
+import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
+import android.view.Gravity;
+import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -239,12 +244,80 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
             }
         }
 
-        String[] namesArray = memberNames.toArray(new String[0]);
-        new AlertDialog.Builder(GroupSharedMediaActivity.this)
-                .setTitle("Shared By")
-                .setItems(namesArray, (dialog, which) -> {
-                    Toast.makeText(GroupSharedMediaActivity.this, "Filtering by: " + namesArray[which], Toast.LENGTH_SHORT).show();
-                })
-                .show();
+        Dialog dialog = new Dialog(this);
+        dialog.requestWindowFeature(Window.FEATURE_NO_TITLE);
+        dialog.setContentView(R.layout.dialog_shared_by_filter);
+
+        Window window = dialog.getWindow();
+        if (window != null) {
+            window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+            window.setGravity(Gravity.CENTER);
+            window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        }
+
+        ImageView btnClose = dialog.findViewById(R.id.btnCloseFilterDialog);
+        if (btnClose != null) {
+            btnClose.setOnClickListener(v -> dialog.dismiss());
+        }
+
+        RecyclerView rvMembers = dialog.findViewById(R.id.rvFilterMembers);
+        if (rvMembers != null) {
+            rvMembers.setLayoutManager(new LinearLayoutManager(this));
+            FilterMemberAdapter adapter = new FilterMemberAdapter(memberNames, name -> {
+                Toast.makeText(GroupSharedMediaActivity.this, "Filtering by: " + name, Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+            });
+            rvMembers.setAdapter(adapter);
+        }
+
+        dialog.show();
+    }
+
+    private static class FilterMemberAdapter extends RecyclerView.Adapter<FilterMemberAdapter.ViewHolder> {
+        private final List<String> items;
+        private final OnItemClickListener listener;
+
+        public interface OnItemClickListener {
+            void onItemClick(String name);
+        }
+
+        public FilterMemberAdapter(List<String> items, OnItemClickListener listener) {
+            this.items = items;
+            this.listener = listener;
+        }
+
+        @NonNull
+        @Override
+        public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+            View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_filter_member, parent, false);
+            return new ViewHolder(view);
+        }
+
+        @Override
+        public void onBindViewHolder(@NonNull ViewHolder positionHolder, int position) {
+            String name = items.get(position);
+            if (positionHolder.tvName != null) {
+                positionHolder.tvName.setText(name);
+            }
+            positionHolder.itemView.setOnClickListener(v -> {
+                if (listener != null) {
+                    listener.onItemClick(name);
+                }
+            });
+        }
+
+        @Override
+        public int getItemCount() {
+            return items.size();
+        }
+
+        public static class ViewHolder extends RecyclerView.ViewHolder {
+            TextView tvName;
+
+            public ViewHolder(@NonNull View itemView) {
+                super(itemView);
+                tvName = itemView.findViewById(R.id.tvFilterMemberName);
+            }
+        }
     }
 }
