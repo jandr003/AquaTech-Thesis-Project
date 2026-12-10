@@ -7,7 +7,9 @@ import android.graphics.drawable.ColorDrawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.text.Html;
+import android.view.Gravity;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.widget.EditText;
 import android.widget.ImageButton;
@@ -468,15 +470,20 @@ public class TechChatActivity extends AppCompatActivity {
         if (btnCall != null) {
             btnCall.setOnClickListener(v -> {
                 Dialog d = new Dialog(this);
+                d.requestWindowFeature(Window.FEATURE_NO_TITLE);
                 d.setContentView(R.layout.dialog_call_confirm);
 
-                if (d.getWindow() != null) {
-                    d.getWindow().setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                Window window = d.getWindow();
+                if (window != null) {
+                    window.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
+                    window.setGravity(Gravity.CENTER);
+                    window.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
                 }
 
                 TextView title = d.findViewById(R.id.tvRequestTitle);
                 if (title != null) {
-                    title.setText("Call " + customerName + "?");
+                    String targetName = (customerName != null && !customerName.isEmpty()) ? customerName : getString(R.string.customer_name_fallback);
+                    title.setText(getString(R.string.call_target_format, targetName));
                 }
 
                 View btnConfirm = d.findViewById(R.id.btnConfirmCall);
