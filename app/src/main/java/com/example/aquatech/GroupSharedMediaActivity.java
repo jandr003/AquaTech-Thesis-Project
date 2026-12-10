@@ -99,17 +99,9 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
             tabLinks.setOnClickListener(v -> selectTab(3));
         }
 
-        String chatId = getIntent().getStringExtra("CHAT_ID");
-        boolean isGroupChat = (chatId == null || chatId.isEmpty() || chatId.contains("TechniciansTeam") || chatId.contains("GroupChat"));
-
-        MaterialCardView chipSharedBy = findViewById(R.id.chipSharedBy);
-        if (chipSharedBy != null) {
-            if (isGroupChat) {
-                chipSharedBy.setVisibility(View.VISIBLE);
-                chipSharedBy.setOnClickListener(v -> showSharedByFilterDialog());
-            } else {
-                chipSharedBy.setVisibility(View.GONE);
-            }
+        View filterChipsScroll = findViewById(R.id.filterChipsScroll);
+        if (filterChipsScroll != null) {
+            filterChipsScroll.setVisibility(View.GONE);
         }
 
         MaterialCardView chipPhotos = findViewById(R.id.chipPhotos);
