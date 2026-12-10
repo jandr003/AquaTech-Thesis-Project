@@ -234,13 +234,18 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
     }
 
     private void showSharedByFilterDialog() {
-        List<String> memberNames = new ArrayList<>();
-        memberNames.add("All Members");
+        List<FilterMemberItem> filterItems = new ArrayList<>();
+        filterItems.add(new FilterMemberItem("All Members", null));
+
+        List<String> addedNames = new ArrayList<>();
+        addedNames.add("All Members");
 
         for (ChatMessage msg : mediaList) {
             String name = msg.getSenderName();
-            if (name != null && !name.isEmpty() && !memberNames.contains(name)) {
-                memberNames.add(name);
+            String senderId = msg.getSenderId();
+            if (name != null && !name.isEmpty() && !addedNames.contains(name)) {
+                addedNames.add(name);
+                filterItems.add(new FilterMemberItem(name, senderId));
             }
         }
 
@@ -263,7 +268,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         RecyclerView rvMembers = dialog.findViewById(R.id.rvFilterMembers);
         if (rvMembers != null) {
             rvMembers.setLayoutManager(new LinearLayoutManager(this));
-            FilterMemberAdapter adapter = new FilterMemberAdapter(memberNames, name -> {
+            FilterMemberAdapter adapter = new FilterMemberAdapter(filterItems, DB_URL, name -> {
                 Toast.makeText(GroupSharedMediaActivity.this, "Filtering by: " + name, Toast.LENGTH_SHORT).show();
                 dialog.dismiss();
             });
@@ -272,7 +277,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
             rvMembers.post(() -> {
                 int approxItemHeight = (int) (64 * getResources().getDisplayMetrics().density);
                 int maxVisibleItems = 4;
-                int calculatedHeight = Math.min(memberNames.size(), maxVisibleItems) * approxItemHeight;
+                int calculatedHeight = Math.min(filterItems.size(), maxVisibleItems) * approxItemHeight;
                 ViewGroup.LayoutParams params = rvMembers.getLayoutParams();
                 params.height = calculatedHeight;
                 rvMembers.setLayoutParams(params);
@@ -282,16 +287,36 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         dialog.show();
     }
 
+    public static class FilterMemberItem {
+        private final String name;
+        private final String senderId;
+
+        public FilterMemberItem(String name, String senderId) {
+            this.name = name;
+            this.senderId = senderId;
+        }
+
+        public String getName() {
+            return name;
+        }
+
+        public String getSenderId() {
+            return senderId;
+        }
+    }
+
     private static class FilterMemberAdapter extends RecyclerView.Adapter<FilterMemberAdapter.ViewHolder> {
-        private final List<String> items;
+        private final List<FilterMemberItem> items;
         private final OnItemClickListener listener;
+        private final String dbUrl;
 
         public interface OnItemClickListener {
             void onItemClick(String name);
         }
 
-        public FilterMemberAdapter(List<String> items, OnItemClickListener listener) {
+        public FilterMemberAdapter(List<FilterMemberItem> items, String dbUrl, OnItemClickListener listener) {
             this.items = items;
+            this.dbUrl = dbUrl;
             this.listener = listener;
         }
 
@@ -303,14 +328,38 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         }
 
         @Override
-        public void onBindViewHolder(@NonNull ViewHolder positionHolder, int position) {
-            String name = items.get(position);
-            if (positionHolder.tvName != null) {
-                positionHolder.tvName.setText(name);
+        public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+            FilterMemberItem item = items.get(position);
+            if (holder.tvName != null) {
+                holder.tvName.setText(item.getName());
             }
-            positionHolder.itemView.setOnClickListener(v -> {
+
+            if (item.getSenderId() != null && !item.getSenderId().isEmpty()) {
+                int[] techAvatars = {
+                        R.drawable.technician_avatar1,
+                        R.drawable.technician_avatar2,
+                        R.drawable.technician_avatar3,
+                        R.drawable.technician_avatar4,
+                        R.drawable.technician_avatar5,
+                        R.drawable.technician_avatar6,
+                        R.drawable.technician_avatar7,
+                        R.drawable.technician_avatar8
+                };
+                int defaultAvatar = techAvatars[Math.abs(item.getSenderId().hashCode()) % techAvatars.length];
+
+                if (holder.ivAvatar != null) {
+                    holder.ivAvatar.setImageResource(defaultAvatar);
+                    TechnicianIdentityHelper.attachLiveAvatarListener(dbUrl, item.getSenderId(), holder.ivAvatar);
+                }
+            } else {
+                if (holder.ivAvatar != null) {
+                    holder.ivAvatar.setImageResource(R.drawable.technician_avatar1);
+                }
+            }
+
+            holder.itemView.setOnClickListener(v -> {
                 if (listener != null) {
-                    listener.onItemClick(name);
+                    listener.onItemClick(item.getName());
                 }
             });
         }
@@ -322,10 +371,12 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
 
         public static class ViewHolder extends RecyclerView.ViewHolder {
             TextView tvName;
+            ImageView ivAvatar;
 
             public ViewHolder(@NonNull View itemView) {
                 super(itemView);
                 tvName = itemView.findViewById(R.id.tvFilterMemberName);
+                ivAvatar = itemView.findViewById(R.id.ivFilterMemberAvatar);
             }
         }
     }
