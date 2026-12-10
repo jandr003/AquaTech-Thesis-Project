@@ -213,6 +213,11 @@ public class CustomerDetailActivity extends AppCompatActivity {
         rvSharedMedia = findViewById(R.id.rvCustSharedMedia);
         tvEmptySharedMedia = findViewById(R.id.tvEmptyCustSharedMedia);
 
+        View btnViewMore = findViewById(R.id.btnViewMoreCustMedia);
+        if (btnViewMore != null) {
+            btnViewMore.setOnClickListener(v -> openFullSharedMediaGallery());
+        }
+
         TextView chipMedia = findViewById(R.id.chipCustMedia);
         TextView chipFiles = findViewById(R.id.chipCustFiles);
         TextView chipLinks = findViewById(R.id.chipCustLinks);
@@ -235,6 +240,34 @@ public class CustomerDetailActivity extends AppCompatActivity {
 
             loadSharedMediaData();
         }
+    }
+
+    private void openFullSharedMediaGallery() {
+        String myUid = FirebaseAuth.getInstance().getUid();
+        if (myUid == null || customerId == null) {
+            return;
+        }
+
+        String chatId1 = myUid + "_" + customerId;
+        String chatId2 = customerId + "_" + myUid;
+
+        DatabaseReference chatRef1 = FirebaseDatabase.getInstance(DB_URL).getReference("UserChats").child(chatId1);
+        chatRef1.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                String targetChatId = snapshot.exists() ? chatId1 : chatId2;
+                Intent intent = new Intent(CustomerDetailActivity.this, GroupSharedMediaActivity.class);
+                intent.putExtra("CHAT_ID", targetChatId);
+                startActivity(intent);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Intent intent = new Intent(CustomerDetailActivity.this, GroupSharedMediaActivity.class);
+                intent.putExtra("CHAT_ID", chatId1);
+                startActivity(intent);
+            }
+        });
     }
 
     private void selectMediaTab(int tab, TextView chipMedia, TextView chipFiles, TextView chipLinks) {

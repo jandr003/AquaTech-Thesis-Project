@@ -207,6 +207,11 @@ public class TechnicianDetailActivity extends AppCompatActivity {
         rvSharedMedia = findViewById(R.id.rvSharedMedia);
         tvEmptySharedMedia = findViewById(R.id.tvEmptySharedMedia);
 
+        View btnViewMore = findViewById(R.id.btnViewMoreTechMedia);
+        if (btnViewMore != null) {
+            btnViewMore.setOnClickListener(v -> openFullSharedMediaGallery());
+        }
+
         TextView chipMedia = findViewById(R.id.chipTechMedia);
         TextView chipFiles = findViewById(R.id.chipTechFiles);
         TextView chipLinks = findViewById(R.id.chipTechLinks);
@@ -229,6 +234,35 @@ public class TechnicianDetailActivity extends AppCompatActivity {
 
             loadSharedMediaData();
         }
+    }
+
+    private void openFullSharedMediaGallery() {
+        String techId = getIntent().getStringExtra("TECH_ID");
+        String myUid = FirebaseAuth.getInstance().getUid();
+        if (techId == null || myUid == null) {
+            return;
+        }
+
+        String chatId1 = techId + "_" + myUid;
+        String chatId2 = myUid + "_" + techId;
+
+        DatabaseReference chatRef1 = FirebaseDatabase.getInstance(DB_URL).getReference("UserChats").child(chatId1);
+        chatRef1.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                String targetChatId = snapshot.exists() ? chatId1 : chatId2;
+                Intent intent = new Intent(TechnicianDetailActivity.this, GroupSharedMediaActivity.class);
+                intent.putExtra("CHAT_ID", targetChatId);
+                startActivity(intent);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                Intent intent = new Intent(TechnicianDetailActivity.this, GroupSharedMediaActivity.class);
+                intent.putExtra("CHAT_ID", chatId1);
+                startActivity(intent);
+            }
+        });
     }
 
     private void selectMediaTab(int tab, TextView chipMedia, TextView chipFiles, TextView chipLinks) {
