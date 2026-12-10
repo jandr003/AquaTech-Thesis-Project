@@ -8,11 +8,11 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardBackgroundColor="@color/white"
-    app:cardCornerRadius="4dp"
+    app:cardBackgroundColor="#F8FAFC"
+    app:cardCornerRadius="8dp"
     app:cardElevation="0dp"
-    app:strokeColor="#E2E8F0"
-    app:strokeWidth="0.5dp">
+    app:strokeColor="#CBD5E1"
+    app:strokeWidth="1dp">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -22,9 +22,9 @@
             android:id="@+id/ivSharedMediaThumb"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:contentDescription="Shared Media Thumbnail"
+            android:contentDescription="@string/technician_icon_desc"
             android:scaleType="centerCrop"
-            android:src="@drawable/maintenance_technician1" />
+            tools:src="@drawable/titled_design1" />
 
         <LinearLayout
             android:id="@+id/sharedMediaDocOverlay"
@@ -40,7 +40,7 @@
             <ImageView
                 android:layout_width="32dp"
                 android:layout_height="32dp"
-                android:contentDescription="Document Icon"
+                android:contentDescription="@string/technician_icon_desc"
                 android:src="@drawable/ic_pdf_document"
                 app:tint="#2196F3" />
 
@@ -53,10 +53,10 @@
                 android:fontFamily="@font/poppins"
                 android:gravity="center"
                 android:maxLines="2"
-                android:text="Service_Receipt.pdf"
                 android:textColor="#1E293B"
                 android:textSize="10.5sp"
-                android:textStyle="bold" />
+                android:textStyle="bold"
+                tools:text="Attachment.pdf" />
 
         </LinearLayout>
 

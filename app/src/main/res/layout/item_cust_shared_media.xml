@@ -8,10 +8,11 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardBackgroundColor="@color/white"
+    app:cardBackgroundColor="#F8FAFC"
     app:cardCornerRadius="14dp"
     app:cardElevation="2dp"
-    app:strokeWidth="0dp">
+    app:strokeColor="#CBD5E1"
+    app:strokeWidth="1dp">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -21,9 +22,9 @@
             android:id="@+id/ivSharedMediaThumb"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:contentDescription="Shared Media Thumbnail"
+            android:contentDescription="@string/technician_icon_desc"
             android:scaleType="centerCrop"
-            tools:src="@drawable/maintenance_technician1" />
+            tools:src="@drawable/titled_design1" />
 
         <LinearLayout
             android:id="@+id/sharedMediaDocOverlay"
@@ -39,7 +40,7 @@
             <ImageView
                 android:layout_width="28dp"
                 android:layout_height="28dp"
-                android:contentDescription="Document Icon"
+                android:contentDescription="@string/technician_icon_desc"
                 android:src="@drawable/ic_pdf_document"
                 app:tint="#2196F3" />
 
