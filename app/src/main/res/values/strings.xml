@@ -311,4 +311,10 @@
     <string name="scheduled_time_label">Scheduled Time</string>
     <string name="scheduled_appointment_fallback">Scheduled Appointment</string>
     <string name="view_more_label">View More</string>
+
+    <string name="media_files_links_title">Media, files and links</string>
+    <string name="shared_by_filter_label">Shared by ˅</string>
+    <string name="photos_filter_label">Photos ✕</string>
+    <string name="videos_filter_label">Videos</string>
+    <string name="empty_gallery_msg">No shared media, files or links found.</string>
 </resources>

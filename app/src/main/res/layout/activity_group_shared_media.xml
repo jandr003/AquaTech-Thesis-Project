@@ -9,9 +9,10 @@
     <RelativeLayout
         android:id="@+id/topBarMedia"
         android:layout_width="match_parent"
-        android:layout_height="64dp"
+        android:layout_height="88dp"
         android:background="#2196F3"
         android:paddingHorizontal="12dp"
+        android:paddingTop="36dp"
         app:layout_constraintTop_toTopOf="parent">
 
         <ImageView
@@ -22,7 +23,7 @@
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
-            android:contentDescription="Back"
+            android:contentDescription="@string/back"
             android:focusable="true"
             android:padding="8dp"
             android:src="@drawable/arrow_back"
@@ -36,9 +37,9 @@
             android:layout_marginStart="8dp"
             android:layout_toEndOf="@id/btnBackSharedMedia"
             android:fontFamily="@font/poppins"
-            android:text="Media, files and links"
+            android:text="@string/media_files_links_title"
             android:textColor="@color/white"
-            android:textSize="17.5sp"
+            android:textSize="18sp"
             android:textStyle="bold" />
 
     </RelativeLayout>
@@ -82,7 +83,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins"
-                        android:text="Shared by ˅"
+                        android:text="@string/shared_by_filter_label"
                         android:textColor="#0F172A"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -110,7 +111,7 @@
                     android:layout_gravity="center"
                     android:fontFamily="@font/poppins"
                     android:paddingHorizontal="16dp"
-                    android:text="Photos ✕"
+                    android:text="@string/photos_filter_label"
                     android:textColor="#2196F3"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -135,7 +136,7 @@
                     android:layout_gravity="center"
                     android:fontFamily="@font/poppins"
                     android:paddingHorizontal="16dp"
-                    android:text="Videos"
+                    android:text="@string/videos_filter_label"
                     android:textColor="#0F172A"
                     android:textSize="13sp"
                     android:textStyle="bold" />
@@ -161,9 +162,10 @@
             android:fontFamily="@font/poppins"
             android:gravity="center"
             android:padding="24dp"
-            android:text="No shared media, files or links found."
+            android:text="@string/empty_gallery_msg"
             android:textColor="#94A3B8"
-            android:textSize="13.5sp" />
+            android:textSize="13.5sp"
+            tools:visibility="gone" />
 
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvSharedMediaGrid"
@@ -206,6 +208,7 @@
                     android:id="@+id/ivTabMediaIcon"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
+                    android:contentDescription="@string/chip_media"
                     android:src="@drawable/ic_gallery_vector"
                     app:tint="#2196F3" />
 
@@ -215,7 +218,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/poppins"
-                    android:text="Media"
+                    android:text="@string/chip_media"
                     android:textColor="#2196F3"
                     android:textSize="11.5sp"
                     android:textStyle="bold" />
@@ -237,6 +240,7 @@
                     android:id="@+id/ivTabFilesIcon"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
+                    android:contentDescription="@string/chip_files_pdf"
                     android:src="@drawable/ic_notes_document"
                     app:tint="#64748B" />
 
@@ -246,7 +250,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/poppins"
-                    android:text="Files"
+                    android:text="@string/chip_files_pdf"
                     android:textColor="#64748B"
                     android:textSize="11.5sp"
                     android:textStyle="bold" />
@@ -268,6 +272,7 @@
                     android:id="@+id/ivTabLinksIcon"
                     android:layout_width="24dp"
                     android:layout_height="24dp"
+                    android:contentDescription="@string/chip_links"
                     android:src="@drawable/ic_chain_link"
                     app:tint="#64748B" />
 
@@ -277,7 +282,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/poppins"
-                    android:text="Links"
+                    android:text="@string/chip_links"
                     android:textColor="#64748B"
                     android:textSize="11.5sp"
                     android:textStyle="bold" />
