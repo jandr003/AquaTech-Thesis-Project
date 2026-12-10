@@ -75,8 +75,8 @@
 
                     <com.google.android.material.imageview.ShapeableImageView
                         android:id="@+id/ivCustDetailAvatar"
-                        android:layout_width="92dp"
-                        android:layout_height="92dp"
+                        android:layout_width="120dp"
+                        android:layout_height="120dp"
                         android:contentDescription="@string/customer_icon_desc"
                         android:scaleType="centerCrop"
                         android:src="@drawable/customer_avatar1"
