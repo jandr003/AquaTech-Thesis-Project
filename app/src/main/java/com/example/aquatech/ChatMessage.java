@@ -3,6 +3,7 @@ package com.example.aquatech;
 public class ChatMessage {
 
     private String text;
+    private String message;
     private String senderId;
     private String senderName;
     private long timestamp;
@@ -58,11 +59,27 @@ public class ChatMessage {
     }
 
     public String getText() {
-        return text;
+        if (text != null) {
+            return text;
+        }
+        return message;
     }
 
     public void setText(String text) {
         this.text = text;
+        this.message = text;
+    }
+
+    public String getMessage() {
+        if (message != null) {
+            return message;
+        }
+        return text;
+    }
+
+    public void setMessage(String message) {
+        this.message = message;
+        this.text = message;
     }
 
     public String getSenderId() {

@@ -183,6 +183,7 @@ public class TechnicianGroupChatActivity extends AppCompatActivity {
         Map<String, Object> msgMap = new HashMap<>();
         msgMap.put("senderId", currentTechUid);
         msgMap.put("senderName", currentTechName);
+        msgMap.put("text", text);
         msgMap.put("message", text);
         msgMap.put("timestamp", ServerValue.TIMESTAMP);
 
@@ -195,7 +196,8 @@ public class TechnicianGroupChatActivity extends AppCompatActivity {
         }
         Toast.makeText(this, "Uploading attachment...", Toast.LENGTH_SHORT).show();
 
-        String fileName = "team_file_" + System.currentTimeMillis();
+        boolean isDoc = type != null && type.contains("pdf");
+        String fileName = (isDoc ? "document_" : "image_") + System.currentTimeMillis() + (isDoc ? ".pdf" : ".jpg");
         StorageReference ref = FirebaseStorage.getInstance().getReference().child("GroupChats/TechniciansTeam/" + fileName);
 
         ref.putFile(uri).addOnSuccessListener(taskSnapshot -> {
@@ -204,7 +206,13 @@ public class TechnicianGroupChatActivity extends AppCompatActivity {
                 Map<String, Object> msgMap = new HashMap<>();
                 msgMap.put("senderId", currentTechUid);
                 msgMap.put("senderName", currentTechName);
-                msgMap.put("message", "Attached " + (type.contains("image") ? "Image" : "Document") + ": " + downloadUrl.toString());
+                String fileMsg = "Attached " + (isDoc ? "Document" : "Image");
+                msgMap.put("text", fileMsg);
+                msgMap.put("message", fileMsg);
+                msgMap.put("fileUrl", downloadUrl.toString());
+                msgMap.put("fileUri", downloadUrl.toString());
+                msgMap.put("fileName", fileName);
+                msgMap.put("file", true);
                 msgMap.put("timestamp", ServerValue.TIMESTAMP);
                 newMsgRef.setValue(msgMap);
                 Toast.makeText(TechnicianGroupChatActivity.this, "Attachment Sent!", Toast.LENGTH_SHORT).show();
