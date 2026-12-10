@@ -268,6 +268,15 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
                 dialog.dismiss();
             });
             rvMembers.setAdapter(adapter);
+
+            rvMembers.post(() -> {
+                int approxItemHeight = (int) (64 * getResources().getDisplayMetrics().density);
+                int maxVisibleItems = 4;
+                int calculatedHeight = Math.min(memberNames.size(), maxVisibleItems) * approxItemHeight;
+                ViewGroup.LayoutParams params = rvMembers.getLayoutParams();
+                params.height = calculatedHeight;
+                rvMembers.setLayoutParams(params);
+            });
         }
 
         dialog.show();
