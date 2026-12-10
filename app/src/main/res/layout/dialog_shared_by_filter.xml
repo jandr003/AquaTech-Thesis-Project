@@ -48,6 +48,7 @@
                         <ImageView
                             android:layout_width="match_parent"
                             android:layout_height="match_parent"
+                            android:contentDescription="@string/technician_icon_desc"
                             android:padding="8dp"
                             android:src="@drawable/ic_folder_camera"
                             app:tint="#FFFFFF" />
@@ -105,7 +106,7 @@
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/rvFilterMembers"
                 android:layout_width="match_parent"
-                android:layout_height="320dp"
+                android:layout_height="wrap_content"
                 android:clipToPadding="false"
                 android:paddingVertical="10dp" />
 
