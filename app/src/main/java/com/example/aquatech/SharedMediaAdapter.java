@@ -31,6 +31,7 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
     private static final int VIEW_TYPE_GRID = 0;
     private static final int VIEW_TYPE_LIST = 1;
+    private static final int VIEW_TYPE_LINK = 2;
 
     private final List<ChatMessage> mediaList;
     private Context context;
@@ -105,7 +106,13 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 msg.getText().contains("http") &&
                 !isDoc;
 
-        return (isDoc || isLink) ? VIEW_TYPE_LIST : VIEW_TYPE_GRID;
+        if (isLink) {
+            return VIEW_TYPE_LINK;
+        } else if (isDoc) {
+            return VIEW_TYPE_LIST;
+        } else {
+            return VIEW_TYPE_GRID;
+        }
     }
 
     @NonNull
@@ -113,7 +120,11 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     public RecyclerView.ViewHolder onCreateViewHolder(
             @NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
-        if (viewType == VIEW_TYPE_LIST) {
+        if (viewType == VIEW_TYPE_LINK) {
+            View view = LayoutInflater.from(context).inflate(
+                    R.layout.item_link_attachment, parent, false);
+            return new LinkViewHolder(view);
+        } else if (viewType == VIEW_TYPE_LIST) {
             View view = LayoutInflater.from(context).inflate(
                     R.layout.item_shared_file_row, parent, false);
             return new ListViewHolder(view);
@@ -142,32 +153,71 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 text.contains("http") &&
                 !isDoc;
 
-        if (holder instanceof ListViewHolder) {
+        if (holder instanceof LinkViewHolder) {
+            LinkViewHolder linkHolder = (LinkViewHolder) holder;
+            if (linkHolder.tvDomain != null && linkHolder.tvFullUrl != null) {
+                String urlStr = text != null ? text : "";
+                if (urlStr.contains("http")) {
+                    int httpIdx = urlStr.indexOf("http");
+                    urlStr = urlStr.substring(httpIdx);
+                    if (urlStr.contains(" ")) {
+                        urlStr = urlStr.substring(0, urlStr.indexOf(" "));
+                    }
+                }
+                linkHolder.tvFullUrl.setText(urlStr);
+                try {
+                    Uri uri = Uri.parse(urlStr);
+                    linkHolder.tvDomain.setText(
+                            uri.getHost() != null ? uri.getHost() : urlStr);
+                } catch (Exception e) {
+                    linkHolder.tvDomain.setText(urlStr);
+                }
+            }
+
+            linkHolder.itemView.setOnClickListener(v -> {
+                String targetUrl = text;
+                if (targetUrl != null && targetUrl.contains("http")) {
+                    int httpIdx = targetUrl.indexOf("http");
+                    targetUrl = targetUrl.substring(httpIdx);
+                    if (targetUrl.contains(" ")) {
+                        targetUrl = targetUrl.substring(0, targetUrl.indexOf(" "));
+                    }
+                }
+                if (targetUrl != null && !targetUrl.isEmpty()) {
+                    try {
+                        Intent intent = new Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse(targetUrl));
+                        context.startActivity(intent);
+                    } catch (Exception e) {
+                        Toast.makeText(
+                                context,
+                                "Opening link...",
+                                Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+        } else if (holder instanceof ListViewHolder) {
             ListViewHolder listHolder = (ListViewHolder) holder;
             if (listHolder.tvFileName != null) {
-                if (isLink) {
-                    listHolder.tvFileName.setText(
-                            text != null ? text : "Web Link");
-                } else {
-                    String displayName = name;
-                    if (displayName == null || displayName.isEmpty()) {
-                        String target = uriStr != null ? uriStr :
-                                (url != null ? url : text);
-                        if (target != null && target.contains("/")) {
-                            displayName = target.substring(
-                                    target.lastIndexOf("/") + 1);
-                            if (displayName.contains("?")) {
-                                displayName = displayName.substring(
-                                        0, displayName.indexOf("?"));
-                            }
+                String displayName = name;
+                if (displayName == null || displayName.isEmpty()) {
+                    String target = uriStr != null ? uriStr :
+                            (url != null ? url : text);
+                    if (target != null && target.contains("/")) {
+                        displayName = target.substring(
+                                target.lastIndexOf("/") + 1);
+                        if (displayName.contains("?")) {
+                            displayName = displayName.substring(
+                                    0, displayName.indexOf("?"));
                         }
                     }
-                    if (displayName == null || displayName.isEmpty() ||
-                            displayName.contains("http")) {
-                        displayName = "Document File";
-                    }
-                    listHolder.tvFileName.setText(displayName);
                 }
+                if (displayName == null || displayName.isEmpty() ||
+                        displayName.contains("http")) {
+                    displayName = "Document File";
+                }
+                listHolder.tvFileName.setText(displayName);
             }
 
             if (listHolder.tvFileDate != null) {
@@ -319,6 +369,20 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                     R.id.tvSharedFileName);
             tvFileDate = itemView.findViewById(
                     R.id.tvSharedFileDate);
+            if (tvFileName == null) {
+                tvFileName = itemView.findViewById(R.id.tvLinkDomain);
+            }
+        }
+    }
+
+    public static class LinkViewHolder extends RecyclerView.ViewHolder {
+        TextView tvDomain;
+        TextView tvFullUrl;
+
+        public LinkViewHolder(@NonNull View itemView) {
+            super(itemView);
+            tvDomain = itemView.findViewById(R.id.tvLinkDomain);
+            tvFullUrl = itemView.findViewById(R.id.tvLinkFullUrl);
         }
     }
 }
