@@ -55,6 +55,15 @@
 
         </LinearLayout>
 
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_marginStart="8dp"
+            android:contentDescription="@string/back"
+            android:rotation="180"
+            android:src="@drawable/ic_arrow_back_gray"
+            app:tint="#94A3B8" />
+
     </LinearLayout>
 
     <View
