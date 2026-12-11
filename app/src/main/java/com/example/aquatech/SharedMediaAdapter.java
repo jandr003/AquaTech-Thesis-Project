@@ -24,7 +24,10 @@ import com.bumptech.glide.Glide;
 
 import java.util.List;
 
-public class SharedMediaAdapter extends RecyclerView.Adapter<SharedMediaAdapter.ViewHolder> {
+public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
+
+    private static final int VIEW_TYPE_GRID = 0;
+    private static final int VIEW_TYPE_LIST = 1;
 
     private final List<ChatMessage> mediaList;
     private Context context;
@@ -33,16 +36,53 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<SharedMediaAdapter.
         this.mediaList = mediaList;
     }
 
+    @Override
+    public int getItemViewType(int position) {
+        ChatMessage msg = mediaList.get(position);
+        if (msg == null) {
+            return VIEW_TYPE_GRID;
+        }
+
+        String name = msg.getFileName();
+        String text = msg.getText();
+        String url = msg.getFileUrl();
+        boolean hasFileFlag = msg.isFile();
+
+        String lowerName = name != null ? name.toLowerCase() : "";
+        String lowerText = text != null ? text.toLowerCase() : "";
+        String lowerUrl = url != null ? url.toLowerCase() : "";
+
+        boolean hasDocExtension = lowerName.endsWith(".pdf") || lowerName.endsWith(".doc") || lowerName.endsWith(".docx") ||
+                                  lowerName.endsWith(".xls") || lowerName.endsWith(".xlsx") || lowerName.endsWith(".ppt") ||
+                                  lowerName.endsWith(".pptx") || lowerName.endsWith(".txt") || lowerName.endsWith(".zip") ||
+                                  lowerName.endsWith(".rar") || lowerName.endsWith(".csv") ||
+                                  lowerText.contains(".pdf") || lowerText.contains(".doc") || lowerText.contains(".docx") ||
+                                  lowerText.contains(".xls") || lowerText.contains(".xlsx");
+
+        boolean isImageExtension = lowerName.endsWith(".jpg") || lowerName.endsWith(".jpeg") || lowerName.endsWith(".png") || lowerName.endsWith(".gif") || lowerName.endsWith(".webp") ||
+                                   lowerUrl.endsWith(".jpg") || lowerUrl.endsWith(".jpeg") || lowerUrl.endsWith(".png") || lowerUrl.endsWith(".gif") || lowerUrl.endsWith(".webp");
+
+        boolean isDoc = (hasFileFlag && !isImageExtension) || hasDocExtension;
+        boolean isLink = text != null && text.contains("http") && !isDoc;
+
+        return (isDoc || isLink) ? VIEW_TYPE_LIST : VIEW_TYPE_GRID;
+    }
+
     @NonNull
     @Override
-    public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+    public RecyclerView.ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
-        View view = LayoutInflater.from(context).inflate(R.layout.item_shared_media, parent, false);
-        return new ViewHolder(view);
+        if (viewType == VIEW_TYPE_LIST) {
+            View view = LayoutInflater.from(context).inflate(R.layout.item_shared_file_row, parent, false);
+            return new ListViewHolder(view);
+        } else {
+            View view = LayoutInflater.from(context).inflate(R.layout.item_shared_media, parent, false);
+            return new GridViewHolder(view);
+        }
     }
 
     @Override
-    public void onBindViewHolder(@NonNull ViewHolder holder, int position) {
+    public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position) {
         ChatMessage msg = mediaList.get(position);
         if (msg == null) {
             return;
@@ -69,51 +109,55 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<SharedMediaAdapter.
                                    lowerUrl.endsWith(".jpg") || lowerUrl.endsWith(".jpeg") || lowerUrl.endsWith(".png") || lowerUrl.endsWith(".gif") || lowerUrl.endsWith(".webp");
 
         boolean isDoc = (hasFileFlag && !isImageExtension) || hasDocExtension;
+        boolean isLink = text != null && text.contains("http") && !isDoc;
 
-        if (isDoc) {
-            if (holder.ivThumb != null) {
-                holder.ivThumb.setVisibility(View.GONE);
+        if (holder instanceof ListViewHolder) {
+            ListViewHolder listHolder = (ListViewHolder) holder;
+            if (listHolder.tvFileName != null) {
+                if (isLink) {
+                    listHolder.tvFileName.setText(text != null ? text : "Web Link");
+                } else {
+                    listHolder.tvFileName.setText(name != null && !name.isEmpty() ? name : "Document File");
+                }
             }
-            if (holder.docOverlay != null) {
-                holder.docOverlay.setVisibility(View.VISIBLE);
+
+            listHolder.itemView.setOnClickListener(v -> {
+                String targetUri = uriStr != null ? uriStr : url;
+                if (targetUri != null && !targetUri.isEmpty()) {
+                    try {
+                        if (context != null) {
+                            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(targetUri));
+                            context.startActivity(intent);
+                        }
+                    } catch (Exception e) {
+                        if (context != null) {
+                            Toast.makeText(context, "Opening item...", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                }
+            });
+        } else if (holder instanceof GridViewHolder) {
+            GridViewHolder gridHolder = (GridViewHolder) holder;
+            if (gridHolder.docOverlay != null) {
+                gridHolder.docOverlay.setVisibility(View.GONE);
             }
-            if (holder.tvName != null) {
-                holder.tvName.setText(name != null ? name : "Document.pdf");
-            }
-        } else {
-            if (holder.docOverlay != null) {
-                holder.docOverlay.setVisibility(View.GONE);
-            }
-            if (holder.ivThumb != null) {
-                holder.ivThumb.setVisibility(View.VISIBLE);
+            if (gridHolder.ivThumb != null) {
+                gridHolder.ivThumb.setVisibility(View.VISIBLE);
                 if (uriStr != null && !uriStr.isEmpty() && context != null) {
                     Glide.with(context)
                             .load(uriStr)
                             .centerCrop()
                             .placeholder(R.drawable.maintenance_technician1)
-                            .into(holder.ivThumb);
+                            .into(gridHolder.ivThumb);
                 }
             }
-        }
 
-        holder.itemView.setOnClickListener(v -> {
-            if (uriStr != null && !uriStr.isEmpty()) {
-                if (isDoc) {
-                    try {
-                        if (context != null) {
-                            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(uriStr));
-                            context.startActivity(intent);
-                        }
-                    } catch (Exception e) {
-                        if (context != null) {
-                            Toast.makeText(context, "Opening document...", Toast.LENGTH_SHORT).show();
-                        }
-                    }
-                } else if (context != null) {
+            gridHolder.itemView.setOnClickListener(v -> {
+                if (uriStr != null && !uriStr.isEmpty() && context != null) {
                     showFullScreenImageDialog(context, uriStr);
                 }
-            }
-        });
+            });
+        }
     }
 
     private void showFullScreenImageDialog(Context ctx, String imageUrl) {
@@ -171,16 +215,25 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<SharedMediaAdapter.
         return 0;
     }
 
-    public static class ViewHolder extends RecyclerView.ViewHolder {
+    public static class GridViewHolder extends RecyclerView.ViewHolder {
         ImageView ivThumb;
         LinearLayout docOverlay;
         TextView tvName;
 
-        public ViewHolder(@NonNull View itemView) {
+        public GridViewHolder(@NonNull View itemView) {
             super(itemView);
             ivThumb = itemView.findViewById(R.id.ivSharedMediaThumb);
             docOverlay = itemView.findViewById(R.id.sharedMediaDocOverlay);
             tvName = itemView.findViewById(R.id.tvSharedMediaName);
+        }
+    }
+
+    public static class ListViewHolder extends RecyclerView.ViewHolder {
+        TextView tvFileName;
+
+        public ListViewHolder(@NonNull View itemView) {
+            super(itemView);
+            tvFileName = itemView.findViewById(R.id.tvSharedFileName);
         }
     }
 }
