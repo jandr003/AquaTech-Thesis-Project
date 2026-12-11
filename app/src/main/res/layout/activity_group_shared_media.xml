@@ -167,14 +167,30 @@
             android:textSize="13.5sp"
             tools:visibility="gone" />
 
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <include
+                android:id="@+id/previewFileRow"
+                layout="@layout/item_shared_file_row"
+                android:visibility="visible" />
+
+            <include
+                android:id="@+id/previewLinkRow"
+                layout="@layout/item_link_attachment"
+                android:visibility="gone" />
+
+        </LinearLayout>
+
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/rvSharedMediaGrid"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:overScrollMode="never"
-            android:padding="4dp"
-            tools:listitem="@layout/item_link_attachment" />
+            android:padding="4dp" />
 
     </FrameLayout>
 
