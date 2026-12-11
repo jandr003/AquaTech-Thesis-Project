@@ -239,15 +239,13 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
     private void filterMediaList() {
         mediaList.clear();
         for (ChatMessage msg : masterMediaList) {
-            String name = msg.getFileName();
-            String text = msg.getText();
-            boolean isPdf = (name != null && name.toLowerCase().endsWith(".pdf")) || (text != null && text.toLowerCase().contains(".pdf"));
-            boolean isLink = text != null && text.contains("http") && !isPdf;
-            boolean isImage = !isPdf && !isLink;
+            boolean isDoc = isDocumentFile(msg);
+            boolean isLink = msg.getText() != null && msg.getText().contains("http") && !isDoc;
+            boolean isImage = !isDoc && !isLink;
 
             if (currentTab == 1 && isImage) {
                 mediaList.add(msg);
-            } else if (currentTab == 2 && isPdf) {
+            } else if (currentTab == 2 && isDoc) {
                 mediaList.add(msg);
             } else if (currentTab == 3 && isLink) {
                 mediaList.add(msg);
@@ -263,6 +261,30 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         if (mediaAdapter != null) {
             mediaAdapter.notifyDataSetChanged();
         }
+    }
+
+    private static boolean isDocumentFile(ChatMessage msg) {
+        String name = msg.getFileName();
+        String text = msg.getText();
+        String url = msg.getFileUrl();
+        boolean hasFileFlag = msg.isFile();
+
+        String lowerName = name != null ? name.toLowerCase() : "";
+        String lowerText = text != null ? text.toLowerCase() : "";
+        String lowerUrl = url != null ? url.toLowerCase() : "";
+
+        boolean hasDocExtension = lowerName.endsWith(".pdf") || lowerName.endsWith(".doc") || lowerName.endsWith(".docx") ||
+                                  lowerName.endsWith(".xls") || lowerName.endsWith(".xlsx") || lowerName.endsWith(".ppt") ||
+                                  lowerName.endsWith(".pptx") || lowerName.endsWith(".txt") || lowerName.endsWith(".zip") ||
+                                  lowerName.endsWith(".rar") || lowerName.endsWith(".csv") ||
+                                  lowerText.contains(".pdf") || lowerText.contains(".doc") || lowerText.contains(".docx") ||
+                                  lowerText.contains(".xls") || lowerText.contains(".xlsx") ||
+                                  lowerUrl.contains(".pdf") || lowerUrl.contains(".doc") || lowerUrl.contains(".docx");
+
+        boolean isImageExtension = lowerName.endsWith(".jpg") || lowerName.endsWith(".jpeg") || lowerName.endsWith(".png") || lowerName.endsWith(".gif") || lowerName.endsWith(".webp") ||
+                                   lowerUrl.endsWith(".jpg") || lowerUrl.endsWith(".jpeg") || lowerUrl.endsWith(".png") || lowerUrl.endsWith(".gif") || lowerUrl.endsWith(".webp");
+
+        return (hasFileFlag && !isImageExtension) || hasDocExtension;
     }
 
     private void showSharedByFilterDialog() {

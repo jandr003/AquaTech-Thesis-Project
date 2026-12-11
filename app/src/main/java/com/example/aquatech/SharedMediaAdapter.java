@@ -50,8 +50,25 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<SharedMediaAdapter.
 
         String uriStr = msg.getFileUri();
         String name = msg.getFileName();
+        String text = msg.getText();
+        String url = msg.getFileUrl();
+        boolean hasFileFlag = msg.isFile();
 
-        boolean isDoc = name != null && name.toLowerCase().endsWith(".pdf");
+        String lowerName = name != null ? name.toLowerCase() : "";
+        String lowerText = text != null ? text.toLowerCase() : "";
+        String lowerUrl = url != null ? url.toLowerCase() : "";
+
+        boolean hasDocExtension = lowerName.endsWith(".pdf") || lowerName.endsWith(".doc") || lowerName.endsWith(".docx") ||
+                                  lowerName.endsWith(".xls") || lowerName.endsWith(".xlsx") || lowerName.endsWith(".ppt") ||
+                                  lowerName.endsWith(".pptx") || lowerName.endsWith(".txt") || lowerName.endsWith(".zip") ||
+                                  lowerName.endsWith(".rar") || lowerName.endsWith(".csv") ||
+                                  lowerText.contains(".pdf") || lowerText.contains(".doc") || lowerText.contains(".docx") ||
+                                  lowerText.contains(".xls") || lowerText.contains(".xlsx");
+
+        boolean isImageExtension = lowerName.endsWith(".jpg") || lowerName.endsWith(".jpeg") || lowerName.endsWith(".png") || lowerName.endsWith(".gif") || lowerName.endsWith(".webp") ||
+                                   lowerUrl.endsWith(".jpg") || lowerUrl.endsWith(".jpeg") || lowerUrl.endsWith(".png") || lowerUrl.endsWith(".gif") || lowerUrl.endsWith(".webp");
+
+        boolean isDoc = (hasFileFlag && !isImageExtension) || hasDocExtension;
 
         if (isDoc) {
             if (holder.ivThumb != null) {
