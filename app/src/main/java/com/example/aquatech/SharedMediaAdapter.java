@@ -22,7 +22,10 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.bumptech.glide.Glide;
 
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHolder> {
 
@@ -167,6 +170,17 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 }
             }
 
+            if (listHolder.tvFileDate != null) {
+                long ts = msg.getTimestamp();
+                if (ts > 0) {
+                    SimpleDateFormat fmt = new SimpleDateFormat(
+                            "MMM dd, yyyy, h:mm a", Locale.getDefault());
+                    listHolder.tvFileDate.setText(fmt.format(new Date(ts)));
+                } else {
+                    listHolder.tvFileDate.setText("Recently sent");
+                }
+            }
+
             listHolder.itemView.setOnClickListener(v -> {
                 String targetUri = uriStr != null ? uriStr : url;
                 if (targetUri != null && !targetUri.isEmpty()) {
@@ -297,11 +311,14 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     public static class ListViewHolder
             extends RecyclerView.ViewHolder {
         TextView tvFileName;
+        TextView tvFileDate;
 
         public ListViewHolder(@NonNull View itemView) {
             super(itemView);
             tvFileName = itemView.findViewById(
                     R.id.tvSharedFileName);
+            tvFileDate = itemView.findViewById(
+                    R.id.tvSharedFileDate);
         }
     }
 }

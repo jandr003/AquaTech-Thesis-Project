@@ -50,13 +50,14 @@
                 tools:text="Sample_Document_Report.pdf" />
 
             <TextView
+                android:id="@+id/tvSharedFileDate"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="2dp"
                 android:fontFamily="@font/poppins"
-                android:text="Document File"
                 android:textColor="#64748B"
-                android:textSize="11.5sp" />
+                android:textSize="11.5sp"
+                tools:text="Dec 11, 2026, 12:00 PM" />
 
         </LinearLayout>
 
