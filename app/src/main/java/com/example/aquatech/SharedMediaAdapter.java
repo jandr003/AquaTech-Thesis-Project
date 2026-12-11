@@ -96,6 +96,9 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
     @Override
     public int getItemViewType(int position) {
+        if (mediaList == null || position < 0 || position >= mediaList.size()) {
+            return VIEW_TYPE_GRID;
+        }
         ChatMessage msg = mediaList.get(position);
         if (msg == null) {
             return VIEW_TYPE_GRID;
@@ -138,6 +141,9 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     @Override
     public void onBindViewHolder(
             @NonNull RecyclerView.ViewHolder holder, int position) {
+        if (mediaList == null || position < 0 || position >= mediaList.size()) {
+            return;
+        }
         ChatMessage msg = mediaList.get(position);
         if (msg == null) {
             return;
