@@ -252,7 +252,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         mediaList.clear();
         for (ChatMessage msg : masterMediaList) {
             boolean isDoc = isDocumentFile(msg);
-            boolean isLink = msg.getText() != null && msg.getText().contains("http") && !isDoc;
+            boolean isLink = !isDoc && !msg.isFile() && msg.getText() != null && msg.getText().contains("http");
             boolean isImage = !isDoc && !isLink;
 
             if (currentTab == 1 && isImage) {

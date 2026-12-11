@@ -105,9 +105,8 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         }
 
         boolean isDoc = isDocumentFile(msg);
-        boolean isLink = msg.getText() != null &&
-                msg.getText().contains("http") &&
-                !isDoc;
+        boolean isLink = !isDoc && !msg.isFile() && msg.getText() != null &&
+                msg.getText().contains("http");
 
         if (isLink) {
             return VIEW_TYPE_LINK;
