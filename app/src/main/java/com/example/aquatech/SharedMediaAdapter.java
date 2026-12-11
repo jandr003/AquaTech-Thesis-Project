@@ -109,7 +109,20 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 if (isLink) {
                     listHolder.tvFileName.setText(text != null ? text : "Web Link");
                 } else {
-                    listHolder.tvFileName.setText(name != null && !name.isEmpty() ? name : "Document File");
+                    String displayName = name;
+                    if (displayName == null || displayName.isEmpty()) {
+                        String target = uriStr != null ? uriStr : (url != null ? url : text);
+                        if (target != null && target.contains("/")) {
+                            displayName = target.substring(target.lastIndexOf("/") + 1);
+                            if (displayName.contains("?")) {
+                                displayName = displayName.substring(0, displayName.indexOf("?"));
+                            }
+                        }
+                    }
+                    if (displayName == null || displayName.isEmpty() || displayName.contains("http")) {
+                        displayName = "Document File";
+                    }
+                    listHolder.tvFileName.setText(displayName);
                 }
             }
 

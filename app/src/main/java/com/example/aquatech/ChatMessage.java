@@ -131,11 +131,30 @@ public class ChatMessage {
     }
 
     public String getFileName() {
+        if (fileName != null && !fileName.isEmpty()) {
+            return fileName;
+        }
         return fileName;
     }
 
     public void setFileName(String fileName) {
         this.fileName = fileName;
+    }
+
+    public String getFilename() {
+        return getFileName();
+    }
+
+    public void setFilename(String filename) {
+        this.fileName = filename;
+    }
+
+    public String getFile_name() {
+        return getFileName();
+    }
+
+    public void setFile_name(String file_name) {
+        this.fileName = file_name;
     }
 
     public String getFileSize() {
