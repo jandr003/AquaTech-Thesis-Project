@@ -240,7 +240,7 @@
                     android:layout_height="24dp"
                     android:contentDescription="@string/chip_files_pdf"
                     android:src="@drawable/ic_notes_document"
-                    app:tint="#2196F3" />
+                    app:tint="#64748B" />
 
                 <TextView
                     android:id="@+id/tvTabFilesLabel"
@@ -249,7 +249,7 @@
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/poppins"
                     android:text="@string/chip_files_pdf"
-                    android:textColor="#2196F3"
+                    android:textColor="#64748B"
                     android:textSize="11.5sp"
                     android:textStyle="bold" />
 
@@ -272,7 +272,7 @@
                     android:layout_height="24dp"
                     android:contentDescription="@string/chip_links"
                     android:src="@drawable/ic_chain_link"
-                    app:tint="#64748B" />
+                    app:tint="#2196F3" />
 
                 <TextView
                     android:id="@+id/tvTabLinksLabel"
@@ -281,7 +281,7 @@
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/poppins"
                     android:text="@string/chip_links"
-                    android:textColor="#64748B"
+                    android:textColor="#2196F3"
                     android:textSize="11.5sp"
                     android:textStyle="bold" />
 
