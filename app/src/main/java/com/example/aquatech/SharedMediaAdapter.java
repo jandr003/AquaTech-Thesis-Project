@@ -36,6 +36,32 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         this.mediaList = mediaList;
     }
 
+    private static boolean isDocumentFile(ChatMessage msg) {
+        if (msg == null) {
+            return false;
+        }
+
+        boolean hasFileFlag = msg.isFile();
+        String name = msg.getFileName() != null ? msg.getFileName().toLowerCase() : "";
+        String text = msg.getText() != null ? msg.getText().toLowerCase() : "";
+        String url = msg.getFileUrl() != null ? msg.getFileUrl().toLowerCase() : "";
+
+        boolean isImage = name.endsWith(".jpg") || name.endsWith(".jpeg") || name.endsWith(".png") || name.endsWith(".gif") || name.endsWith(".webp") ||
+                          url.endsWith(".jpg") || url.endsWith(".jpeg") || url.endsWith(".png") || url.endsWith(".gif") || url.endsWith(".webp");
+
+        boolean hasDocExt = name.contains(".pdf") || name.contains(".doc") || name.contains(".docx") ||
+                            name.contains(".xls") || name.contains(".xlsx") || name.contains(".ppt") ||
+                            name.contains(".pptx") || name.contains(".txt") || name.contains(".zip") ||
+                            name.contains(".rar") || name.contains(".csv") ||
+                            text.contains(".pdf") || text.contains(".doc") || text.contains(".docx") ||
+                            text.contains(".xls") || text.contains(".xlsx") ||
+                            url.contains(".pdf") || url.contains(".doc") || url.contains(".docx");
+
+        boolean isAttachedDoc = text.contains("attached document") || text.contains("pdf") || text.contains("document") || text.contains("file");
+
+        return (hasFileFlag && !isImage) || hasDocExt || (isAttachedDoc && !isImage);
+    }
+
     @Override
     public int getItemViewType(int position) {
         ChatMessage msg = mediaList.get(position);
@@ -43,27 +69,8 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             return VIEW_TYPE_GRID;
         }
 
-        String name = msg.getFileName();
-        String text = msg.getText();
-        String url = msg.getFileUrl();
-        boolean hasFileFlag = msg.isFile();
-
-        String lowerName = name != null ? name.toLowerCase() : "";
-        String lowerText = text != null ? text.toLowerCase() : "";
-        String lowerUrl = url != null ? url.toLowerCase() : "";
-
-        boolean hasDocExtension = lowerName.endsWith(".pdf") || lowerName.endsWith(".doc") || lowerName.endsWith(".docx") ||
-                                  lowerName.endsWith(".xls") || lowerName.endsWith(".xlsx") || lowerName.endsWith(".ppt") ||
-                                  lowerName.endsWith(".pptx") || lowerName.endsWith(".txt") || lowerName.endsWith(".zip") ||
-                                  lowerName.endsWith(".rar") || lowerName.endsWith(".csv") ||
-                                  lowerText.contains(".pdf") || lowerText.contains(".doc") || lowerText.contains(".docx") ||
-                                  lowerText.contains(".xls") || lowerText.contains(".xlsx");
-
-        boolean isImageExtension = lowerName.endsWith(".jpg") || lowerName.endsWith(".jpeg") || lowerName.endsWith(".png") || lowerName.endsWith(".gif") || lowerName.endsWith(".webp") ||
-                                   lowerUrl.endsWith(".jpg") || lowerUrl.endsWith(".jpeg") || lowerUrl.endsWith(".png") || lowerUrl.endsWith(".gif") || lowerUrl.endsWith(".webp");
-
-        boolean isDoc = (hasFileFlag && !isImageExtension) || hasDocExtension;
-        boolean isLink = text != null && text.contains("http") && !isDoc;
+        boolean isDoc = isDocumentFile(msg);
+        boolean isLink = msg.getText() != null && msg.getText().contains("http") && !isDoc;
 
         return (isDoc || isLink) ? VIEW_TYPE_LIST : VIEW_TYPE_GRID;
     }
@@ -92,23 +99,8 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         String name = msg.getFileName();
         String text = msg.getText();
         String url = msg.getFileUrl();
-        boolean hasFileFlag = msg.isFile();
 
-        String lowerName = name != null ? name.toLowerCase() : "";
-        String lowerText = text != null ? text.toLowerCase() : "";
-        String lowerUrl = url != null ? url.toLowerCase() : "";
-
-        boolean hasDocExtension = lowerName.endsWith(".pdf") || lowerName.endsWith(".doc") || lowerName.endsWith(".docx") ||
-                                  lowerName.endsWith(".xls") || lowerName.endsWith(".xlsx") || lowerName.endsWith(".ppt") ||
-                                  lowerName.endsWith(".pptx") || lowerName.endsWith(".txt") || lowerName.endsWith(".zip") ||
-                                  lowerName.endsWith(".rar") || lowerName.endsWith(".csv") ||
-                                  lowerText.contains(".pdf") || lowerText.contains(".doc") || lowerText.contains(".docx") ||
-                                  lowerText.contains(".xls") || lowerText.contains(".xlsx");
-
-        boolean isImageExtension = lowerName.endsWith(".jpg") || lowerName.endsWith(".jpeg") || lowerName.endsWith(".png") || lowerName.endsWith(".gif") || lowerName.endsWith(".webp") ||
-                                   lowerUrl.endsWith(".jpg") || lowerUrl.endsWith(".jpeg") || lowerUrl.endsWith(".png") || lowerUrl.endsWith(".gif") || lowerUrl.endsWith(".webp");
-
-        boolean isDoc = (hasFileFlag && !isImageExtension) || hasDocExtension;
+        boolean isDoc = isDocumentFile(msg);
         boolean isLink = text != null && text.contains("http") && !isDoc;
 
         if (holder instanceof ListViewHolder) {
