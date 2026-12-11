@@ -45,7 +45,6 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             return false;
         }
 
-        boolean hasFileFlag = msg.isFile();
         String name = msg.getFileName() != null ?
                 msg.getFileName().toLowerCase() : "";
         String text = msg.getText() != null ?
@@ -63,6 +62,19 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 url.endsWith(".png") ||
                 url.endsWith(".gif") ||
                 url.endsWith(".webp");
+
+        boolean isVideo = name.endsWith(".mp4") ||
+                name.endsWith(".mov") ||
+                name.endsWith(".avi") ||
+                name.endsWith(".mkv") ||
+                url.endsWith(".mp4") ||
+                url.endsWith(".mov");
+
+        if (isImage || isVideo) {
+            return false;
+        }
+
+        boolean hasFileFlag = msg.isFile();
 
         boolean hasDocExt = name.contains(".pdf") ||
                 name.contains(".doc") ||
@@ -89,9 +101,9 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 text.contains("document") ||
                 text.contains("file");
 
-        return (hasFileFlag && !isImage) ||
+        return hasFileFlag ||
                 hasDocExt ||
-                (isAttachedDoc && !isImage);
+                isAttachedDoc;
     }
 
     @Override
@@ -128,7 +140,7 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             return new LinkViewHolder(view);
         } else if (viewType == VIEW_TYPE_LIST) {
             View view = LayoutInflater.from(context).inflate(
-                    R.layout.item_shared_file_row, parent, false);
+                    R.layout.item_file_attachment, parent, false);
             return new ListViewHolder(view);
         } else {
             View view = LayoutInflater.from(context).inflate(
@@ -152,11 +164,6 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
         String name = msg.getFileName();
         String text = msg.getText();
         String url = msg.getFileUrl();
-
-        boolean isDoc = isDocumentFile(msg);
-        boolean isLink = text != null &&
-                text.contains("http") &&
-                !isDoc;
 
         if (holder instanceof LinkViewHolder) {
             LinkViewHolder linkHolder = (LinkViewHolder) holder;
@@ -370,12 +377,17 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
 
         public ListViewHolder(@NonNull View itemView) {
             super(itemView);
-            tvFileName = itemView.findViewById(
-                    R.id.tvSharedFileName);
-            tvFileDate = itemView.findViewById(
-                    R.id.tvSharedFileDate);
+            tvFileName = itemView.findViewById(R.id.tvDocFileName);
+            if (tvFileName == null) {
+                tvFileName = itemView.findViewById(R.id.tvSharedFileName);
+            }
             if (tvFileName == null) {
                 tvFileName = itemView.findViewById(R.id.tvLinkDomain);
+            }
+
+            tvFileDate = itemView.findViewById(R.id.tvDocFileSize);
+            if (tvFileDate == null) {
+                tvFileDate = itemView.findViewById(R.id.tvSharedFileDate);
             }
         }
     }

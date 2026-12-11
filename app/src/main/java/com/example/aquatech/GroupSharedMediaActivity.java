@@ -280,13 +280,21 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
             return false;
         }
 
-        boolean hasFileFlag = msg.isFile();
         String name = msg.getFileName() != null ? msg.getFileName().toLowerCase() : "";
         String text = msg.getText() != null ? msg.getText().toLowerCase() : "";
         String url = msg.getFileUrl() != null ? msg.getFileUrl().toLowerCase() : "";
 
         boolean isImage = name.endsWith(".jpg") || name.endsWith(".jpeg") || name.endsWith(".png") || name.endsWith(".gif") || name.endsWith(".webp") ||
                           url.endsWith(".jpg") || url.endsWith(".jpeg") || url.endsWith(".png") || url.endsWith(".gif") || url.endsWith(".webp");
+
+        boolean isVideo = name.endsWith(".mp4") || name.endsWith(".mov") || name.endsWith(".avi") || name.endsWith(".mkv") ||
+                          url.endsWith(".mp4") || url.endsWith(".mov");
+
+        if (isImage || isVideo) {
+            return false;
+        }
+
+        boolean hasFileFlag = msg.isFile();
 
         boolean hasDocExt = name.contains(".pdf") || name.contains(".doc") || name.contains(".docx") ||
                             name.contains(".xls") || name.contains(".xlsx") || name.contains(".ppt") ||
@@ -297,7 +305,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
 
         boolean isAttachedDoc = text.contains("attached document") || text.contains("pdf") || text.contains("document") || text.contains("file");
 
-        return (hasFileFlag && !isImage) || hasDocExt || (isAttachedDoc && !isImage);
+        return hasFileFlag || hasDocExt || isAttachedDoc;
     }
 
     private void showSharedByFilterDialog() {
