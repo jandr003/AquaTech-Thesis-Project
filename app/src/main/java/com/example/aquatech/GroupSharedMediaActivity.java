@@ -264,27 +264,28 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
     }
 
     private static boolean isDocumentFile(ChatMessage msg) {
-        String name = msg.getFileName();
-        String text = msg.getText();
-        String url = msg.getFileUrl();
+        if (msg == null) {
+            return false;
+        }
+
         boolean hasFileFlag = msg.isFile();
+        String name = msg.getFileName() != null ? msg.getFileName().toLowerCase() : "";
+        String text = msg.getText() != null ? msg.getText().toLowerCase() : "";
+        String url = msg.getFileUrl() != null ? msg.getFileUrl().toLowerCase() : "";
 
-        String lowerName = name != null ? name.toLowerCase() : "";
-        String lowerText = text != null ? text.toLowerCase() : "";
-        String lowerUrl = url != null ? url.toLowerCase() : "";
+        boolean isImage = name.endsWith(".jpg") || name.endsWith(".jpeg") || name.endsWith(".png") || name.endsWith(".gif") || name.endsWith(".webp") ||
+                          url.endsWith(".jpg") || url.endsWith(".jpeg") || url.endsWith(".png") || url.endsWith(".gif") || url.endsWith(".webp");
 
-        boolean hasDocExtension = lowerName.endsWith(".pdf") || lowerName.endsWith(".doc") || lowerName.endsWith(".docx") ||
-                                  lowerName.endsWith(".xls") || lowerName.endsWith(".xlsx") || lowerName.endsWith(".ppt") ||
-                                  lowerName.endsWith(".pptx") || lowerName.endsWith(".txt") || lowerName.endsWith(".zip") ||
-                                  lowerName.endsWith(".rar") || lowerName.endsWith(".csv") ||
-                                  lowerText.contains(".pdf") || lowerText.contains(".doc") || lowerText.contains(".docx") ||
-                                  lowerText.contains(".xls") || lowerText.contains(".xlsx") ||
-                                  lowerUrl.contains(".pdf") || lowerUrl.contains(".doc") || lowerUrl.contains(".docx");
+        boolean hasDocExt = name.contains(".pdf") || name.contains(".doc") || name.contains(".docx") ||
+                            name.contains(".xls") || name.contains(".xlsx") || name.contains(".ppt") ||
+                            name.contains(".pptx") || name.contains(".txt") || name.contains(".zip") ||
+                            name.contains(".rar") || name.contains(".csv") ||
+                            text.contains(".pdf") || text.contains(".doc") || text.contains(".docx") ||
+                            url.contains(".pdf") || url.contains(".doc") || url.contains(".docx");
 
-        boolean isImageExtension = lowerName.endsWith(".jpg") || lowerName.endsWith(".jpeg") || lowerName.endsWith(".png") || lowerName.endsWith(".gif") || lowerName.endsWith(".webp") ||
-                                   lowerUrl.endsWith(".jpg") || lowerUrl.endsWith(".jpeg") || lowerUrl.endsWith(".png") || lowerUrl.endsWith(".gif") || lowerUrl.endsWith(".webp");
+        boolean isAttachedDoc = text.contains("attached document") || text.contains("pdf") || text.contains("document") || text.contains("file");
 
-        return (hasFileFlag && !isImageExtension) || hasDocExtension;
+        return (hasFileFlag && !isImage) || hasDocExt || (isAttachedDoc && !isImage);
     }
 
     private void showSharedByFilterDialog() {
