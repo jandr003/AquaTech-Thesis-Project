@@ -174,9 +174,7 @@
             android:clipToPadding="false"
             android:overScrollMode="never"
             android:padding="4dp"
-            app:layoutManager="androidx.recyclerview.widget.GridLayoutManager"
-            app:spanCount="3"
-            tools:listitem="@layout/item_shared_media" />
+            tools:listitem="@layout/item_shared_file_row" />
 
     </FrameLayout>
 
@@ -210,7 +208,7 @@
                     android:layout_height="24dp"
                     android:contentDescription="@string/chip_media"
                     android:src="@drawable/ic_gallery_vector"
-                    app:tint="#64748B" />
+                        app:tint="#64748B" />
 
                 <TextView
                     android:id="@+id/tvTabMediaLabel"
