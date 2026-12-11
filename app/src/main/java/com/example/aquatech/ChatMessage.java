@@ -99,6 +99,9 @@ public class ChatMessage {
     }
 
     public long getTimestamp() {
+        if (timestamp <= 0) {
+            return System.currentTimeMillis();
+        }
         return timestamp;
     }
 
