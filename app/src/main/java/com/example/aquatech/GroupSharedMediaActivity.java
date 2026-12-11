@@ -195,6 +195,18 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
             }
         }
 
+        View chipPhotos = findViewById(R.id.chipPhotos);
+        View chipVideos = findViewById(R.id.chipVideos);
+        if (chipPhotos != null && chipVideos != null) {
+            if (tab == 1) {
+                chipPhotos.setVisibility(View.VISIBLE);
+                chipVideos.setVisibility(View.VISIBLE);
+            } else {
+                chipPhotos.setVisibility(View.GONE);
+                chipVideos.setVisibility(View.GONE);
+            }
+        }
+
         filterMediaList();
     }
 
