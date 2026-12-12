@@ -52,10 +52,10 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_group_shared_media);
-
+D
         setupStatusBar();
         initializeViews();
-        selectTab(2);
+        selectTab(3);
         loadGroupMediaData();
     }
 
