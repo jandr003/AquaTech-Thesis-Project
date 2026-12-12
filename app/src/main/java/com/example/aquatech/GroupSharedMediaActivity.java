@@ -112,27 +112,8 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
             }
         }
 
-        MaterialCardView chipPhotos = findViewById(R.id.chipPhotos);
         MaterialCardView chipVideos = findViewById(R.id.chipVideos);
-        TextView tvChipPhotos = findViewById(R.id.tvChipPhotosText);
         TextView tvChipVideos = findViewById(R.id.tvChipVideosText);
-
-        if (chipPhotos != null) {
-            chipPhotos.setOnClickListener(v -> {
-                chipPhotos.setCardBackgroundColor(Color.parseColor("#E0F2FE"));
-                if (tvChipPhotos != null) {
-                    tvChipPhotos.setText("Photos ✕");
-                    tvChipPhotos.setTextColor(Color.parseColor("#2196F3"));
-                }
-                if (chipVideos != null) {
-                    chipVideos.setCardBackgroundColor(Color.parseColor("#F1F5F9"));
-                }
-                if (tvChipVideos != null) {
-                    tvChipVideos.setText("Videos");
-                    tvChipVideos.setTextColor(Color.parseColor("#0F172A"));
-                }
-            });
-        }
 
         if (chipVideos != null) {
             chipVideos.setOnClickListener(v -> {
@@ -140,13 +121,6 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
                 if (tvChipVideos != null) {
                     tvChipVideos.setText("Videos ✕");
                     tvChipVideos.setTextColor(Color.parseColor("#2196F3"));
-                }
-                if (chipPhotos != null) {
-                    chipPhotos.setCardBackgroundColor(Color.parseColor("#F1F5F9"));
-                }
-                if (tvChipPhotos != null) {
-                    tvChipPhotos.setText("Photos");
-                    tvChipPhotos.setTextColor(Color.parseColor("#0F172A"));
                 }
             });
         }
@@ -195,16 +169,9 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
             }
         }
 
-        View chipPhotos = findViewById(R.id.chipPhotos);
         View chipVideos = findViewById(R.id.chipVideos);
-        if (chipPhotos != null && chipVideos != null) {
-            if (tab == 1) {
-                chipPhotos.setVisibility(View.VISIBLE);
-                chipVideos.setVisibility(View.VISIBLE);
-            } else {
-                chipPhotos.setVisibility(View.GONE);
-                chipVideos.setVisibility(View.GONE);
-            }
+        if (chipVideos != null) {
+            chipVideos.setVisibility(tab == 1 ? View.VISIBLE : View.GONE);
         }
 
         filterMediaList();
