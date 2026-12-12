@@ -204,7 +204,7 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                     } catch (Exception e) {
                         Toast.makeText(
                                 context,
-                                "Opening link...",
+                                context.getString(R.string.opening_link_toast),
                                 Toast.LENGTH_SHORT).show();
                     }
                 }
@@ -227,7 +227,7 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 }
                 if (displayName == null || displayName.isEmpty() ||
                         displayName.contains("http")) {
-                    displayName = "Document File";
+                    displayName = context != null ? context.getString(R.string.document_file_fallback) : "Document File";
                 }
                 listHolder.tvFileName.setText(displayName);
             }
@@ -239,7 +239,7 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                             "MMM dd, yyyy, h:mm a", Locale.getDefault());
                     listHolder.tvFileDate.setText(fmt.format(new Date(ts)));
                 } else {
-                    listHolder.tvFileDate.setText("Recently sent");
+                    listHolder.tvFileDate.setText(context != null ? context.getString(R.string.recently_sent) : "Recently sent");
                 }
             }
 
@@ -257,7 +257,7 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                         if (context != null) {
                             Toast.makeText(
                                     context,
-                                    "Opening item...",
+                                    context.getString(R.string.opening_item_toast),
                                     Toast.LENGTH_SHORT).show();
                         }
                     }

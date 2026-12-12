@@ -321,4 +321,8 @@
     <string name="empty_media_msg">No shared media found.</string>
     <string name="empty_files_msg">No shared files found.</string>
     <string name="empty_links_msg">No shared links found.</string>
+    <string name="document_file_fallback">Document File</string>
+    <string name="recently_sent">Recently sent</string>
+    <string name="opening_link_toast">Opening link...</string>
+    <string name="opening_item_toast">Opening item...</string>
 </resources>
