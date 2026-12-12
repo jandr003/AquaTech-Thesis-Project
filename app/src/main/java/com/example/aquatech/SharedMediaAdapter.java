@@ -32,6 +32,7 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     private static final int VIEW_TYPE_GRID = 0;
     private static final int VIEW_TYPE_LIST = 1;
     private static final int VIEW_TYPE_LINK = 2;
+    private static final int VIEW_TYPE_VIDEO = 3;
 
     private final List<ChatMessage> mediaList;
     private Context context;
@@ -63,12 +64,7 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                 url.endsWith(".gif") ||
                 url.endsWith(".webp");
 
-        boolean isVideo = name.endsWith(".mp4") ||
-                name.endsWith(".mov") ||
-                name.endsWith(".avi") ||
-                name.endsWith(".mkv") ||
-                url.endsWith(".mp4") ||
-                url.endsWith(".mov");
+        boolean isVideo = VideoSharedMediaHelper.isVideoMessage(msg);
 
         if (isImage || isVideo) {
             return false;
@@ -116,11 +112,14 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             return VIEW_TYPE_GRID;
         }
 
+        boolean isVideo = VideoSharedMediaHelper.isVideoMessage(msg);
         boolean isDoc = isDocumentFile(msg);
-        boolean isLink = !isDoc && !msg.isFile() && msg.getText() != null &&
+        boolean isLink = !isDoc && !isVideo && !msg.isFile() && msg.getText() != null &&
                 msg.getText().contains("http");
 
-        if (isLink) {
+        if (isVideo) {
+            return VIEW_TYPE_VIDEO;
+        } else if (isLink) {
             return VIEW_TYPE_LINK;
         } else if (isDoc) {
             return VIEW_TYPE_LIST;
@@ -134,7 +133,11 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
     public RecyclerView.ViewHolder onCreateViewHolder(
             @NonNull ViewGroup parent, int viewType) {
         context = parent.getContext();
-        if (viewType == VIEW_TYPE_LINK) {
+        if (viewType == VIEW_TYPE_VIDEO) {
+            View view = LayoutInflater.from(context).inflate(
+                    R.layout.item_video_attachment, parent, false);
+            return new VideoViewHolder(view);
+        } else if (viewType == VIEW_TYPE_LINK) {
             View view = LayoutInflater.from(context).inflate(
                     R.layout.item_link_attachment, parent, false);
             return new LinkViewHolder(view);
@@ -263,6 +266,29 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
                     }
                 }
             });
+        } else if (holder instanceof VideoViewHolder) {
+            VideoViewHolder videoHolder = (VideoViewHolder) holder;
+            if (videoHolder.videoDocOverlay != null) {
+                videoHolder.videoDocOverlay.setVisibility(View.GONE);
+            }
+            if (videoHolder.ivThumb != null) {
+                videoHolder.ivThumb.setVisibility(View.VISIBLE);
+                if (uriStr != null && !uriStr.isEmpty() && context != null) {
+                    Glide.with(context)
+                            .load(uriStr)
+                            .centerCrop()
+                            .placeholder(R.drawable.maintenance_technician1)
+                            .into(videoHolder.ivThumb);
+                }
+            }
+            if (videoHolder.ivVideoPlayOverlay != null) {
+                videoHolder.ivVideoPlayOverlay.setVisibility(View.VISIBLE);
+            }
+
+            videoHolder.itemView.setOnClickListener(v -> {
+                String targetUrl = uriStr != null ? uriStr : (url != null ? url : text);
+                VideoSharedMediaHelper.openVideoPlayer(context, targetUrl);
+            });
         } else if (holder instanceof GridViewHolder) {
             GridViewHolder gridHolder = (GridViewHolder) holder;
             if (gridHolder.docOverlay != null) {
@@ -389,6 +415,21 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             if (tvFileDate == null) {
                 tvFileDate = itemView.findViewById(R.id.tvSharedFileDate);
             }
+        }
+    }
+
+    public static class VideoViewHolder extends RecyclerView.ViewHolder {
+        public ImageView ivThumb;
+        public ImageView ivVideoPlayOverlay;
+        public LinearLayout videoDocOverlay;
+        public TextView tvVideoTitle;
+
+        public VideoViewHolder(@NonNull View itemView) {
+            super(itemView);
+            ivThumb = itemView.findViewById(R.id.ivVideoThumb);
+            ivVideoPlayOverlay = itemView.findViewById(R.id.ivVideoPlayOverlay);
+            videoDocOverlay = itemView.findViewById(R.id.videoDocOverlay);
+            tvVideoTitle = itemView.findViewById(R.id.tvVideoTitle);
         }
     }
 

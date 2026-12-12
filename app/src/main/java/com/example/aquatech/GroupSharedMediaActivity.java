@@ -281,8 +281,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         boolean isImage = name.endsWith(".jpg") || name.endsWith(".jpeg") || name.endsWith(".png") || name.endsWith(".gif") || name.endsWith(".webp") ||
                           url.endsWith(".jpg") || url.endsWith(".jpeg") || url.endsWith(".png") || url.endsWith(".gif") || url.endsWith(".webp");
 
-        boolean isVideo = name.endsWith(".mp4") || name.endsWith(".mov") || name.endsWith(".avi") || name.endsWith(".mkv") ||
-                          url.endsWith(".mp4") || url.endsWith(".mov");
+        boolean isVideo = VideoSharedMediaHelper.isVideoMessage(msg);
 
         if (isImage || isVideo) {
             return false;
