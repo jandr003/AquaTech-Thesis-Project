@@ -34,7 +34,7 @@ import java.util.List;
 
 public class GroupSharedMediaActivity extends AppCompatActivity {
 
-    private RecyclerView rvMedia;
+    private RecyclerView rvMedia, rvFiles, rvLinks;
     private TextView tvEmpty;
     private LinearLayout tabMedia, tabFiles, tabLinks;
     private ImageView ivTabMediaIcon, ivTabFilesIcon, ivTabLinksIcon;
@@ -73,6 +73,8 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         }
 
         rvMedia = findViewById(R.id.rvSharedMediaGrid);
+        rvFiles = findViewById(R.id.rvSharedFilesList);
+        rvLinks = findViewById(R.id.rvSharedLinksList);
         tvEmpty = findViewById(R.id.tvEmptySharedGallery);
 
         tabMedia = findViewById(R.id.tabMedia);
@@ -130,6 +132,14 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
             rvMedia.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
             rvMedia.setAdapter(mediaAdapter);
         }
+        if (rvFiles != null) {
+            rvFiles.setLayoutManager(new LinearLayoutManager(this));
+            rvFiles.setAdapter(mediaAdapter);
+        }
+        if (rvLinks != null) {
+            rvLinks.setLayoutManager(new LinearLayoutManager(this));
+            rvLinks.setAdapter(mediaAdapter);
+        }
     }
 
     private void selectTab(int tab) {
@@ -162,11 +172,13 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         }
 
         if (rvMedia != null) {
-            if (tab == 1) {
-                rvMedia.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
-            } else {
-                rvMedia.setLayoutManager(new LinearLayoutManager(this));
-            }
+            rvMedia.setVisibility(tab == 1 ? View.VISIBLE : View.GONE);
+        }
+        if (rvFiles != null) {
+            rvFiles.setVisibility(tab == 2 ? View.VISIBLE : View.GONE);
+        }
+        if (rvLinks != null) {
+            rvLinks.setVisibility(tab == 3 ? View.VISIBLE : View.GONE);
         }
 
         View chipVideos = findViewById(R.id.chipVideos);
