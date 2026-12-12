@@ -317,4 +317,7 @@
     <string name="photos_filter_label">Photos</string>
     <string name="videos_filter_label">Videos</string>
     <string name="empty_gallery_msg">No shared media, files or links found.</string>
+    <string name="empty_media_msg">No shared media found.</string>
+    <string name="empty_files_msg">No shared files found.</string>
+    <string name="empty_links_msg">No shared links found.</string>
 </resources>

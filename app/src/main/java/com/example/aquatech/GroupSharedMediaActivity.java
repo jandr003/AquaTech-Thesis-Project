@@ -244,6 +244,13 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         }
 
         if (tvEmpty != null) {
+            if (currentTab == 1) {
+                tvEmpty.setText(R.string.empty_media_msg);
+            } else if (currentTab == 2) {
+                tvEmpty.setText(R.string.empty_files_msg);
+            } else if (currentTab == 3) {
+                tvEmpty.setText(R.string.empty_links_msg);
+            }
             tvEmpty.setVisibility(mediaList.isEmpty() ? View.VISIBLE : View.GONE);
         }
         if (rvMedia != null) {

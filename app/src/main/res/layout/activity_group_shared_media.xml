@@ -136,7 +136,7 @@
             android:fontFamily="@font/poppins"
             android:gravity="center"
             android:padding="24dp"
-            android:text="@string/empty_gallery_msg"
+            android:text="@string/empty_media_msg"
             android:textColor="#94A3B8"
             android:textSize="13.5sp"
             tools:visibility="gone" />
