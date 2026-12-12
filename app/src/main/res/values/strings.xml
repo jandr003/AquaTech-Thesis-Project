@@ -314,7 +314,6 @@
 
     <string name="media_files_links_title">Media, files and links</string>
     <string name="shared_by_filter_label">Shared by</string>
-    <string name="photos_filter_label">Photos</string>
     <string name="videos_filter_label">Videos</string>
     <string name="videos_chip_selected">Videos ✕</string>
     <string name="all_members_filter">All Members</string>
