@@ -44,6 +44,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
     private final List<ChatMessage> masterMediaList = new ArrayList<>();
 
     private int currentTab = 1;
+    private boolean isVideoOnlyFilter = false;
     private final String DB_URL = "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
 
     @Override
@@ -119,11 +120,21 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
 
         if (chipVideos != null) {
             chipVideos.setOnClickListener(v -> {
-                chipVideos.setCardBackgroundColor(ContextCompat.getColor(this, R.color.chip_selected_bg));
-                if (tvChipVideos != null) {
-                    tvChipVideos.setText(R.string.videos_chip_selected);
-                    tvChipVideos.setTextColor(ContextCompat.getColor(this, R.color.tab_active_blue));
+                isVideoOnlyFilter = !isVideoOnlyFilter;
+                if (isVideoOnlyFilter) {
+                    chipVideos.setCardBackgroundColor(ContextCompat.getColor(this, R.color.chip_selected_bg));
+                    if (tvChipVideos != null) {
+                        tvChipVideos.setText(R.string.videos_chip_selected);
+                        tvChipVideos.setTextColor(ContextCompat.getColor(this, R.color.tab_active_blue));
+                    }
+                } else {
+                    chipVideos.setCardBackgroundColor(ContextCompat.getColor(this, R.color.chip_unselected_bg));
+                    if (tvChipVideos != null) {
+                        tvChipVideos.setText(R.string.videos_filter_label);
+                        tvChipVideos.setTextColor(ContextCompat.getColor(this, R.color.text_dark_slate));
+                    }
                 }
+                filterMediaList();
             });
         }
 
@@ -231,11 +242,14 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         mediaList.clear();
         for (ChatMessage msg : masterMediaList) {
             boolean isDoc = isDocumentFile(msg);
-            boolean isLink = !isDoc && !msg.isFile() && msg.getText() != null && msg.getText().contains("http");
-            boolean isImage = !isDoc && !isLink;
+            boolean isVideo = VideoSharedMediaHelper.isVideoMessage(msg);
+            boolean isLink = !isDoc && !isVideo && !msg.isFile() && msg.getText() != null && msg.getText().contains("http");
+            boolean isMedia = !isDoc && !isLink;
 
-            if (currentTab == 1 && isImage) {
-                mediaList.add(msg);
+            if (currentTab == 1 && isMedia) {
+                if (!isVideoOnlyFilter || isVideo) {
+                    mediaList.add(msg);
+                }
             } else if (currentTab == 2 && isDoc) {
                 mediaList.add(msg);
             } else if (currentTab == 3 && isLink) {
