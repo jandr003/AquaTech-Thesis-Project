@@ -54,7 +54,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
 
         setupStatusBar();
         initializeViews();
-        selectTab(1);
+        selectTab(2);
         loadGroupMediaData();
     }
 

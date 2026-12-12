@@ -150,7 +150,7 @@
             android:overScrollMode="never"
             android:padding="4dp"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-            tools:listitem="@layout/item_cust_shared_media" />
+            tools:listitem="@layout/item_file_attachment" />
 
     </FrameLayout>
 
@@ -184,7 +184,7 @@
                     android:layout_height="24dp"
                     android:contentDescription="@string/chip_media"
                     android:src="@drawable/ic_gallery_vector"
-                    app:tint="#2196F3" />
+                    app:tint="#64748B" />
 
                 <TextView
                     android:id="@+id/tvTabMediaLabel"
@@ -193,7 +193,7 @@
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/poppins"
                     android:text="@string/chip_media"
-                    android:textColor="#2196F3"
+                    android:textColor="#64748B"
                     android:textSize="11.5sp"
                     android:textStyle="bold" />
 
@@ -216,7 +216,7 @@
                     android:layout_height="24dp"
                     android:contentDescription="@string/chip_files_pdf"
                     android:src="@drawable/ic_notes_document"
-                    app:tint="#64748B" />
+                    app:tint="#2196F3" />
 
                 <TextView
                     android:id="@+id/tvTabFilesLabel"
@@ -225,7 +225,7 @@
                     android:layout_marginTop="2dp"
                     android:fontFamily="@font/poppins"
                     android:text="@string/chip_files_pdf"
-                    android:textColor="#64748B"
+                    android:textColor="#2196F3"
                     android:textSize="11.5sp"
                     android:textStyle="bold" />
 
