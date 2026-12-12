@@ -18,6 +18,7 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -119,10 +120,10 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
 
         if (chipVideos != null) {
             chipVideos.setOnClickListener(v -> {
-                chipVideos.setCardBackgroundColor(Color.parseColor("#E0F2FE"));
+                chipVideos.setCardBackgroundColor(ContextCompat.getColor(this, R.color.chip_selected_bg));
                 if (tvChipVideos != null) {
-                    tvChipVideos.setText("Videos ✕");
-                    tvChipVideos.setTextColor(Color.parseColor("#2196F3"));
+                    tvChipVideos.setText(R.string.videos_chip_selected);
+                    tvChipVideos.setTextColor(ContextCompat.getColor(this, R.color.tab_active_blue));
                 }
             });
         }
@@ -144,8 +145,8 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
 
     private void selectTab(int tab) {
         currentTab = tab;
-        int activeColor = Color.parseColor("#2196F3");
-        int inactiveColor = Color.parseColor("#64748B");
+        int activeColor = ContextCompat.getColor(this, R.color.tab_active_blue);
+        int inactiveColor = ContextCompat.getColor(this, R.color.text_sub);
 
         if (ivTabMediaIcon != null) {
             ivTabMediaIcon.setColorFilter(tab == 1 ? activeColor : inactiveColor);
@@ -295,11 +296,12 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
     }
 
     private void showSharedByFilterDialog() {
+        String allMembersText = getString(R.string.all_members_filter);
         List<FilterMemberItem> filterItems = new ArrayList<>();
-        filterItems.add(new FilterMemberItem("All Members", null));
+        filterItems.add(new FilterMemberItem(allMembersText, null));
 
         List<String> addedNames = new ArrayList<>();
-        addedNames.add("All Members");
+        addedNames.add(allMembersText);
 
         for (ChatMessage msg : mediaList) {
             String name = msg.getSenderName();
@@ -330,7 +332,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         if (rvMembers != null) {
             rvMembers.setLayoutManager(new LinearLayoutManager(this));
             FilterMemberAdapter adapter = new FilterMemberAdapter(filterItems, DB_URL, name -> {
-                Toast.makeText(GroupSharedMediaActivity.this, "Filtering by: " + name, Toast.LENGTH_SHORT).show();
+                Toast.makeText(GroupSharedMediaActivity.this, getString(R.string.filtering_by_prefix, name), Toast.LENGTH_SHORT).show();
                 dialog.dismiss();
             });
             rvMembers.setAdapter(adapter);

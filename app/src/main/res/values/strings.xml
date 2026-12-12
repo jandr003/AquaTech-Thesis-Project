@@ -316,6 +316,9 @@
     <string name="shared_by_filter_label">Shared by</string>
     <string name="photos_filter_label">Photos</string>
     <string name="videos_filter_label">Videos</string>
+    <string name="videos_chip_selected">Videos ✕</string>
+    <string name="all_members_filter">All Members</string>
+    <string name="filtering_by_prefix">Filtering by: %1$s</string>
     <string name="empty_media_msg">No shared media found.</string>
     <string name="empty_files_msg">No shared files found.</string>
     <string name="empty_links_msg">No shared links found.</string>
