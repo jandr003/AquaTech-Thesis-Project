@@ -153,7 +153,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
 
         mediaAdapter = new SharedMediaAdapter(mediaList);
         if (rvMedia != null) {
-            rvMedia.setLayoutManager(new GridLayoutManager(this, 3));
+            rvMedia.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
             rvMedia.setAdapter(mediaAdapter);
         }
     }
@@ -189,7 +189,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
 
         if (rvMedia != null) {
             if (tab == 1) {
-                rvMedia.setLayoutManager(new GridLayoutManager(this, 3));
+                rvMedia.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
             } else {
                 rvMedia.setLayoutManager(new LinearLayoutManager(this));
             }
