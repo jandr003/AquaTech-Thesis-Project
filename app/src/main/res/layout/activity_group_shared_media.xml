@@ -174,7 +174,7 @@
             android:clipToPadding="false"
             android:overScrollMode="never"
             android:padding="4dp"
-            tools:listitem="@layout/item_link_attachment" />
+            tools:listitem="@layout/item_cust_shared_media" />
 
     </FrameLayout>
 

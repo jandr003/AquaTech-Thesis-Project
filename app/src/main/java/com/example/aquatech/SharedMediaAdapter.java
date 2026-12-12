@@ -144,7 +144,7 @@ public class SharedMediaAdapter extends RecyclerView.Adapter<RecyclerView.ViewHo
             return new ListViewHolder(view);
         } else {
             View view = LayoutInflater.from(context).inflate(
-                    R.layout.item_shared_media, parent, false);
+                    R.layout.item_cust_shared_media, parent, false);
             return new GridViewHolder(view);
         }
     }
