@@ -244,6 +244,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
             }
         }
 
+        boolean hasItems = !mediaList.isEmpty();
         if (tvEmpty != null) {
             if (currentTab == 1) {
                 tvEmpty.setText(R.string.empty_media_msg);
@@ -252,10 +253,17 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
             } else if (currentTab == 3) {
                 tvEmpty.setText(R.string.empty_links_msg);
             }
-            tvEmpty.setVisibility(mediaList.isEmpty() ? View.VISIBLE : View.GONE);
+            tvEmpty.setVisibility(hasItems ? View.GONE : View.VISIBLE);
         }
+
         if (rvMedia != null) {
-            rvMedia.setVisibility(mediaList.isEmpty() ? View.GONE : View.VISIBLE);
+            rvMedia.setVisibility((hasItems && currentTab == 1) ? View.VISIBLE : View.GONE);
+        }
+        if (rvFiles != null) {
+            rvFiles.setVisibility((hasItems && currentTab == 2) ? View.VISIBLE : View.GONE);
+        }
+        if (rvLinks != null) {
+            rvLinks.setVisibility((hasItems && currentTab == 3) ? View.VISIBLE : View.GONE);
         }
         if (mediaAdapter != null) {
             mediaAdapter.notifyDataSetChanged();
