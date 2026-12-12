@@ -149,6 +149,7 @@
             android:orientation="horizontal"
             android:overScrollMode="never"
             android:padding="4dp"
+            android:visibility="gone"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_cust_shared_media" />
 
@@ -159,7 +160,7 @@
             android:clipToPadding="false"
             android:overScrollMode="never"
             android:padding="0dp"
-            android:visibility="gone"
+            android:visibility="visible"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_file_attachment" />
 
