@@ -53,7 +53,8 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
 
         setupStatusBar();
         initializeViews();
-        selectTab(1);
+        int selectedTab = getIntent().getIntExtra("SELECTED_TAB", 1);
+        selectTab(selectedTab);
         loadGroupMediaData();
     }
 
