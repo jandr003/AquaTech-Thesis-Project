@@ -218,20 +218,6 @@ public class CustomerDetailActivity extends AppCompatActivity {
             btnViewMore.setOnClickListener(v -> openFullSharedMediaGallery());
         }
 
-        TextView chipMedia = findViewById(R.id.chipCustMedia);
-        TextView chipFiles = findViewById(R.id.chipCustFiles);
-        TextView chipLinks = findViewById(R.id.chipCustLinks);
-
-        if (chipMedia != null) {
-            chipMedia.setOnClickListener(v -> selectMediaTab(1, chipMedia, chipFiles, chipLinks));
-        }
-        if (chipFiles != null) {
-            chipFiles.setOnClickListener(v -> selectMediaTab(2, chipMedia, chipFiles, chipLinks));
-        }
-        if (chipLinks != null) {
-            chipLinks.setOnClickListener(v -> selectMediaTab(3, chipMedia, chipFiles, chipLinks));
-        }
-
         if (rvSharedMedia != null) {
             sharedMediaList = new ArrayList<>();
             sharedMediaAdapter = new CustomerSharedMediaAdapter(sharedMediaList);
@@ -268,24 +254,6 @@ public class CustomerDetailActivity extends AppCompatActivity {
                 startActivity(intent);
             }
         });
-    }
-
-    private void selectMediaTab(int tab, TextView chipMedia, TextView chipFiles, TextView chipLinks) {
-        currentMediaTab = tab;
-        int activeTextColor = Color.parseColor("#2196F3");
-        int inactiveTextColor = Color.parseColor("#64748B");
-
-        if (chipMedia != null) {
-            chipMedia.setTextColor(tab == 1 ? activeTextColor : inactiveTextColor);
-        }
-        if (chipFiles != null) {
-            chipFiles.setTextColor(tab == 2 ? activeTextColor : inactiveTextColor);
-        }
-        if (chipLinks != null) {
-            chipLinks.setTextColor(tab == 3 ? activeTextColor : inactiveTextColor);
-        }
-
-        filterAndDisplayMedia();
     }
 
     private void filterAndDisplayMedia() {
