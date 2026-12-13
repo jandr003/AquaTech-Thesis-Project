@@ -33,7 +33,7 @@ import java.util.List;
 
 public class GroupSharedMediaActivity extends AppCompatActivity {
 
-    private RecyclerView rvMedia, rvFiles, rvLinks;
+    private RecyclerView rvMedia, rvFiles, rvLinks, rvVideos;
     private TextView tvEmpty;
     private LinearLayout tabMedia, tabFiles, tabLinks;
     private ImageView ivTabMediaIcon, ivTabFilesIcon, ivTabLinksIcon;
@@ -76,6 +76,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         rvMedia = findViewById(R.id.rvSharedMediaGrid);
         rvFiles = findViewById(R.id.rvSharedFilesList);
         rvLinks = findViewById(R.id.rvSharedLinksList);
+        rvVideos = findViewById(R.id.rvSharedVideosList);
         tvEmpty = findViewById(R.id.tvEmptySharedGallery);
 
         tabMedia = findViewById(R.id.tabMedia);
@@ -150,6 +151,10 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         if (rvLinks != null) {
             rvLinks.setLayoutManager(new LinearLayoutManager(this));
             rvLinks.setAdapter(mediaAdapter);
+        }
+        if (rvVideos != null) {
+            rvVideos.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
+            rvVideos.setAdapter(mediaAdapter);
         }
     }
 
@@ -270,7 +275,10 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         }
 
         if (rvMedia != null) {
-            rvMedia.setVisibility((hasItems && currentTab == 1) ? View.VISIBLE : View.GONE);
+            rvMedia.setVisibility((hasItems && currentTab == 1 && !isVideoOnlyFilter) ? View.VISIBLE : View.GONE);
+        }
+        if (rvVideos != null) {
+            rvVideos.setVisibility((hasItems && currentTab == 1 && isVideoOnlyFilter) ? View.VISIBLE : View.GONE);
         }
         if (rvFiles != null) {
             rvFiles.setVisibility((hasItems && currentTab == 2) ? View.VISIBLE : View.GONE);
