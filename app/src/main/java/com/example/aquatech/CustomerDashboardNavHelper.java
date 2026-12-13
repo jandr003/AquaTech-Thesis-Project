@@ -17,6 +17,10 @@ public class CustomerDashboardNavHelper {
                 View sv = activity.findViewById(R.id.customerScrollView);
                 if (sv != null) {
                     sv.scrollTo(0, 0);
+                } else if (!(activity instanceof CustomerDashboardActivity)) {
+                    Intent intent = new Intent(activity, CustomerDashboardActivity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                    activity.startActivity(intent);
                 }
             });
         }
