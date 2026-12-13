@@ -45,11 +45,6 @@ public class ChatListCustomerActivity extends AppCompatActivity {
     }
 
     private void initializeViews() {
-        View btnBack = findViewById(R.id.btnBackCustChat);
-        if (btnBack != null) {
-            btnBack.setOnClickListener(v -> finish());
-        }
-
         rvChats = findViewById(R.id.rvCustomerChatThreads);
         emptyView = findViewById(R.id.emptyCustomerChatContainer);
 
