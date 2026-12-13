@@ -98,7 +98,7 @@
                 android:layout_height="36dp"
                 android:clickable="true"
                 android:focusable="true"
-                app:cardBackgroundColor="#F1F5F9"
+                app:cardBackgroundColor="#E0F2FE"
                 app:cardCornerRadius="18dp"
                 app:cardElevation="0dp"
                 app:strokeWidth="0dp">
@@ -110,8 +110,8 @@
                     android:layout_gravity="center"
                     android:fontFamily="@font/poppins"
                     android:paddingHorizontal="16dp"
-                    android:text="@string/videos_filter_label"
-                    android:textColor="#0F172A"
+                    android:text="@string/videos_chip_selected"
+                    android:textColor="#2196F3"
                     android:textSize="13sp"
                     android:textStyle="bold" />
 
@@ -149,7 +149,7 @@
             android:orientation="horizontal"
             android:overScrollMode="never"
             android:padding="4dp"
-            android:visibility="visible"
+            android:visibility="gone"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_cust_shared_media" />
 
@@ -183,7 +183,7 @@
             android:orientation="horizontal"
             android:overScrollMode="never"
             android:padding="4dp"
-            android:visibility="gone"
+            android:visibility="visible"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
             tools:listitem="@layout/item_video_attachment" />
 
