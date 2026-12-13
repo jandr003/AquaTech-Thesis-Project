@@ -135,7 +135,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
                         tvChipVideos.setTextColor(ContextCompat.getColor(this, R.color.text_dark_slate));
                     }
                 }
-                filterMediaList();
+                selectTab(currentTab);
             });
         }
 
@@ -163,28 +163,30 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         int activeColor = ContextCompat.getColor(this, R.color.tab_active_blue);
         int inactiveColor = ContextCompat.getColor(this, R.color.text_sub);
 
+        boolean isVideosActive = isVideoOnlyFilter;
+
         if (ivTabMediaIcon != null) {
-            ivTabMediaIcon.setColorFilter(tab == 1 ? activeColor : inactiveColor);
+            ivTabMediaIcon.setColorFilter((tab == 1 && !isVideosActive) ? activeColor : inactiveColor);
         }
 
         if (tvTabMediaLabel != null) {
-            tvTabMediaLabel.setTextColor(tab == 1 ? activeColor : inactiveColor);
+            tvTabMediaLabel.setTextColor((tab == 1 && !isVideosActive) ? activeColor : inactiveColor);
         }
 
         if (ivTabFilesIcon != null) {
-            ivTabFilesIcon.setColorFilter(tab == 2 ? activeColor : inactiveColor);
+            ivTabFilesIcon.setColorFilter((tab == 2 && !isVideosActive) ? activeColor : inactiveColor);
         }
 
         if (tvTabFilesLabel != null) {
-            tvTabFilesLabel.setTextColor(tab == 2 ? activeColor : inactiveColor);
+            tvTabFilesLabel.setTextColor((tab == 2 && !isVideosActive) ? activeColor : inactiveColor);
         }
 
         if (ivTabLinksIcon != null) {
-            ivTabLinksIcon.setColorFilter(tab == 3 ? activeColor : inactiveColor);
+            ivTabLinksIcon.setColorFilter((tab == 3 && !isVideosActive) ? activeColor : inactiveColor);
         }
 
         if (tvTabLinksLabel != null) {
-            tvTabLinksLabel.setTextColor(tab == 3 ? activeColor : inactiveColor);
+            tvTabLinksLabel.setTextColor((tab == 3 && !isVideosActive) ? activeColor : inactiveColor);
         }
 
         if (rvMedia != null) {
