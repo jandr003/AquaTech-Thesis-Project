@@ -39,7 +39,6 @@ public class CustomerDetailActivity extends AppCompatActivity {
     private CustomerSharedMediaAdapter sharedMediaAdapter;
     private final List<ChatMessage> allMessagesList = new ArrayList<>();
     private List<ChatMessage> sharedMediaList;
-    private int currentMediaTab = 1;
     private String customerId, techId;
     private final String DB_URL = "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
 
