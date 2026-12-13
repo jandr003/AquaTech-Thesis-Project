@@ -28,6 +28,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -262,26 +263,24 @@ public class TechnicianDetailActivity extends AppCompatActivity {
                 continue;
             }
 
-            String name = msg.getFileName();
-            boolean isPdf = name != null && name.toLowerCase(Locale.ROOT).endsWith(".pdf");
-            String uriStr = msg.getFileUri();
-            if (uriStr == null || uriStr.isEmpty()) {
-                uriStr = msg.getFileUrl();
-            }
-            boolean hasMedia = uriStr != null && !uriStr.isEmpty();
-            String text = msg.getText();
-            boolean isLink = text != null && text.toLowerCase(Locale.ROOT).contains("http");
+            String name = msg.getFileName() != null ? msg.getFileName().toLowerCase(Locale.ROOT) : "";
+            String text = msg.getText() != null ? msg.getText().toLowerCase(Locale.ROOT) : "";
+            String url = msg.getFileUrl() != null ? msg.getFileUrl().toLowerCase(Locale.ROOT) : "";
+            String uri = msg.getFileUri() != null ? msg.getFileUri().toLowerCase(Locale.ROOT) : "";
 
-            if (currentMediaTab == 1 && (hasMedia || !isPdf) && !isLink) {
-                if (hasMedia && !isPdf) {
-                    sharedMediaList.add(msg);
-                }
-            } else if (currentMediaTab == 2 && isPdf) {
-                sharedMediaList.add(msg);
-            } else if (currentMediaTab == 3 && isLink) {
+            boolean isDoc = name.contains(".pdf") || name.contains(".doc") || name.contains(".docx") ||
+                            name.contains(".xls") || name.contains(".xlsx") || text.contains(".pdf") ||
+                            text.contains("attached document");
+            boolean isLink = text.contains("http");
+            boolean isVideo = VideoSharedMediaHelper.isVideoMessage(msg);
+            boolean isImage = !isDoc && !isLink && (!uri.isEmpty() || !url.isEmpty() || name.endsWith(".jpg") || name.endsWith(".jpeg") || name.endsWith(".png") || name.endsWith(".gif") || name.endsWith(".webp"));
+
+            if ((isImage || isVideo) && !isDoc && !isLink) {
                 sharedMediaList.add(msg);
             }
         }
+
+        Collections.sort(sharedMediaList, (m1, m2) -> Long.compare(m2.getTimestamp(), m1.getTimestamp()));
 
         boolean hasItems = !sharedMediaList.isEmpty();
 
