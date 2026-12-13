@@ -13,7 +13,6 @@ import android.view.Window;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -45,6 +44,8 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
 
     private int currentTab = 1;
     private boolean isVideoOnlyFilter = false;
+    private String selectedSenderIdFilter = null;
+    private String selectedSenderNameFilter = null;
     private final String DB_URL = "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
 
     @Override
@@ -248,6 +249,14 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
     private void filterMediaList() {
         mediaList.clear();
         for (ChatMessage msg : masterMediaList) {
+            if (selectedSenderIdFilter != null && !selectedSenderIdFilter.isEmpty()) {
+                boolean matchId = msg.getSenderId() != null && msg.getSenderId().equals(selectedSenderIdFilter);
+                boolean matchName = msg.getSenderName() != null && selectedSenderNameFilter != null && msg.getSenderName().equalsIgnoreCase(selectedSenderNameFilter);
+                if (!matchId && !matchName) {
+                    continue;
+                }
+            }
+
             boolean isDoc = isDocumentFile(msg);
             boolean isVideo = VideoSharedMediaHelper.isVideoMessage(msg);
             boolean isLink = !isDoc && !isVideo && !msg.isFile() && msg.getText() != null && msg.getText().contains("http");
@@ -333,7 +342,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         List<String> addedNames = new ArrayList<>();
         addedNames.add(allMembersText);
 
-        for (ChatMessage msg : mediaList) {
+        for (ChatMessage msg : masterMediaList) {
             String name = msg.getSenderName();
             String senderId = msg.getSenderId();
             if (name != null && !name.isEmpty() && !addedNames.contains(name)) {
@@ -358,11 +367,26 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
             btnClose.setOnClickListener(v -> dialog.dismiss());
         }
 
+        MaterialCardView chipSharedBy = findViewById(R.id.chipSharedBy);
+
         RecyclerView rvMembers = dialog.findViewById(R.id.rvFilterMembers);
         if (rvMembers != null) {
             rvMembers.setLayoutManager(new LinearLayoutManager(this));
-            FilterMemberAdapter adapter = new FilterMemberAdapter(filterItems, DB_URL, name -> {
-                Toast.makeText(GroupSharedMediaActivity.this, getString(R.string.filtering_by_prefix, name), Toast.LENGTH_SHORT).show();
+            FilterMemberAdapter adapter = new FilterMemberAdapter(filterItems, DB_URL, (name, senderId) -> {
+                if (senderId == null && (name == null || name.equalsIgnoreCase(allMembersText))) {
+                    selectedSenderIdFilter = null;
+                    selectedSenderNameFilter = null;
+                    if (chipSharedBy != null) {
+                        chipSharedBy.setCardBackgroundColor(ContextCompat.getColor(this, R.color.chip_unselected_bg));
+                    }
+                } else {
+                    selectedSenderIdFilter = senderId;
+                    selectedSenderNameFilter = name;
+                    if (chipSharedBy != null) {
+                        chipSharedBy.setCardBackgroundColor(ContextCompat.getColor(this, R.color.chip_selected_bg));
+                    }
+                }
+                filterMediaList();
                 dialog.dismiss();
             });
             rvMembers.setAdapter(adapter);
@@ -404,7 +428,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
         private final String dbUrl;
 
         public interface OnItemClickListener {
-            void onItemClick(String name);
+            void onItemClick(String name, String senderId);
         }
 
         public FilterMemberAdapter(List<FilterMemberItem> items, String dbUrl, OnItemClickListener listener) {
@@ -452,7 +476,7 @@ public class GroupSharedMediaActivity extends AppCompatActivity {
 
             holder.itemView.setOnClickListener(v -> {
                 if (listener != null) {
-                    listener.onItemClick(item.getName());
+                    listener.onItemClick(item.getName(), item.getSenderId());
                 }
             });
         }
