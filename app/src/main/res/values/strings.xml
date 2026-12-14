@@ -378,4 +378,11 @@
     <string name="service_fee_label">Service Fee</string>
     <string name="service_fee_default">PHP 0.00</string>
     <string name="total_amount_label">Total Amount</string>
+
+    <string name="search_address_hint">Search address or location...</string>
+    <string name="clear_search_desc">Clear Search</string>
+    <string name="location_pin_desc">Location Pin</string>
+    <string name="selected_location_label">SELECTED LOCATION</string>
+    <string name="moving_map_status">Moving map...</string>
+    <string name="confirm_location_btn">CONFIRM LOCATION</string>
 </resources>
