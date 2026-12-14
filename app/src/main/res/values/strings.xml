@@ -343,7 +343,7 @@
     <string name="phone_placeholder">09123456789</string>
     <string name="address_placeholder">Full Address</string>
     <string name="save_address_cb">Save this address to My Saved Service Addresses</string>
-    <string name="save_address_sub">Your changes will apply to this service request. Check the box if you want to save this new address to your profile.</string>
+    <string name="save_address_sub">Saving this address will update your profile for future service requests.</string>
     <string name="issue_required_label">What is the problem? (Required)</string>
     <string name="issue_hint">Describe the issue (e.g., leaking, bad taste, no power...)</string>
     <string name="preferred_schedule_label">Preferred Schedule</string>
