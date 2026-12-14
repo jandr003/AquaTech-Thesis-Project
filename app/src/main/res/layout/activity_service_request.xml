@@ -759,7 +759,6 @@
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
-                <!-- Hidden spinner for logic -->
                 <androidx.appcompat.widget.AppCompatSpinner
                     android:id="@+id/purchaseTypeDropdown"
                     android:layout_width="0dp"
