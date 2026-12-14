@@ -30,7 +30,7 @@
             android:textAllCaps="false"
             android:textColor="#475569"
             android:textSize="15sp"
-            android:visibility="gone" />
+            android:visibility="visible" />
 
         <FrameLayout
             android:layout_width="0dp"
@@ -48,7 +48,7 @@
                 android:textColor="@android:color/white"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:visibility="visible" />
+                android:visibility="gone" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/buttonNext2"
@@ -61,7 +61,7 @@
                 android:textColor="@android:color/white"
                 android:textSize="16sp"
                 android:textStyle="bold"
-                android:visibility="gone" />
+                android:visibility="visible" />
 
             <androidx.appcompat.widget.AppCompatButton
                 android:id="@+id/buttonNext3"
@@ -165,7 +165,7 @@
                     android:id="@+id/line1"
                     android:layout_width="0dp"
                     android:layout_height="2dp"
-                    android:background="#E2E8F0"
+                    android:background="#2196F3"
                     app:layout_constraintBottom_toBottomOf="@id/circleNumber1"
                     app:layout_constraintEnd_toStartOf="@id/circleNumber2"
                     app:layout_constraintStart_toEndOf="@id/circleNumber1"
@@ -208,7 +208,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
                         android:gravity="center"
-                        android:text="1"
+                        android:text="&#x2713;"
                         android:textColor="#FFFFFF"
                         android:textStyle="bold" />
                 </androidx.cardview.widget.CardView>
@@ -221,7 +221,6 @@
                     android:text="Request"
                     android:textColor="#2196F3"
                     android:textSize="11sp"
-                    android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="@id/circleNumber1"
                     app:layout_constraintStart_toStartOf="@id/circleNumber1"
                     app:layout_constraintTop_toBottomOf="@id/circleNumber1" />
@@ -230,7 +229,7 @@
                     android:id="@+id/circleNumber2"
                     android:layout_width="36dp"
                     android:layout_height="36dp"
-                    app:cardBackgroundColor="#CBD5E1"
+                    app:cardBackgroundColor="#2196F3"
                     app:cardCornerRadius="18dp"
                     app:cardElevation="0dp"
                     app:layout_constraintEnd_toStartOf="@id/circleNumber3"
@@ -253,8 +252,9 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="4dp"
                     android:text="Schedule"
-                    android:textColor="#94A3B8"
+                    android:textColor="#2196F3"
                     android:textSize="11sp"
+                    android:textStyle="bold"
                     app:layout_constraintEnd_toEndOf="@id/circleNumber2"
                     app:layout_constraintStart_toStartOf="@id/circleNumber2"
                     app:layout_constraintTop_toBottomOf="@id/circleNumber2" />
@@ -331,7 +331,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:visibility="visible">
+                android:visibility="gone">
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
@@ -565,7 +565,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:visibility="gone">
+                android:visibility="visible">
 
                 <com.google.android.material.card.MaterialCardView
                     android:layout_width="match_parent"
