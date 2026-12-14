@@ -848,6 +848,7 @@
                             android:id="@+id/imgPlaceHolder"
                             android:layout_width="80dp"
                             android:layout_height="80dp"
+                            android:contentDescription="@string/upload_id_icon_desc"
                             android:src="@drawable/ic_upload_id_v2"
                             app:tint="#94A3B8" />
 
