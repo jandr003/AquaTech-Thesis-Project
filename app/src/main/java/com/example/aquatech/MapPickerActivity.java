@@ -186,7 +186,7 @@ public class MapPickerActivity extends AppCompatActivity {
                     tvAddress.setText(selectedAddress);
                 }
             } else {
-                Toast.makeText(MapPickerActivity.this, "Location not found", Toast.LENGTH_SHORT).show();
+                Toast.makeText(MapPickerActivity.this, getString(R.string.location_not_found_toast), Toast.LENGTH_SHORT).show();
             }
         }
     }

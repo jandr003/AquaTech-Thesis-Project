@@ -399,4 +399,5 @@
     <string name="selected_location_label">SELECTED LOCATION</string>
     <string name="moving_map_status">Moving map...</string>
     <string name="confirm_location_btn">CONFIRM LOCATION</string>
+    <string name="location_not_found_toast">Location not found</string>
 </resources>
