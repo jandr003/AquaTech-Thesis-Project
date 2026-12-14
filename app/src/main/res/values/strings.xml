@@ -400,4 +400,7 @@
     <string name="moving_map_status">Moving map...</string>
     <string name="confirm_location_btn">CONFIRM LOCATION</string>
     <string name="location_not_found_toast">Location not found</string>
+    <string name="sample_date_placeholder">MMMM dd, yyyy</string>
+    <string name="sample_start_time_placeholder">08:00 AM</string>
+    <string name="sample_end_time_placeholder">05:00 PM</string>
 </resources>

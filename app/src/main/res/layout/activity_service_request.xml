@@ -600,7 +600,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins_black_ttf"
-                                android:text="2. Service Schedule"
+                                android:text="@string/step2_sched_title"
                                 android:textColor="#0F172A"
                                 android:textSize="17sp"
                                 android:textStyle="bold" />
@@ -609,7 +609,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Set your preferred date and time for service."
+                                android:text="@string/step2_sched_sub"
                                 android:textColor="#64748B"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -622,7 +622,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:fontFamily="@font/poppins"
-                    android:text="Preferred Schedule"
+                    android:text="@string/preferred_schedule_label"
                     android:textColor="#475569"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -640,7 +640,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins"
-                        android:text="MMMM dd, yyyy"
+                        android:text="@string/sample_date_placeholder"
                         android:textColor="#0F172A"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -668,7 +668,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Start Time"
+                                android:text="@string/start_time_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp" />
 
@@ -682,7 +682,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="@font/poppins"
-                                    android:text="08:00 AM"
+                                    android:text="@string/sample_start_time_placeholder"
                                     android:textColor="#0F172A"
                                     android:textSize="15sp"
                                     android:textStyle="bold" />
@@ -712,7 +712,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginHorizontal="16dp"
                             android:fontFamily="@font/poppins"
-                            android:text="to"
+                            android:text="@string/time_to_label"
                             android:textColor="#64748B" />
 
                         <LinearLayout
@@ -725,7 +725,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="End Time"
+                                android:text="@string/end_time_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp" />
 
@@ -739,7 +739,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="@font/poppins"
-                                    android:text="05:00 PM"
+                                    android:text="@string/sample_end_time_placeholder"
                                     android:textColor="#0F172A"
                                     android:textSize="15sp"
                                     android:textStyle="bold" />
@@ -754,7 +754,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:fontFamily="@font/poppins"
-                    android:text="Type of Purchase"
+                    android:text="@string/type_of_purchase_label"
                     android:textColor="#475569"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -780,7 +780,7 @@
                         android:background="@drawable/bg_purchase_option"
                         android:fontFamily="@font/poppins"
                         android:stateListAnimator="@null"
-                        android:text="Subscription"
+                        android:text="@string/btn_subscription"
                         android:textAllCaps="false"
                         android:textColor="@color/purchase_option_text"
                         android:textSize="12.5sp" />
@@ -794,7 +794,7 @@
                         android:background="@drawable/bg_purchase_option"
                         android:fontFamily="@font/poppins"
                         android:stateListAnimator="@null"
-                        android:text="Outright"
+                        android:text="@string/btn_outright"
                         android:textAllCaps="false"
                         android:textColor="@color/purchase_option_text"
                         android:textSize="12.5sp" />
@@ -808,7 +808,7 @@
                         android:background="@drawable/bg_purchase_option"
                         android:fontFamily="@font/poppins"
                         android:stateListAnimator="@null"
-                        android:text="Occular"
+                        android:text="@string/btn_occular"
                         android:textAllCaps="false"
                         android:textColor="@color/purchase_option_text"
                         android:textSize="12.5sp" />
@@ -820,7 +820,7 @@
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:fontFamily="@font/poppins"
-                    android:text="Customer Valid ID (Optional)"
+                    android:text="@string/valid_id_optional_label"
                     android:textColor="#475569"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -857,7 +857,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="16dp"
                             android:fontFamily="@font/poppins"
-                            android:text="Take a photo or Upload"
+                            android:text="@string/take_photo_or_upload"
                             android:textColor="#64748B"
                             android:textSize="15sp" />
                     </LinearLayout>
