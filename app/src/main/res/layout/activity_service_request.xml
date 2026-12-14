@@ -136,30 +136,22 @@
                     android:textSize="20sp"
                     android:textStyle="bold" />
 
-                <com.google.android.material.card.MaterialCardView
+                <TextView
                     android:id="@+id/btnNeedHelp"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_centerVertical="true"
+                    android:background="?attr/selectableItemBackgroundBorderless"
                     android:clickable="true"
                     android:focusable="true"
-                    android:foreground="?attr/selectableItemBackground"
-                    app:cardBackgroundColor="#F0F9FF"
-                    app:cardCornerRadius="20dp"
-                    app:cardElevation="0dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:fontFamily="@font/poppins_black_ttf"
-                        android:paddingHorizontal="14dp"
-                        android:paddingVertical="8dp"
-                        android:text="@string/need_help_label"
-                        android:textColor="#2196F3"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </com.google.android.material.card.MaterialCardView>
+                    android:fontFamily="@font/poppins_black_ttf"
+                    android:paddingHorizontal="6dp"
+                    android:paddingVertical="4dp"
+                    android:text="@string/need_help_label"
+                    android:textColor="#2196F3"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
 
             </RelativeLayout>
 
