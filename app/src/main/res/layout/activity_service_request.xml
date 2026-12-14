@@ -26,7 +26,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:fontFamily="@font/poppins_black_ttf"
-        android:text="Service Request"
+        android:text="@string/service_request_form_title"
         android:textColor="#0F172A"
         android:textSize="20sp"
         android:textStyle="bold"
@@ -56,7 +56,7 @@
             android:fontFamily="@font/poppins_black_ttf"
             android:paddingHorizontal="14dp"
             android:paddingVertical="8dp"
-            android:text="Need help?"
+            android:text="@string/need_help_label"
             android:textColor="#2196F3"
             android:textSize="12sp"
             android:textStyle="bold" />
@@ -82,7 +82,7 @@
             android:background="@drawable/bg_purchase_option"
             android:fontFamily="@font/poppins_black_ttf"
             android:stateListAnimator="@null"
-            android:text="Back"
+            android:text="@string/btn_back_label"
             android:textAllCaps="false"
             android:textColor="#475569"
             android:textSize="15sp"
@@ -99,7 +99,7 @@
                 android:layout_height="match_parent"
                 android:background="@drawable/button_blue_rounded"
                 android:fontFamily="@font/poppins_black_ttf"
-                android:text="Next"
+                android:text="@string/btn_next_label"
                 android:textAllCaps="false"
                 android:textColor="@android:color/white"
                 android:textSize="16sp"
@@ -112,7 +112,7 @@
                 android:layout_height="match_parent"
                 android:background="@drawable/button_blue_rounded"
                 android:fontFamily="@font/poppins_black_ttf"
-                android:text="Next"
+                android:text="@string/btn_next_label"
                 android:textAllCaps="false"
                 android:textColor="@android:color/white"
                 android:textSize="16sp"
@@ -125,7 +125,7 @@
                 android:layout_height="match_parent"
                 android:background="@drawable/button_blue_rounded"
                 android:fontFamily="@font/poppins_black_ttf"
-                android:text="Next"
+                android:text="@string/btn_next_label"
                 android:textAllCaps="false"
                 android:textColor="@android:color/white"
                 android:textSize="16sp"
@@ -138,7 +138,7 @@
                 android:layout_height="match_parent"
                 android:background="@drawable/button_blue_rounded"
                 android:fontFamily="@font/poppins_black_ttf"
-                android:text="Submit Request"
+                android:text="@string/btn_submit_request_label"
                 android:textAllCaps="false"
                 android:textColor="@android:color/white"
                 android:textSize="16sp"
@@ -1221,7 +1221,7 @@
                                 android:layout_height="match_parent"
                                 android:padding="4dp"
                                 android:scaleType="centerInside"
-                                android:src="@drawable/aquatal_png" />
+                                android:src="@drawable/AQUATAL_png" />
                         </androidx.cardview.widget.CardView>
 
                         <TextView
