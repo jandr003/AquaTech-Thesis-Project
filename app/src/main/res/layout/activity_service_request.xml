@@ -351,20 +351,12 @@
                         android:gravity="center_vertical"
                         android:padding="16dp">
 
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            app:cardBackgroundColor="#F0F9FF"
-                            app:cardCornerRadius="14dp"
-                            app:cardElevation="0dp">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/ic_step_request"
-                                app:tint="#2196F3" />
-                        </androidx.cardview.widget.CardView>
+                        <ImageView
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:contentDescription="@string/submit_request_icon_desc"
+                            android:src="@drawable/ic_step_request"
+                            app:tint="#2196F3" />
 
                         <LinearLayout
                             android:layout_width="wrap_content"
@@ -593,20 +585,12 @@
                         android:gravity="center_vertical"
                         android:padding="16dp">
 
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            app:cardBackgroundColor="#F0F9FF"
-                            app:cardCornerRadius="14dp"
-                            app:cardElevation="0dp">
-
-                            <ImageView
-                                android:layout_width="24dp"
-                                android:layout_height="24dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/ic_step_schedule"
-                                app:tint="#2196F3" />
-                        </androidx.cardview.widget.CardView>
+                        <ImageView
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:contentDescription="@string/submit_request_icon_desc"
+                            android:src="@drawable/ic_step_schedule"
+                            app:tint="#2196F3" />
 
                         <LinearLayout
                             android:layout_width="wrap_content"
@@ -913,20 +897,12 @@
                         android:gravity="center_vertical"
                         android:padding="16dp">
 
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            app:cardBackgroundColor="#F0F9FF"
-                            app:cardCornerRadius="14dp"
-                            app:cardElevation="0dp">
-
-                            <ImageView
-                                android:layout_width="26dp"
-                                android:layout_height="26dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/ic_step_items"
-                                app:tint="#2196F3" />
-                        </androidx.cardview.widget.CardView>
+                        <ImageView
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:contentDescription="@string/submit_request_icon_desc"
+                            android:src="@drawable/ic_step_items"
+                            app:tint="#2196F3" />
 
                         <LinearLayout
                             android:layout_width="wrap_content"
@@ -1695,20 +1671,12 @@
                         android:gravity="center_vertical"
                         android:padding="16dp">
 
-                        <androidx.cardview.widget.CardView
-                            android:layout_width="48dp"
-                            android:layout_height="48dp"
-                            app:cardBackgroundColor="#F0F9FF"
-                            app:cardCornerRadius="14dp"
-                            app:cardElevation="0dp">
-
-                            <ImageView
-                                android:layout_width="26dp"
-                                android:layout_height="26dp"
-                                android:layout_gravity="center"
-                                android:src="@drawable/ic_step_payment"
-                                app:tint="#2196F3" />
-                        </androidx.cardview.widget.CardView>
+                        <ImageView
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:contentDescription="@string/submit_request_icon_desc"
+                            android:src="@drawable/ic_step_payment"
+                            app:tint="#2196F3" />
 
                         <LinearLayout
                             android:layout_width="wrap_content"
