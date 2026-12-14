@@ -333,6 +333,8 @@
     <string name="btn_submit_request_label">Submit Request</string>
     <string name="step1_cust_info_title">1. Customer Information</string>
     <string name="step1_cust_info_sub">Review your details and provide contact info.</string>
+    <string name="customer_name_label">Customer Name</string>
+    <string name="customer_ref_num_label">Reference Number</string>
     <string name="step2_sched_title">2. Service Schedule</string>
     <string name="step2_sched_sub">Set your preferred date and time for service.</string>
     <string name="step3_items_title">3. Item Selection</string>

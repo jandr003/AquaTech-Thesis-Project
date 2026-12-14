@@ -366,7 +366,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins_black_ttf"
-                                android:text="1. Customer Information"
+                                android:text="@string/step1_cust_info_title"
                                 android:textColor="#0F172A"
                                 android:textSize="17sp"
                                 android:textStyle="bold" />
@@ -375,7 +375,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Review your details and provide contact info."
+                                android:text="@string/step1_cust_info_sub"
                                 android:textColor="#64748B"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -393,7 +393,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="@font/poppins"
-                        android:text="Customer Name"
+                        android:text="@string/customer_name_label"
                         android:textColor="#475569"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -417,7 +417,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:fontFamily="@font/poppins"
-                        android:text="Reference Number"
+                        android:text="@string/customer_ref_num_label"
                         android:textColor="#475569"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -430,7 +430,7 @@
                         android:background="@drawable/bg_input_field"
                         android:fontFamily="@font/poppins"
                         android:gravity="center_vertical"
-                        android:hint="SRO-000024142"
+                        android:hint="@string/sro_ref_placeholder"
                         android:paddingHorizontal="16dp"
                         android:textColor="#0F172A"
                         android:textSize="15sp" />
@@ -440,7 +440,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:fontFamily="@font/poppins"
-                        android:text="Contact Number"
+                        android:text="@string/contact_no_label"
                         android:textColor="#475569"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -460,7 +460,7 @@
                             android:layout_weight="1"
                             android:background="@null"
                             android:fontFamily="@font/poppins"
-                            android:hint="09123456789"
+                            android:hint="@string/phone_placeholder"
                             android:inputType="phone"
                             android:textColor="#0F172A"
                             android:textSize="15sp" />
@@ -478,7 +478,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:fontFamily="@font/poppins"
-                        android:text="Service Address"
+                        android:text="@string/service_address_label"
                         android:textColor="#475569"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -500,7 +500,7 @@
                             android:layout_weight="1"
                             android:background="@null"
                             android:fontFamily="@font/poppins"
-                            android:hint="Full Address"
+                            android:hint="@string/address_placeholder"
                             android:inputType="textMultiLine"
                             android:textColor="#0F172A"
                             android:textSize="15sp" />
@@ -520,7 +520,7 @@
                         android:layout_marginTop="8dp"
                         android:buttonTint="#2196F3"
                         android:fontFamily="@font/poppins"
-                        android:text="Save this address to My Saved Service Addresses"
+                        android:text="@string/save_address_cb"
                         android:textColor="#334155"
                         android:textSize="13sp"
                         android:textStyle="bold" />
@@ -531,7 +531,7 @@
                         android:layout_marginStart="32dp"
                         android:layout_marginTop="2dp"
                         android:fontFamily="@font/poppins"
-                        android:text="Your changes will apply to this service request. Check the box if you want to save this new address to your profile."
+                        android:text="@string/save_address_sub"
                         android:textColor="#64748B"
                         android:textSize="11sp" />
 
@@ -540,7 +540,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:fontFamily="@font/poppins"
-                        android:text="What is the problem? (Required)"
+                        android:text="@string/issue_required_label"
                         android:textColor="#475569"
                         android:textSize="14sp"
                         android:textStyle="bold" />
@@ -553,7 +553,7 @@
                         android:background="@drawable/bg_input_field"
                         android:fontFamily="@font/poppins"
                         android:gravity="top"
-                        android:hint="Describe the issue (e.g., leaking, bad taste, no power...)"
+                        android:hint="@string/issue_hint"
                         android:padding="16dp"
                         android:textColor="#0F172A"
                         android:textSize="15sp" />
