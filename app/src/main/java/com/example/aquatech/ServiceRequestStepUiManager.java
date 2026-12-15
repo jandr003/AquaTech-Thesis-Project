@@ -43,28 +43,16 @@ public class ServiceRequestStepUiManager {
                 lb4
         );
 
-        if (currentStep > 1) {
-            setLineColor(l1, activeColor);
-        } else {
-            setLineColor(l1, inactiveColor);
-        }
-
-        if (currentStep > 2) {
-            setLineColor(l2, activeColor);
-        } else {
-            setLineColor(l2, inactiveColor);
-        }
-
-        if (currentStep > 3) {
-            setLineColor(l3, activeColor);
-        } else {
-            setLineColor(l3, inactiveColor);
-        }
+        setLineColorAnimated(l1, currentStep > 1, activeColor, inactiveColor);
+        setLineColorAnimated(l2, currentStep > 2, activeColor, inactiveColor);
+        setLineColorAnimated(l3, currentStep > 3, activeColor, inactiveColor);
     }
 
-    private static void setLineColor(View line, int color) {
+    private static void setLineColorAnimated(View line, boolean isActive, int activeColor, int inactiveColor) {
         if (line != null) {
-            line.setBackgroundColor(color);
+            int targetColor = isActive ? activeColor : inactiveColor;
+            int currentColor = isActive ? inactiveColor : activeColor;
+            ServiceRequestStepAnimator.animateLineColor(line, currentColor, targetColor);
         }
     }
 }
