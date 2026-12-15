@@ -435,4 +435,18 @@
     <string name="success_schedule_notif_text">
         You will receive an in-app message once your technician and schedule are confirmed.
     </string>
+    <string name="request_details_upper_label">REQUEST DETAILS</string>
+    <string name="unit_payment_info_upper_label">UNIT &amp; PAYMENT INFO</string>
+    <string name="ticket_id_label">TICKET ID</string>
+    <string name="customer_name_upper_label">CUSTOMER NAME</string>
+    <string name="contact_no_upper_label">CONTACT NO.</string>
+    <string name="address_upper_label">ADDRESS</string>
+    <string name="unit_upper_label">UNIT</string>
+    <string name="ref_no_upper_label">REF NO.</string>
+    <string name="payment_method_upper_label">PAYMENT METHOD</string>
+    <string name="remarks_upper_label">REMARKS</string>
+    <string name="customer_valid_id_upper_label">CUSTOMER VALID ID</string>
+    <string name="orders_and_total_label">ORDERS &amp; TOTAL</string>
+    <string name="total_amount_upper_label">TOTAL AMOUNT</string>
+    <string name="return_to_dashboard_btn">RETURN TO CUSTOMER DASHBOARD</string>
 </resources>

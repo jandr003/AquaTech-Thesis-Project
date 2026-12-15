@@ -18,7 +18,7 @@
         android:id="@+id/ServiceReqSent"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="SERVICE REQUEST FORM"
+        android:text="@string/service_request_form"
         android:textColor="@color/white"
         android:textSize="18sp"
         android:textStyle="bold"
@@ -59,6 +59,7 @@
                     android:layout_width="190dp"
                     android:layout_height="52dp"
                     android:adjustViewBounds="true"
+                    android:contentDescription="@string/app_name"
                     android:scaleType="fitCenter"
                     android:src="@drawable/asc_logo_all_about_water" />
 
@@ -90,10 +91,10 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="6dp"
-                    android:text="SEPTEMBER 18, 2026"
                     android:textColor="#94A3B8"
                     android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    tools:text="SEPTEMBER 18, 2026" />
 
                 <ImageView
                     android:id="@+id/AquaUnderline"
@@ -143,7 +144,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="10dp"
-                                android:text="REQUEST DETAILS"
+                                android:text="@string/request_details_upper_label"
                                 android:textColor="#1C4E75"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -160,7 +161,7 @@
                                 android:id="@+id/labelTicketID"
                                 android:layout_width="120dp"
                                 android:layout_height="wrap_content"
-                                android:text="TICKET ID"
+                                android:text="@string/ticket_id_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -171,10 +172,10 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="end"
-                                android:text="#ASC2026-0001"
                                 android:textColor="#2196F3"
                                 android:textSize="13sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="#ASC2026-0001" />
 
                         </LinearLayout>
 
@@ -188,7 +189,7 @@
                                 android:id="@+id/labelCustomerName"
                                 android:layout_width="120dp"
                                 android:layout_height="wrap_content"
-                                android:text="CUSTOMER NAME"
+                                android:text="@string/customer_name_upper_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -199,10 +200,10 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="end"
-                                android:text="Mary Dela Torre"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="Juan Dela Cruz" />
 
                         </LinearLayout>
 
@@ -216,7 +217,7 @@
                                 android:id="@+id/labelContactNumber"
                                 android:layout_width="120dp"
                                 android:layout_height="wrap_content"
-                                android:text="CONTACT NO."
+                                android:text="@string/contact_no_upper_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -227,10 +228,10 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="end"
-                                android:text="+639603220273"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="+63 917 123 4567" />
 
                         </LinearLayout>
 
@@ -244,7 +245,7 @@
                                 android:id="@+id/labelAddress"
                                 android:layout_width="120dp"
                                 android:layout_height="wrap_content"
-                                android:text="ADDRESS"
+                                android:text="@string/address_upper_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -255,10 +256,10 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="end"
-                                android:text="ADDRESS HERE"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="123 Water St., Makati City" />
 
                         </LinearLayout>
                     </LinearLayout>
@@ -288,7 +289,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="10dp"
-                                android:text="UNIT &amp; PAYMENT INFO"
+                                android:text="@string/unit_payment_info_upper_label"
                                 android:textColor="#1C4E75"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -305,7 +306,7 @@
                                 android:id="@+id/labelUnit"
                                 android:layout_width="120dp"
                                 android:layout_height="wrap_content"
-                                android:text="UNIT"
+                                android:text="@string/unit_upper_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -316,10 +317,10 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="end"
-                                android:text="UNIT MODEL"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="UNIT MODEL" />
 
                         </LinearLayout>
 
@@ -333,7 +334,7 @@
                                 android:id="@+id/labelRefNo"
                                 android:layout_width="120dp"
                                 android:layout_height="wrap_content"
-                                android:text="REF NO."
+                                android:text="@string/ref_no_upper_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -344,10 +345,10 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="end"
-                                android:text="REF NO"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="REF NO" />
 
                         </LinearLayout>
 
@@ -361,7 +362,7 @@
                                 android:id="@+id/labelPaymentMethod"
                                 android:layout_width="120dp"
                                 android:layout_height="wrap_content"
-                                android:text="PAYMENT METHOD"
+                                android:text="@string/payment_method_upper_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -372,10 +373,10 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="end"
-                                android:text="COD"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="COD" />
 
                         </LinearLayout>
 
@@ -389,7 +390,7 @@
                                 android:id="@+id/labelRemarks"
                                 android:layout_width="120dp"
                                 android:layout_height="wrap_content"
-                                android:text="REMARKS"
+                                android:text="@string/remarks_upper_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -400,10 +401,10 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:gravity="end"
-                                android:text="N/A"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="N/A" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -418,7 +419,7 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="CUSTOMER VALID ID"
+                                android:text="@string/customer_valid_id_upper_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -427,10 +428,10 @@
                                 android:id="@+id/displayValidIDStatus"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="ATTACHED"
                                 android:textColor="#2196F3"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="ATTACHED" />
 
                         </LinearLayout>
 
@@ -487,7 +488,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="10dp"
-                                android:text="ORDERS &amp; TOTAL"
+                                android:text="@string/orders_and_total_label"
                                 android:textColor="#1C4E75"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
@@ -519,10 +520,10 @@
                                     android:layout_alignParentStart="true"
                                     android:layout_toStartOf="@id/previewQty1"
                                     android:layout_marginEnd="8dp"
-                                    android:text="Filter 0064-CBC"
                                     android:textColor="#1E293B"
                                     android:textSize="12.5sp"
-                                    android:textStyle="bold" />
+                                    android:textStyle="bold"
+                                    tools:text="Filter 0064-CBC" />
 
                                 <TextView
                                     android:id="@+id/previewQty1"
@@ -533,20 +534,20 @@
                                     android:background="@drawable/circle_blue"
                                     android:paddingHorizontal="8dp"
                                     android:paddingVertical="2dp"
-                                    android:text="x 2"
                                     android:textColor="#FFFFFF"
                                     android:textSize="11sp"
-                                    android:textStyle="bold" />
+                                    android:textStyle="bold"
+                                    tools:text="x 2" />
 
                                 <TextView
                                     android:id="@+id/previewPrice1"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_alignParentEnd="true"
-                                    android:text="₱ 4,000.00"
                                     android:textColor="#166534"
                                     android:textSize="12.5sp"
-                                    android:textStyle="bold" />
+                                    android:textStyle="bold"
+                                    tools:text="₱ 4,000.00" />
 
                             </RelativeLayout>
 
@@ -561,10 +562,10 @@
                                     android:layout_alignParentStart="true"
                                     android:layout_toStartOf="@id/previewQty2"
                                     android:layout_marginEnd="8dp"
-                                    android:text="Installation Kit (3-Way Valve)"
                                     android:textColor="#1E293B"
                                     android:textSize="12.5sp"
-                                    android:textStyle="bold" />
+                                    android:textStyle="bold"
+                                    tools:text="Installation Kit (3-Way Valve)" />
 
                                 <TextView
                                     android:id="@+id/previewQty2"
@@ -575,20 +576,20 @@
                                     android:background="@drawable/circle_blue"
                                     android:paddingHorizontal="8dp"
                                     android:paddingVertical="2dp"
-                                    android:text="x 1"
                                     android:textColor="#FFFFFF"
                                     android:textSize="11sp"
-                                    android:textStyle="bold" />
+                                    android:textStyle="bold"
+                                    tools:text="x 1" />
 
                                 <TextView
                                     android:id="@+id/previewPrice2"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:layout_alignParentEnd="true"
-                                    android:text="₱ 350.00"
                                     android:textColor="#166534"
                                     android:textSize="12.5sp"
-                                    android:textStyle="bold" />
+                                    android:textStyle="bold"
+                                    tools:text="₱ 350.00" />
 
                             </RelativeLayout>
 
@@ -611,7 +612,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_centerVertical="true"
-                                android:text="TOTAL AMOUNT"
+                                android:text="@string/total_amount_upper_label"
                                 android:textColor="#1C4E75"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
@@ -622,10 +623,10 @@
                                 android:layout_height="wrap_content"
                                 android:layout_alignParentEnd="true"
                                 android:layout_centerVertical="true"
-                                android:text="₱ 4,350.00"
                                 android:textColor="#166534"
                                 android:textSize="16sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="₱ 4,350.00" />
 
                         </RelativeLayout>
                     </LinearLayout>
@@ -643,7 +644,7 @@
         android:layout_marginHorizontal="20dp"
         android:layout_marginBottom="16dp"
         android:backgroundTint="#2196F3"
-        android:text="RETURN TO CUSTOMER DASHBOARD"
+        android:text="@string/return_to_dashboard_btn"
         android:textColor="#FFFFFF"
         android:textSize="14sp"
         android:textStyle="bold"
