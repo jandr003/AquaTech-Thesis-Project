@@ -404,4 +404,14 @@
     <string name="sample_start_time_placeholder">08:00 AM</string>
     <string name="sample_end_time_placeholder">05:00 PM</string>
     <string name="upload_id_icon_desc">Upload ID Icon</string>
+    <string name="item_3_way_valve">3-way valve</string>
+    <string name="item_0064_cbc">0064-CBC</string>
+    <string name="item_0055_sediment">0055-SEDIMENT</string>
+    <string name="item_aquatal">AQUATAL</string>
+    <string name="item_inline_filter">INLINE FILTER</string>
+    <string name="item_uv_lamp">UV LAMP</string>
+    <string name="item_touch_panel">TOUCH PANEL</string>
+    <string name="item_pbc_board">PBC BOARD</string>
+    <string name="item_smsf_1u_cbc">SMSF 1u CBC</string>
+    <string name="item_smsf_10u_sediment">SMSF 10u SEDIMENT</string>
 </resources>

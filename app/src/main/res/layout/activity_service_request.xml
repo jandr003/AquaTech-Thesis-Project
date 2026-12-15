@@ -912,7 +912,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins_black_ttf"
-                                android:text="3. Item Selection"
+                                android:text="@string/step3_items_title"
                                 android:textColor="#0F172A"
                                 android:textSize="17sp"
                                 android:textStyle="bold" />
@@ -921,7 +921,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Select filters and parts."
+                                android:text="@string/step3_items_sub"
                                 android:textColor="#64748B"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -933,7 +933,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="INSTALLATION KIT"
+                    android:text="@string/installation_kit_label"
                     android:textColor="#475569"
                     android:textStyle="bold" />
 
@@ -973,7 +973,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:text="3-way valve"
+                            android:text="@string/item_3_way_valve"
                             android:textColor="#0F172A"
                             android:textStyle="bold" />
 
@@ -1010,7 +1010,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
-                    android:text="FILTER PREVENTIVE"
+                    android:text="@string/filter_preventive_label"
                     android:textColor="#475569"
                     android:textStyle="bold" />
 
@@ -1050,7 +1050,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:text="0064-CBC"
+                            android:text="@string/item_0064_cbc"
                             android:textColor="#0F172A"
                             android:textStyle="bold" />
 
@@ -1119,7 +1119,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:text="0055-SEDIMENT"
+                            android:text="@string/item_0055_sediment"
                             android:textColor="#0F172A"
                             android:textStyle="bold" />
 
@@ -1157,7 +1157,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
-                    android:text="OTHER PARTS"
+                    android:text="@string/other_parts_label"
                     android:textColor="#475569"
                     android:textStyle="bold" />
 
@@ -1197,7 +1197,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:text="AQUATAL"
+                            android:text="@string/item_aquatal"
                             android:textColor="#0F172A"
                             android:textStyle="bold" />
 
@@ -1266,7 +1266,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:text="INLINE FILTER"
+                            android:text="@string/item_inline_filter"
                             android:textColor="#0F172A"
                             android:textStyle="bold" />
 
@@ -1335,7 +1335,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:text="UV LAMP"
+                            android:text="@string/item_uv_lamp"
                             android:textColor="#0F172A"
                             android:textStyle="bold" />
 
@@ -1404,7 +1404,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:text="TOUCH PANEL"
+                            android:text="@string/item_touch_panel"
                             android:textColor="#0F172A"
                             android:textStyle="bold" />
 
@@ -1473,7 +1473,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:text="PBC BOARD"
+                            android:text="@string/item_pbc_board"
                             android:textColor="#0F172A"
                             android:textStyle="bold" />
 
@@ -1542,7 +1542,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:text="SMSF 1u CBC"
+                            android:text="@string/item_smsf_1u_cbc"
                             android:textColor="#0F172A"
                             android:textStyle="bold" />
 
@@ -1612,7 +1612,7 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:text="SMSF 10u SEDIMENT"
+                            android:text="@string/item_smsf_10u_sediment"
                             android:textColor="#0F172A"
                             android:textStyle="bold" />
 
