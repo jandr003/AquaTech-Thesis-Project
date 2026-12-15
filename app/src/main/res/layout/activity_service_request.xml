@@ -1686,7 +1686,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins_black_ttf"
-                                android:text="4. Payment Method"
+                                android:text="@string/step4_payment_title"
                                 android:textColor="#0F172A"
                                 android:textSize="17sp"
                                 android:textStyle="bold" />
@@ -1695,7 +1695,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="Choose how you would like to pay for the service."
+                                android:text="@string/step4_payment_sub"
                                 android:textColor="#64748B"
                                 android:textSize="12sp" />
                         </LinearLayout>
@@ -1707,7 +1707,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
-                    android:text="Select Payment Method"
+                    android:text="@string/select_payment_method_label"
                     android:textColor="#475569"
                     android:textStyle="bold" />
 
@@ -1734,7 +1734,7 @@
                             android:layout_height="wrap_content"
                             android:layout_centerVertical="true"
                             android:fontFamily="@font/poppins"
-                            android:text="GCash"
+                            android:text="@string/gcash_label"
                             android:textColor="#0F172A"
                             android:textSize="15sp" />
 
@@ -1773,7 +1773,7 @@
                             android:layout_height="wrap_content"
                             android:layout_centerVertical="true"
                             android:fontFamily="@font/poppins"
-                            android:text="Maya"
+                            android:text="@string/maya_label"
                             android:textColor="#0F172A"
                             android:textSize="15sp" />
 
@@ -1812,7 +1812,7 @@
                             android:layout_height="wrap_content"
                             android:layout_centerVertical="true"
                             android:fontFamily="@font/poppins"
-                            android:text="Cash on Delivery (COD)"
+                            android:text="@string/cod_label"
                             android:textColor="#0F172A"
                             android:textSize="15sp" />
 
@@ -1856,7 +1856,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_centerVertical="true"
                                 android:fontFamily="@font/poppins"
-                                android:text="Bank Transfer"
+                                android:text="@string/bank_transfer_label"
                                 android:textColor="#0F172A"
                                 android:textSize="15sp" />
 
@@ -1903,7 +1903,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="@font/poppins"
-                                    android:text="Account Name"
+                                    android:text="@string/account_name_label"
                                     android:textColor="#64748B"
                                     android:textSize="12sp" />
 
@@ -1912,7 +1912,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="@font/poppins"
-                                    android:text="Aqua SmartGuard Corp."
+                                    android:text="@string/account_name_value"
                                     android:textColor="#0F172A"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -1928,7 +1928,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="@font/poppins"
-                                    android:text="Account Number"
+                                    android:text="@string/account_number_label"
                                     android:textColor="#64748B"
                                     android:textSize="12sp" />
 
@@ -1937,7 +1937,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="@font/poppins"
-                                    android:text="XXXXXXXX"
+                                    android:text="@string/account_number_value"
                                     android:textColor="#0F172A"
                                     android:textSize="14sp"
                                     android:textStyle="bold" />
@@ -1953,7 +1953,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="@font/poppins"
-                                    android:text="Amount to Pay"
+                                    android:text="@string/amount_to_pay_label"
                                     android:textColor="#64748B"
                                     android:textSize="12sp" />
 
@@ -1973,7 +1973,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="16dp"
                                 android:fontFamily="@font/poppins"
-                                android:text="Reference Number"
+                                android:text="@string/customer_ref_num_label"
                                 android:textColor="#475569"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
@@ -1985,7 +1985,7 @@
                                 android:layout_marginTop="8dp"
                                 android:background="@drawable/bg_input_field"
                                 android:fontFamily="@font/poppins"
-                                android:hint="Enter reference number"
+                                android:hint="@string/enter_ref_number_hint"
                                 android:paddingHorizontal="16dp"
                                 android:textColor="#0F172A"
                                 android:textSize="14sp" />
@@ -1995,7 +1995,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="16dp"
                                 android:fontFamily="@font/poppins"
-                                android:text="Proof of Payment"
+                                android:text="@string/proof_of_payment_label"
                                 android:textColor="#475569"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
@@ -2024,6 +2024,7 @@
                                     <ImageView
                                         android:layout_width="20dp"
                                         android:layout_height="20dp"
+                                        android:contentDescription="@string/proof_of_payment_label"
                                         android:src="@drawable/ic_upload_image"
                                         app:tint="#64748B" />
 
@@ -2032,7 +2033,7 @@
                                         android:layout_height="wrap_content"
                                         android:layout_marginStart="8dp"
                                         android:fontFamily="@font/poppins"
-                                        android:text="+ Upload Receipt"
+                                        android:text="@string/upload_receipt_label"
                                         android:textColor="#64748B"
                                         android:textSize="13sp" />
                                 </LinearLayout>
@@ -2053,7 +2054,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
-                    android:text="Payment Summary"
+                    android:text="@string/payment_summary_label"
                     android:textColor="#475569"
                     android:textSize="14sp"
                     android:textStyle="bold" />
@@ -2084,7 +2085,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:fontFamily="@font/poppins"
-                                android:text="Service Fee"
+                                android:text="@string/service_fee_label"
                                 android:textColor="#64748B"
                                 android:textSize="14sp" />
 
@@ -2093,7 +2094,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="@font/poppins"
-                                android:text="PHP 0.00"
+                                android:text="@string/service_fee_default"
                                 android:textColor="#0F172A"
                                 android:textSize="14sp"
                                 android:textStyle="bold" />
@@ -2115,7 +2116,7 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:fontFamily="@font/poppins"
-                                android:text="Total Amount"
+                                android:text="@string/total_amount_label"
                                 android:textColor="#0F172A"
                                 android:textSize="15sp"
                                 android:textStyle="bold" />
