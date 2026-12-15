@@ -45,10 +45,39 @@ public class WaterDropFillAnimationActivity extends AppCompatActivity {
     private DatabaseReference dbRef;
     private StorageReference storageRef;
 
-    private String ticketId, savedUri, remarks, customerName, contactNumber, address, referenceNo, date, startTime, endTime, purchaseType, unitModel, paymentMethod, bankName, bankRef, receiptUriStr;
+    private String ticketId;
+    private String savedUri;
+    private String remarks;
+    private String customerName;
+    private String contactNumber;
+    private String address;
+    private String referenceNo;
+    private String date;
+    private String startTime;
+    private String endTime;
+    private String purchaseType;
+    private String unitModel;
+    private String paymentMethod;
+    private String bankName;
+    private String bankRef;
+    private String receiptUriStr;
+
     private boolean adminWillSchedule = false;
-    private double totalAmount, latitude, longitude, serviceFee;
-    private int qtyCBC, qtySediment, qtyWayValve, qtyAquatal, qtyInline, qtyUvLamp, qtyTouchPanel, qtyPbcBoard, qtySmsf1Cbc, qtySmsf10Sed;
+    private double totalAmount;
+    private double latitude;
+    private double longitude;
+    private double serviceFee;
+
+    private int qtyCBC;
+    private int qtySediment;
+    private int qtyWayValve;
+    private int qtyAquatal;
+    private int qtyInline;
+    private int qtyUvLamp;
+    private int qtyTouchPanel;
+    private int qtyPbcBoard;
+    private int qtySmsf1Cbc;
+    private int qtySmsf10Sed;
 
     private boolean isFirebaseDone = false;
     private boolean isAnimationDone = false;
