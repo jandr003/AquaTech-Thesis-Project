@@ -414,4 +414,11 @@
     <string name="item_pbc_board">PBC BOARD</string>
     <string name="item_smsf_1u_cbc">SMSF 1u CBC</string>
     <string name="item_smsf_10u_sediment">SMSF 10u SEDIMENT</string>
+    <string name="hang_tight_status">Hang tight, we’re on it!</string>
+    <string name="request_sent_title">Request Sent!</string>
+    <string name="request_sent_icon_desc">Request Sent Icon</string>
+    <string name="notif_pending_prefix">Your service schedule is &lt;b&gt;Pending Confirmation&lt;/b&gt;. </string>
+    <string name="notif_monday_closed">Our office is currently closed. We will confirm your schedule and send your receipt this coming &lt;b&gt;Monday morning (8:00 AM)&lt;/b&gt;.</string>
+    <string name="notif_next_business_day_closed">Our office is currently closed for the day. We will confirm your schedule and send your receipt on the &lt;b&gt;next business day&lt;/b&gt;.</string>
+    <string name="notif_received_regular">Your service request has been received. Your &lt;b&gt;Pending Receipt&lt;/b&gt; has been generated and sent to your messages.</string>
 </resources>

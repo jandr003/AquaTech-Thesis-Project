@@ -192,7 +192,7 @@ public class WaterDropFillAnimationActivity extends AppCompatActivity {
                         }
 
                         if (tv_to_be_continued != null) {
-                            tv_to_be_continued.setText("Request Sent!");
+                            tv_to_be_continued.setText(getString(R.string.request_sent_title));
                             tv_to_be_continued.setTextColor(Color.parseColor("#4CAF50"));
                         }
 
@@ -335,21 +335,21 @@ public class WaterDropFillAnimationActivity extends AppCompatActivity {
             String uid = mAuth.getUid();
             if (uid != null) {
                 if (adminWillSchedule) {
-                    String waitMsg = "Your service schedule is <b>Pending Confirmation</b>. ";
+                    String waitMsg = getString(R.string.notif_pending_prefix);
                     Calendar now = Calendar.getInstance();
                     int day = now.get(Calendar.DAY_OF_WEEK);
                     int hour = now.get(Calendar.HOUR_OF_DAY);
 
                     if ((day == Calendar.SATURDAY && hour >= 17) || day == Calendar.SUNDAY) {
-                        waitMsg += "Our office is currently closed. We will confirm your schedule and send your receipt this coming <b>Monday morning (8:00 AM)</b>.";
+                        waitMsg += getString(R.string.notif_monday_closed);
                     } else {
-                        waitMsg += "Our office is currently closed for the day. We will confirm your schedule and send your receipt on the <b>next business day</b>.";
+                        waitMsg += getString(R.string.notif_next_business_day_closed);
                     }
 
                     NotificationActivity.addNotification(uid, waitMsg, "SYSTEM", ticketId);
                 } else {
                     NotificationActivity.addNotification(uid,
-                            "Your service request has been received. Your <b>Pending Receipt</b> has been generated and sent to your messages.",
+                            getString(R.string.notif_received_regular),
                             "SYSTEM", ticketId);
                 }
             }

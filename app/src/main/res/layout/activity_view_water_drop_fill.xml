@@ -40,8 +40,9 @@
         android:layout_width="264dp"
         android:layout_height="264dp"
         android:alpha="0"
-        android:visibility="gone"
+        android:contentDescription="@string/request_sent_icon_desc"
         android:src="@drawable/ic_check_on"
+        android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="@id/waterWaveView"
         app:layout_constraintEnd_toEndOf="@id/waterWaveView"
         app:layout_constraintStart_toStartOf="@id/waterWaveView"
@@ -51,14 +52,14 @@
         android:id="@+id/tv_to_be_continued"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Hang tight, we’re on it!"
+        android:layout_marginTop="32dp"
+        android:text="@string/hang_tight_status"
         android:textColor="#1C4E75"
         android:textSize="22sp"
         android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/circularProgress"
-        android:layout_marginTop="32dp"
         app:layout_constraintVertical_bias="0.6" />
 
 
