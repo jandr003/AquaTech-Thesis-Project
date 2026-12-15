@@ -24,9 +24,6 @@ public class ServiceRequestStepUiManager {
             View l2,
             View l3
     ) {
-        int activeColor = Color.parseColor("#2196F3");
-        int inactiveColor = Color.parseColor("#CBD5E1");
-
         ServiceRequestStepSetup.updateStepIndicators(
                 currentStep,
                 tv1,
@@ -43,9 +40,9 @@ public class ServiceRequestStepUiManager {
                 lb4
         );
 
-        setLineColorAnimated(l1, currentStep > 1, activeColor, inactiveColor);
-        setLineColorAnimated(l2, currentStep > 2, activeColor, inactiveColor);
-        setLineColorAnimated(l3, currentStep > 3, activeColor, inactiveColor);
+        setLineColorAnimated(l1, currentStep > 1, ServiceRequestStepSetup.COLOR_ACTIVE, ServiceRequestStepSetup.COLOR_INACTIVE_CARD);
+        setLineColorAnimated(l2, currentStep > 2, ServiceRequestStepSetup.COLOR_ACTIVE, ServiceRequestStepSetup.COLOR_INACTIVE_CARD);
+        setLineColorAnimated(l3, currentStep > 3, ServiceRequestStepSetup.COLOR_ACTIVE, ServiceRequestStepSetup.COLOR_INACTIVE_CARD);
     }
 
     private static void setLineColorAnimated(View line, boolean isActive, int activeColor, int inactiveColor) {
