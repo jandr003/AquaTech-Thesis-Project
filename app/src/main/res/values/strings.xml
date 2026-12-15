@@ -429,4 +429,7 @@
     <string name="notif_received_regular">
         Your service request has been received. Your &lt;b&gt;Pending Receipt&lt;/b&gt; has been generated and sent to your messages.
     </string>
+    <string name="success_subtitle_text">
+        Your service request is confirmed. Orders received after 5:00 PM or on Sundays will be processed on the next business day.
+    </string>
 </resources>

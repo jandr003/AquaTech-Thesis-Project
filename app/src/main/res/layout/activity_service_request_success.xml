@@ -69,9 +69,9 @@
                     android:layout_marginTop="8dp"
                     android:gravity="center"
                     android:lineSpacingExtra="3dp"
-                    android:text="Your service request has been successfully submitted and logged. Operating hours are Monday–Saturday, 8:00 AM–5:00 PM. Requests submitted after 5:00 PM or on Sundays will be processed on the next business day."
+                    android:text="@string/success_subtitle_text"
                     android:textColor="#64748B"
-                    android:textSize="11sp" />
+                    android:textSize="11.5sp" />
 
                 <TextView
                     android:id="@+id/ScheduleNotifLabel"
