@@ -40,9 +40,24 @@ public class ServiceRequestStepUiManager {
                 lb4
         );
 
-        setLineColorAnimated(l1, currentStep > 1, ServiceRequestStepSetup.COLOR_ACTIVE, ServiceRequestStepSetup.COLOR_INACTIVE_CARD);
-        setLineColorAnimated(l2, currentStep > 2, ServiceRequestStepSetup.COLOR_ACTIVE, ServiceRequestStepSetup.COLOR_INACTIVE_CARD);
-        setLineColorAnimated(l3, currentStep > 3, ServiceRequestStepSetup.COLOR_ACTIVE, ServiceRequestStepSetup.COLOR_INACTIVE_CARD);
+        setLineColorAnimated(
+                l1,
+                currentStep > 1,
+                ServiceRequestStepSetup.COLOR_ACTIVE,
+                ServiceRequestStepSetup.COLOR_INACTIVE_CARD
+        );
+        setLineColorAnimated(
+                l2,
+                currentStep > 2,
+                ServiceRequestStepSetup.COLOR_ACTIVE,
+                ServiceRequestStepSetup.COLOR_INACTIVE_CARD
+        );
+        setLineColorAnimated(
+                l3,
+                currentStep > 3,
+                ServiceRequestStepSetup.COLOR_ACTIVE,
+                ServiceRequestStepSetup.COLOR_INACTIVE_CARD
+        );
     }
 
     private static void setLineColorAnimated(View line, boolean isActive, int activeColor, int inactiveColor) {

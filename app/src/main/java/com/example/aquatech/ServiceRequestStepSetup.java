@@ -17,10 +17,54 @@ public class ServiceRequestStepSetup {
             TextView tv3, View c3, TextView lb3,
             TextView tv4, View c4, TextView lb4
     ) {
-        updateSingleStep(currentStep > 1, currentStep == 1, tv1, c1, lb1, "1", COLOR_ACTIVE, COLOR_INACTIVE_CARD, COLOR_ACTIVE, COLOR_INACTIVE_TEXT);
-        updateSingleStep(currentStep > 2, currentStep == 2, tv2, c2, lb2, "2", COLOR_ACTIVE, COLOR_INACTIVE_CARD, COLOR_ACTIVE, COLOR_INACTIVE_TEXT);
-        updateSingleStep(currentStep > 3, currentStep == 3, tv3, c3, lb3, "3", COLOR_ACTIVE, COLOR_INACTIVE_CARD, COLOR_ACTIVE, COLOR_INACTIVE_TEXT);
-        updateSingleStep(currentStep > 4, currentStep == 4, tv4, c4, lb4, "4", COLOR_ACTIVE, COLOR_INACTIVE_CARD, COLOR_ACTIVE, COLOR_INACTIVE_TEXT);
+        updateSingleStep(
+                currentStep > 1,
+                currentStep == 1,
+                tv1,
+                c1,
+                lb1,
+                "1",
+                COLOR_ACTIVE,
+                COLOR_INACTIVE_CARD,
+                COLOR_ACTIVE,
+                COLOR_INACTIVE_TEXT
+        );
+        updateSingleStep(
+                currentStep > 2,
+                currentStep == 2,
+                tv2,
+                c2,
+                lb2,
+                "2",
+                COLOR_ACTIVE,
+                COLOR_INACTIVE_CARD,
+                COLOR_ACTIVE,
+                COLOR_INACTIVE_TEXT
+        );
+        updateSingleStep(
+                currentStep > 3,
+                currentStep == 3,
+                tv3,
+                c3,
+                lb3,
+                "3",
+                COLOR_ACTIVE,
+                COLOR_INACTIVE_CARD,
+                COLOR_ACTIVE,
+                COLOR_INACTIVE_TEXT
+        );
+        updateSingleStep(
+                currentStep > 4,
+                currentStep == 4,
+                tv4,
+                c4,
+                lb4,
+                "4",
+                COLOR_ACTIVE,
+                COLOR_INACTIVE_CARD,
+                COLOR_ACTIVE,
+                COLOR_INACTIVE_TEXT
+        );
     }
 
     private static void updateSingleStep(

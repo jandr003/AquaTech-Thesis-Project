@@ -58,12 +58,21 @@ public class ServiceRequestStepAnimator {
                     .scaleY(1.18f)
                     .setDuration(150)
                     .setInterpolator(new OvershootInterpolator())
-                    .withEndAction(() -> card.animate().scaleX(1.0f).scaleY(1.0f).setDuration(120).start())
+                    .withEndAction(() -> {
+                        if (card != null) {
+                            card.animate()
+                                    .scaleX(1.0f)
+                                    .scaleY(1.0f)
+                                    .setDuration(120)
+                                    .start();
+                        }
+                    })
                     .start();
         }
 
         if (tv != null) {
-            if (text != null && !text.equals(tv.getText().toString())) {
+            String currentText = tv.getText() != null ? tv.getText().toString() : "";
+            if (text != null && !text.equals(currentText)) {
                 tv.setAlpha(0f);
                 tv.setText(text);
                 tv.animate()
@@ -71,7 +80,15 @@ public class ServiceRequestStepAnimator {
                         .scaleX(1.2f)
                         .scaleY(1.2f)
                         .setDuration(160)
-                        .withEndAction(() -> tv.animate().scaleX(1.0f).scaleY(1.0f).setDuration(100).start())
+                        .withEndAction(() -> {
+                            if (tv != null) {
+                                tv.animate()
+                                        .scaleX(1.0f)
+                                        .scaleY(1.0f)
+                                        .setDuration(100)
+                                        .start();
+                            }
+                        })
                         .start();
             } else if (text != null) {
                 tv.setText(text);
