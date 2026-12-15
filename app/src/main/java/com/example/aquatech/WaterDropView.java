@@ -128,12 +128,15 @@ public class WaterDropView extends View {
         canvas.drawText(progressText, textX, textY, textPaint);
         canvas.restore();
 
-        wavePhase += waveSpeed;
-        if (wavePhase > 360f) {
-            wavePhase = 0f;
+        if (isInEditMode()) {
+            waveProgress = 50;
+        } else {
+            wavePhase += waveSpeed;
+            if (wavePhase > 360f) {
+                wavePhase = 0f;
+            }
+            postInvalidateOnAnimation();
         }
-
-        postInvalidateOnAnimation();
     }
 
     public void setWaveProgress(int progress) {
