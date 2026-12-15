@@ -80,7 +80,7 @@
                     android:layout_marginTop="8dp"
                     android:gravity="center"
                     android:lineSpacingExtra="2dp"
-                    android:text="You will receive an SMS and in-app notification once your schedule and technician assignment are confirmed."
+                    android:text="@string/success_schedule_notif_text"
                     android:textColor="#2196F3"
                     android:textSize="11.5sp"
                     android:textStyle="bold" />

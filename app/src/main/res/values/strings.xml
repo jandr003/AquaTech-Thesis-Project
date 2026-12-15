@@ -432,4 +432,7 @@
     <string name="success_subtitle_text">
         Your service request is confirmed. Orders received after 5:00 PM or on Sundays will be processed on the next business day.
     </string>
+    <string name="success_schedule_notif_text">
+        You will receive an in-app message once your technician and schedule are confirmed.
+    </string>
 </resources>
