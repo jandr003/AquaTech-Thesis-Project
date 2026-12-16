@@ -535,11 +535,9 @@
                                     android:layout_height="wrap_content"
                                     android:layout_toStartOf="@id/previewPrice1"
                                     android:layout_marginEnd="12dp"
-                                    android:background="@drawable/circle_blue"
-                                    android:paddingHorizontal="8dp"
-                                    android:paddingVertical="2dp"
-                                    android:textColor="#FFFFFF"
-                                    android:textSize="11sp"
+                                    android:fontFamily="@font/poppins"
+                                    android:textColor="#2196F3"
+                                    android:textSize="12.5sp"
                                     android:textStyle="bold"
                                     tools:text="x 2" />
 
@@ -577,11 +575,9 @@
                                     android:layout_height="wrap_content"
                                     android:layout_toStartOf="@id/previewPrice2"
                                     android:layout_marginEnd="12dp"
-                                    android:background="@drawable/circle_blue"
-                                    android:paddingHorizontal="8dp"
-                                    android:paddingVertical="2dp"
-                                    android:textColor="#FFFFFF"
-                                    android:textSize="11sp"
+                                    android:fontFamily="@font/poppins"
+                                    android:textColor="#2196F3"
+                                    android:textSize="12.5sp"
                                     android:textStyle="bold"
                                     tools:text="x 1" />
 
@@ -619,11 +615,9 @@
                                     android:layout_height="wrap_content"
                                     android:layout_toStartOf="@id/previewPrice3"
                                     android:layout_marginEnd="12dp"
-                                    android:background="@drawable/circle_blue"
-                                    android:paddingHorizontal="8dp"
-                                    android:paddingVertical="2dp"
-                                    android:textColor="#FFFFFF"
-                                    android:textSize="11sp"
+                                    android:fontFamily="@font/poppins"
+                                    android:textColor="#2196F3"
+                                    android:textSize="12.5sp"
                                     android:textStyle="bold"
                                     tools:text="x 1" />
 
@@ -661,11 +655,9 @@
                                     android:layout_height="wrap_content"
                                     android:layout_toStartOf="@id/previewPrice4"
                                     android:layout_marginEnd="12dp"
-                                    android:background="@drawable/circle_blue"
-                                    android:paddingHorizontal="8dp"
-                                    android:paddingVertical="2dp"
-                                    android:textColor="#FFFFFF"
-                                    android:textSize="11sp"
+                                    android:fontFamily="@font/poppins"
+                                    android:textColor="#2196F3"
+                                    android:textSize="12.5sp"
                                     android:textStyle="bold"
                                     tools:text="x 1" />
 
