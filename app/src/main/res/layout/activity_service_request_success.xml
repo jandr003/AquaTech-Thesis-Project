@@ -597,6 +597,90 @@
 
                             </RelativeLayout>
 
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:paddingVertical="6dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_toStartOf="@id/previewQty3"
+                                    android:layout_marginEnd="8dp"
+                                    android:textColor="#1E293B"
+                                    android:textSize="12.5sp"
+                                    android:textStyle="bold"
+                                    tools:text="Filter 0055-SEDIMENT" />
+
+                                <TextView
+                                    android:id="@+id/previewQty3"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_toStartOf="@id/previewPrice3"
+                                    android:layout_marginEnd="12dp"
+                                    android:background="@drawable/circle_blue"
+                                    android:paddingHorizontal="8dp"
+                                    android:paddingVertical="2dp"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold"
+                                    tools:text="x 1" />
+
+                                <TextView
+                                    android:id="@+id/previewPrice3"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentEnd="true"
+                                    android:textColor="#166534"
+                                    android:textSize="12.5sp"
+                                    android:textStyle="bold"
+                                    tools:text="₱ 1,000.00" />
+
+                            </RelativeLayout>
+
+                            <RelativeLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:paddingVertical="6dp">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentStart="true"
+                                    android:layout_toStartOf="@id/previewQty4"
+                                    android:layout_marginEnd="8dp"
+                                    android:textColor="#1E293B"
+                                    android:textSize="12.5sp"
+                                    android:textStyle="bold"
+                                    tools:text="UV Lamp" />
+
+                                <TextView
+                                    android:id="@+id/previewQty4"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_toStartOf="@id/previewPrice4"
+                                    android:layout_marginEnd="12dp"
+                                    android:background="@drawable/circle_blue"
+                                    android:paddingHorizontal="8dp"
+                                    android:paddingVertical="2dp"
+                                    android:textColor="#FFFFFF"
+                                    android:textSize="11sp"
+                                    android:textStyle="bold"
+                                    tools:text="x 1" />
+
+                                <TextView
+                                    android:id="@+id/previewPrice4"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_alignParentEnd="true"
+                                    android:textColor="#166534"
+                                    android:textSize="12.5sp"
+                                    android:textStyle="bold"
+                                    tools:text="₱ 1,500.00" />
+
+                            </RelativeLayout>
+
                         </LinearLayout>
 
                         <View
