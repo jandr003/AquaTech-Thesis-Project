@@ -34,8 +34,9 @@
 
                 <ImageView
                     android:id="@+id/ipLogoImg"
-                    android:layout_width="210dp"
-                    android:layout_height="58dp"
+                    android:layout_width="230dp"
+                    android:layout_height="64dp"
+                    android:contentDescription="@string/app_name"
                     android:scaleType="fitStart"
                     android:src="@drawable/asc_logo_all_about_water" />
 
