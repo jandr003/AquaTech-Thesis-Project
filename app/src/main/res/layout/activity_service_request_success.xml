@@ -435,8 +435,7 @@
                                 android:textColor="#2196F3"
                                 android:textSize="12sp"
                                 android:textStyle="bold"
-                                tools:text="NOT PROVIDED"
-                                tools:textColor="#EF4444" />
+                                tools:text="ATTACHED" />
 
                         </LinearLayout>
 
@@ -454,14 +453,15 @@
                                 app:cardBackgroundColor="#F1F5F9"
                                 app:cardCornerRadius="14dp"
                                 app:cardElevation="0dp"
-                                tools:visibility="gone">
+                                tools:visibility="visible">
 
                                 <ImageView
                                     android:id="@+id/ivValidID"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
                                     android:padding="6dp"
-                                    android:scaleType="fitCenter" />
+                                    android:scaleType="fitCenter"
+                                    tools:src="@drawable/ic_upload_id_v2" />
 
                             </androidx.cardview.widget.CardView>
                         </LinearLayout>
