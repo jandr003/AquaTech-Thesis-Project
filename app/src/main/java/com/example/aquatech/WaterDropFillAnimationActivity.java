@@ -401,6 +401,7 @@ public class WaterDropFillAnimationActivity extends AppCompatActivity {
         intent.putExtra("CONTACT_NUMBER", contactNumber);
         intent.putExtra("ADDRESS", address);
         intent.putExtra("REF_NO", referenceNo);
+        intent.putExtra("ADMIN_WILL_SCHEDULE", adminWillSchedule);
         intent.putExtra("TOTAL_AMOUNT", totalAmount);
         intent.putExtra("REMARKS", remarks);
         intent.putExtra("DATE", date);

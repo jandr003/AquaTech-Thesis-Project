@@ -49,7 +49,7 @@ import java.io.OutputStream;
 public class ServiceRequestSuccessActivity extends AppCompatActivity {
 
     private CardView serviceCard, cardValidID;
-    private TextView timeDateReq, displayStatus;
+    private TextView timeDateReq, displayStatus, requestSuccessNotice;
     private ImageView btnDownload, ivValidID;
 
     private TextView displayTicketID, displayCustomerName, displayContactNumber,
@@ -113,6 +113,7 @@ public class ServiceRequestSuccessActivity extends AppCompatActivity {
         displayRemarks = findViewById(R.id.displayRemarks);
         displayTotalAmount = findViewById(R.id.displayTotalAmount);
         displayPaymentMethod = findViewById(R.id.displayPaymentMethod);
+        requestSuccessNotice = findViewById(R.id.RequestSuccess);
 
         ivValidID = findViewById(R.id.ivValidID);
         cardValidID = findViewById(R.id.cardValidID);
@@ -130,6 +131,11 @@ public class ServiceRequestSuccessActivity extends AppCompatActivity {
         String ticketId = intent.getStringExtra("TICKET_ID");
         if (ticketId != null && displayTicketID != null) {
             displayTicketID.setText("#" + ticketId);
+        }
+
+        boolean adminWillSchedule = intent.getBooleanExtra("ADMIN_WILL_SCHEDULE", false);
+        if (requestSuccessNotice != null) {
+            requestSuccessNotice.setVisibility(adminWillSchedule ? View.VISIBLE : View.GONE);
         }
 
         if (displayCustomerName != null) {
@@ -319,6 +325,11 @@ public class ServiceRequestSuccessActivity extends AppCompatActivity {
         String remarksFromDb = snapshot.child("remarks").getValue(String.class);
         if (displayRemarks != null) {
             displayRemarks.setText((remarksFromDb == null || remarksFromDb.trim().isEmpty()) ? "N/A" : remarksFromDb);
+        }
+
+        Boolean adminWillSched = snapshot.child("adminWillSchedule").getValue(Boolean.class);
+        if (requestSuccessNotice != null) {
+            requestSuccessNotice.setVisibility(Boolean.TRUE.equals(adminWillSched) ? View.VISIBLE : View.GONE);
         }
 
         String pm = snapshot.child("paymentMethod").getValue(String.class);

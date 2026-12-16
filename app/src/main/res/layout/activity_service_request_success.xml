@@ -72,7 +72,9 @@
                     android:lineSpacingExtra="3dp"
                     android:text="@string/success_subtitle_text"
                     android:textColor="#64748B"
-                    android:textSize="11.5sp" />
+                    android:textSize="11.5sp"
+                    android:visibility="gone"
+                    tools:visibility="visible" />
 
                 <TextView
                     android:id="@+id/ScheduleNotifLabel"
