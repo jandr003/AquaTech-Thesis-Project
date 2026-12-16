@@ -551,6 +551,11 @@ public class ServiceRequestSuccessActivity extends AppCompatActivity {
                 tvPdfStatus.setText(displayStatus.getText());
             }
 
+            TextView tvCopyright = pdfView.findViewById(R.id.pdfCopyrightNotice);
+            if (tvCopyright != null) {
+                tvCopyright.setText(CopyrightYearManager.getCopyrightNotice(this));
+            }
+
             LinearLayout pdfOrdersContainer = pdfView.findViewById(R.id.pdfOrdersContainer);
             if (pdfOrdersContainer != null) {
                 pdfOrdersContainer.removeAllViews();

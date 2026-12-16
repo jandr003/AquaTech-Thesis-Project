@@ -1097,12 +1097,13 @@
                 </LinearLayout>
 
                 <TextView
+                    android:id="@+id/pdfCopyrightNotice"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:layout_marginBottom="4dp"
                     android:gravity="center"
-                    android:text="© 2026 Aqua SmartGuard Corp. All Rights Reserved."
+                    android:text="@string/pdf_copyright_notice"
                     android:textColor="#94A3B8"
                     android:textSize="10sp" />
             </LinearLayout>

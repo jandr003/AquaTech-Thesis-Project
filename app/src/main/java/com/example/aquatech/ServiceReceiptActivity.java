@@ -165,6 +165,11 @@ public class ServiceReceiptActivity extends AppCompatActivity {
             }
         }
 
+        TextView tvCopyright = pdfView.findViewById(R.id.pdfCopyrightNotice);
+        if (tvCopyright != null) {
+            tvCopyright.setText(CopyrightYearManager.getCopyrightNotice(this));
+        }
+
         String sroAtTop = currentSnapshot.child("referenceNo").getValue(String.class);
         if (sroAtTop == null) {
             sroAtTop = currentSnapshot.child("sroNumber").getValue(String.class);

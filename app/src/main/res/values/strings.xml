@@ -273,7 +273,7 @@
     <string name="chip_links">Links</string>
     <string name="empty_shared_media">No shared photos or files yet.</string>
     <string name="copyright_footer">
-        © 2026 Aqua SmartGuard Corp. All Rights Reserved.
+        © %1$d Aqua SmartGuard Corp. All Rights Reserved.
     </string>
 
     <string name="tech_experience_format">%1$s Experience with AquaTech</string>
@@ -471,7 +471,7 @@
     <string name="pdf_technical_contact">Technical: +63 998 961 9695</string>
     <string name="pdf_company_email">ask@smartguard.ph</string>
     <string name="pdf_company_address">GF, Makati City, 1209 Metro Manila</string>
-    <string name="pdf_copyright_notice">© 2026 Aqua SmartGuard Corp. All Rights Reserved.</string>
+    <string name="pdf_copyright_notice">© %1$d Aqua SmartGuard Corp. All Rights Reserved.</string>
     <string name="pdf_status_label">Status</string>
     <string name="pdf_status_pending">PENDING</string>
     <string name="pdf_status_in_progress">IN PROGRESS</string>
