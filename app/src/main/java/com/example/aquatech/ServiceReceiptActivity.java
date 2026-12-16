@@ -111,7 +111,7 @@ public class ServiceReceiptActivity extends AppCompatActivity {
         Long ts = currentSnapshot.child("timestamp").getValue(Long.class);
         if (ts != null) {
             Date submissionDate = new Date(ts);
-            dateStr = new SimpleDateFormat("MMMM dd, yyyy", Locale.getDefault()).format(submissionDate);
+            dateStr = new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()).format(submissionDate);
             timeStr = new SimpleDateFormat("hh:mm A", Locale.getDefault()).format(submissionDate);
         } else {
             timeStr = new SimpleDateFormat("hh:mm A", Locale.getDefault()).format(new Date());
