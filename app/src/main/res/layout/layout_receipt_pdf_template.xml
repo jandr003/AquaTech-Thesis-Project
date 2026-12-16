@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="#FFFFFF">
@@ -48,7 +49,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Safer Water,"
+                        android:text="@string/pdf_safer_water"
                         android:textColor="#2196F3"
                         android:textSize="14sp"
                         android:textStyle="italic" />
@@ -56,7 +57,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Healthier Tomorrow."
+                        android:text="@string/pdf_healthier_tomorrow"
                         android:textColor="#2196F3"
                         android:textSize="14sp"
                         android:textStyle="italic" />
@@ -87,7 +88,7 @@
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="SERVICE REQUEST"
+                        android:text="@string/pdf_service_request_title"
                         android:textColor="#1C4E75"
                         android:textStyle="bold"
                         android:textSize="28sp"
@@ -101,7 +102,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Service Request Summary"
+                        android:text="@string/step1_cust_info_sub"
                         android:textColor="#64748B"
                         android:textSize="15sp" />
                 </LinearLayout>
@@ -130,7 +131,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Reference No."
+                            android:text="@string/ref_no_upper_label"
                             android:textColor="#64748B"
                             android:textSize="10sp" />
 
@@ -138,10 +139,10 @@
                             android:id="@+id/pdfTicketId"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="SRO-00000001"
                             android:textColor="#1E293B"
                             android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="SRO-00000001" />
 
                     </LinearLayout>
                 </LinearLayout>
@@ -176,7 +177,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="DATE SUBMITTED"
+                            android:text="@string/pdf_date_submitted_label"
                             android:textColor="#64748B"
                             android:textSize="9sp"
                             android:textStyle="bold"
@@ -186,18 +187,18 @@
                             android:id="@+id/pdfSubmittedDate"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="October 24, 2026"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="October 24, 2026" />
 
                         <TextView
                             android:id="@+id/pdfSubmittedTime"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="09:15 AM"
                             android:textColor="#64748B"
-                            android:textSize="11sp" />
+                            android:textSize="11sp"
+                            tools:text="09:15 AM" />
 
                         <TextView
                             android:layout_width="wrap_content"
@@ -236,7 +237,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="PREFERRED SCHEDULE"
+                            android:text="@string/pdf_preferred_schedule_label"
                             android:textColor="#64748B"
                             android:textSize="9sp"
                             android:textStyle="bold"
@@ -246,10 +247,10 @@
                             android:id="@+id/pdfScheduleSummary"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Sep 19, 2026 • 9:15 AM (MORNING)"
                             android:textColor="#1E293B"
                             android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="Sep 19, 2026 • 9:15 AM (MORNING)" />
 
                     </LinearLayout>
                 </LinearLayout>
@@ -268,7 +269,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Status"
+                        android:text="@string/pdf_status_label"
                         android:textColor="#64748B"
                         android:textSize="10sp" />
 
@@ -282,7 +283,7 @@
                         android:gravity="center_vertical"
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="4dp"
-                        android:text="PENDING"
+                        android:text="@string/pdf_status_pending"
                         android:textColor="@color/white"
                         android:textSize="11sp"
                         android:textStyle="bold"
@@ -322,7 +323,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
-                            android:text="CUSTOMER DETAILS"
+                            android:text="@string/request_details_upper_label"
                             android:textColor="#1C4E75"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -337,7 +338,7 @@
                             android:id="@+id/l1"
                             android:layout_width="140dp"
                             android:layout_height="wrap_content"
-                            android:text="Name"
+                            android:text="@string/customer_name_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -346,10 +347,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_toEndOf="@id/l1"
-                            android:text="Juan Dela Cruz"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="Juan Dela Cruz" />
 
                         <TextView
                             android:id="@+id/l2"
@@ -357,7 +358,7 @@
                             android:layout_height="wrap_content"
                             android:layout_below="@id/l1"
                             android:layout_marginTop="10dp"
-                            android:text="Contact Number"
+                            android:text="@string/contact_no_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -368,10 +369,10 @@
                             android:layout_below="@id/l1"
                             android:layout_marginTop="10dp"
                             android:layout_toEndOf="@id/l2"
-                            android:text="0917 123 4567"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="0917 123 4567" />
 
                         <TextView
                             android:id="@+id/l3"
@@ -379,7 +380,7 @@
                             android:layout_height="wrap_content"
                             android:layout_below="@id/l2"
                             android:layout_marginTop="10dp"
-                            android:text="Address"
+                            android:text="@string/service_address_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -390,10 +391,10 @@
                             android:layout_below="@id/l2"
                             android:layout_marginTop="10dp"
                             android:layout_toEndOf="@id/l3"
-                            android:text="123 Santos St., Brgy. San Miguel, Makati City, Metro Manila"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="123 Santos St., Brgy. San Miguel, Makati City, Metro Manila" />
 
                     </RelativeLayout>
                 </LinearLayout>
@@ -422,7 +423,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
-                            android:text="UNIT INFORMATION"
+                            android:text="@string/pdf_unit_info_label"
                             android:textColor="#1C4E75"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -438,7 +439,7 @@
                             android:id="@+id/u1"
                             android:layout_width="140dp"
                             android:layout_height="wrap_content"
-                            android:text="Product"
+                            android:text="@string/product_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -447,10 +448,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_toEndOf="@id/u1"
-                            android:text="AquaTal"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="AquaTal" />
 
                         <TextView
                             android:id="@+id/u2"
@@ -458,7 +459,7 @@
                             android:layout_height="wrap_content"
                             android:layout_below="@id/u1"
                             android:layout_marginTop="10dp"
-                            android:text="Unit Code"
+                            android:text="@string/unit_code_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -469,10 +470,10 @@
                             android:layout_below="@id/u1"
                             android:layout_marginTop="10dp"
                             android:layout_toEndOf="@id/u2"
-                            android:text="F-FXCU1-M-HCA-TT-K1-**-***"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="F-FXCU1-M-HCA-TT-K1-**-***" />
 
                         <TextView
                             android:id="@+id/u3"
@@ -480,7 +481,7 @@
                             android:layout_height="wrap_content"
                             android:layout_below="@id/u2"
                             android:layout_marginTop="10dp"
-                            android:text="Type of Purchase"
+                            android:text="@string/type_of_purchase_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -492,10 +493,10 @@
                             android:layout_below="@id/u2"
                             android:layout_marginTop="10dp"
                             android:layout_toEndOf="@id/u3"
-                            android:text="SUBSCRIPTION"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="SUBSCRIPTION" />
 
                     </RelativeLayout>
                 </LinearLayout>
@@ -524,7 +525,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
-                            android:text="SERVICE DETAILS"
+                            android:text="@string/pdf_service_details_label"
                             android:textColor="#1C4E75"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -540,7 +541,7 @@
                             android:id="@+id/s1"
                             android:layout_width="120dp"
                             android:layout_height="wrap_content"
-                            android:text="Service Type"
+                            android:text="@string/service_type_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -549,10 +550,10 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_toEndOf="@id/s1"
-                            android:text="Maintenance"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="Maintenance" />
 
                         <TextView
                             android:id="@+id/s2"
@@ -560,7 +561,7 @@
                             android:layout_height="wrap_content"
                             android:layout_below="@id/pdfServiceType"
                             android:layout_marginTop="10dp"
-                            android:text="Description"
+                            android:text="@string/description_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -571,10 +572,10 @@
                             android:layout_below="@id/pdfServiceType"
                             android:layout_marginTop="10dp"
                             android:layout_toEndOf="@id/s2"
-                            android:text="Water Quality Check &amp; Maintenance"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="Water Quality Check &amp; Maintenance" />
 
                         <TextView
                             android:id="@+id/s3"
@@ -582,7 +583,7 @@
                             android:layout_height="wrap_content"
                             android:layout_below="@id/pdfDescription"
                             android:layout_marginTop="10dp"
-                            android:text="Concern"
+                            android:text="@string/concern_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -593,10 +594,10 @@
                             android:layout_below="@id/pdfDescription"
                             android:layout_marginTop="10dp"
                             android:layout_toEndOf="@id/s3"
-                            android:text="Filter replacement recommended."
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="Filter replacement recommended." />
 
                         <TextView
                             android:id="@+id/s4"
@@ -604,7 +605,7 @@
                             android:layout_height="wrap_content"
                             android:layout_below="@id/pdfConcern"
                             android:layout_marginTop="10dp"
-                            android:text="Remarks"
+                            android:text="@string/remarks_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -615,10 +616,10 @@
                             android:layout_below="@id/pdfConcern"
                             android:layout_marginTop="10dp"
                             android:layout_toEndOf="@id/s4"
-                            android:text="Customer reported reduced water flow."
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="Customer reported reduced water flow." />
 
                     </RelativeLayout>
 
@@ -659,7 +660,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="10dp"
-                                android:text="PAYMENT STATUS"
+                                android:text="@string/pdf_payment_status_label"
                                 android:textColor="#1C4E75"
                                 android:textSize="13sp"
                                 android:textStyle="bold" />
@@ -700,7 +701,7 @@
                             android:id="@+id/p1"
                             android:layout_width="140dp"
                             android:layout_height="wrap_content"
-                            android:text="Payment Method"
+                            android:text="@string/payment_method_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -709,10 +710,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_toEndOf="@id/p1"
-                            android:text="GCash"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="GCash" />
 
                         <TextView
                             android:id="@+id/p2"
@@ -720,7 +721,7 @@
                             android:layout_height="wrap_content"
                             android:layout_below="@id/p1"
                             android:layout_marginTop="8dp"
-                            android:text="Amount"
+                            android:text="@string/amount_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -731,10 +732,10 @@
                             android:layout_below="@id/p1"
                             android:layout_marginTop="8dp"
                             android:layout_toEndOf="@id/p2"
-                            android:text="₱ 2,500.00"
                             android:textColor="#2563EB"
                             android:textSize="15sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="₱ 2,500.00" />
 
                         <LinearLayout
                             android:id="@+id/layoutPdfReference"
@@ -747,7 +748,7 @@
                             <TextView
                                 android:layout_width="140dp"
                                 android:layout_height="wrap_content"
-                                android:text="Reference No."
+                                android:text="@string/ref_no_label"
                                 android:textColor="#64748B"
                                 android:textSize="13sp" />
 
@@ -755,10 +756,10 @@
                                 android:id="@+id/pdfReferenceNo"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="1234567890"
                                 android:textColor="#1E293B"
                                 android:textSize="13sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="1234567890" />
 
                         </LinearLayout>
                     </RelativeLayout>
@@ -788,7 +789,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
-                            android:text="ASSIGNMENT"
+                            android:text="@string/pdf_assignment_label"
                             android:textColor="#1C4E75"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -849,14 +850,14 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:fontFamily="cursive"
-                        android:text="Thank you!"
+                        android:text="@string/pdf_thank_you_title"
                         android:textColor="#2196F3"
                         android:textSize="36sp" />
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="For choosing AquaTech!"
+                        android:text="@string/pdf_for_choosing_aquatech"
                         android:textColor="#1C4E75"
                         android:textSize="16sp"
                         android:textStyle="bold" />
@@ -864,7 +865,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="We're committed to keeping your water safe and clean."
+                        android:text="@string/pdf_water_safety_sub"
                         android:textColor="#94A3B8"
                         android:textSize="12sp" />
 
@@ -889,6 +890,7 @@
                     <ImageView
                         android:layout_width="16dp"
                         android:layout_height="16dp"
+                        android:contentDescription="@string/pdf_sales_contact"
                         android:src="@drawable/ic_phone"
                         app:tint="#2196F3" />
 
@@ -896,7 +898,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
-                        android:text="Sales: +63 998 557 9144"
+                        android:text="@string/pdf_sales_contact"
                         android:textColor="#64748B"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -910,6 +912,7 @@
                     <ImageView
                         android:layout_width="16dp"
                         android:layout_height="16dp"
+                        android:contentDescription="@string/pdf_technical_contact"
                         android:src="@drawable/ic_phone"
                         app:tint="#2196F3" />
 
@@ -917,7 +920,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
-                        android:text="Technical: +63 998 961 9695"
+                        android:text="@string/pdf_technical_contact"
                         android:textColor="#64748B"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -933,6 +936,7 @@
                     <ImageView
                         android:layout_width="16dp"
                         android:layout_height="16dp"
+                        android:contentDescription="@string/pdf_company_email"
                         android:src="@drawable/ic_pdf_gmail"
                         app:tint="#2196F3" />
 
@@ -940,7 +944,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
-                        android:text="ask@smartguard.ph"
+                        android:text="@string/pdf_company_email"
                         android:textColor="#64748B"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -954,6 +958,7 @@
                     <ImageView
                         android:layout_width="16dp"
                         android:layout_height="16dp"
+                        android:contentDescription="@string/pdf_company_address"
                         android:src="@drawable/ic_pinpoint"
                         app:tint="#2196F3" />
 
@@ -961,7 +966,7 @@
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
-                        android:text="GF, Makati City, 1209 Metro Manila"
+                        android:text="@string/pdf_company_address"
                         android:textColor="#64748B"
                         android:textSize="11sp"
                         android:textStyle="bold" />
@@ -973,7 +978,7 @@
                     android:layout_marginTop="20dp"
                     android:layout_marginBottom="4dp"
                     android:gravity="center"
-                    android:text="© 2026 Aqua SmartGuard Corp. All Rights Reserved."
+                    android:text="@string/pdf_copyright_notice"
                     android:textColor="#94A3B8"
                     android:textSize="10sp" />
             </LinearLayout>

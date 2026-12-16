@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:background="#FFFFFF">
@@ -48,7 +49,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Safer Water,"
+                        android:text="@string/pdf_safer_water"
                         android:textColor="#2196F3"
                         android:textSize="16sp"
                         android:textStyle="bold|italic" />
@@ -56,7 +57,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Healthier Tomorrow."
+                        android:text="@string/pdf_healthier_tomorrow"
                         android:textColor="#2196F3"
                         android:textSize="16sp"
                         android:textStyle="bold|italic" />
@@ -87,7 +88,7 @@
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:text="SERVICE RECEIPT"
+                        android:text="@string/pdf_service_receipt_title"
                         android:textColor="#1C4E75"
                         android:textStyle="bold"
                         android:textSize="28sp"
@@ -136,7 +137,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Request No."
+                            android:text="@string/ref_no_label"
                             android:textColor="#64748B"
                             android:textSize="10sp" />
 
@@ -144,10 +145,10 @@
                             android:id="@+id/compTicketId"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="SRO-00000000"
                             android:textColor="#1E293B"
                             android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="SRO-00000000" />
 
                     </LinearLayout>
                 </LinearLayout>
@@ -182,7 +183,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Submitted"
+                            android:text="@string/pdf_submitted_label"
                             android:textColor="#64748B"
                             android:textSize="9sp"
                             android:textStyle="bold"
@@ -192,18 +193,18 @@
                             android:id="@+id/compSubDate"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Sep 18, 2026"
                             android:textColor="#1E293B"
                             android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="Sep 18, 2026" />
 
                         <TextView
                             android:id="@+id/compSubTime"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="4:32 PM"
                             android:textColor="#64748B"
-                            android:textSize="11sp" />
+                            android:textSize="11sp"
+                            tools:text="4:32 PM" />
 
                     </LinearLayout>
                 </LinearLayout>
@@ -236,7 +237,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Assigned &amp; Accepted"
+                            android:text="@string/pdf_accepted_on_label"
                             android:textColor="#64748B"
                             android:textSize="9sp"
                             android:textStyle="bold"
@@ -246,18 +247,18 @@
                             android:id="@+id/compAccDate"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="Sep 19, 2026"
                             android:textColor="#1E293B"
                             android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="Sep 19, 2026" />
 
                         <TextView
                             android:id="@+id/compAccTime"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="9:15 AM"
                             android:textColor="#64748B"
-                            android:textSize="11sp" />
+                            android:textSize="11sp"
+                            tools:text="9:15 AM" />
 
                     </LinearLayout>
                 </LinearLayout>
@@ -277,7 +278,7 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:text="Status"
+                        android:text="@string/pdf_status_label"
                         android:textColor="#64748B"
                         android:textSize="10sp"
                         android:textStyle="bold" />
@@ -292,7 +293,7 @@
                         android:gravity="center_vertical"
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="6dp"
-                        android:text="COMPLETED"
+                        android:text="@string/pdf_status_completed"
                         android:textColor="@color/white"
                         android:textSize="12sp"
                         android:textStyle="bold"
@@ -333,7 +334,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
-                            android:text="CUSTOMER DETAILS"
+                            android:text="@string/request_details_upper_label"
                             android:textColor="#1C4E75"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -349,7 +350,7 @@
                             android:id="@+id/lblC1"
                             android:layout_width="140dp"
                             android:layout_height="wrap_content"
-                            android:text="Name"
+                            android:text="@string/customer_name_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -358,10 +359,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_toEndOf="@id/lblC1"
-                            android:text="Juan Dela Cruz"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="Juan Dela Cruz" />
 
                         <TextView
                             android:id="@+id/lblC2"
@@ -369,7 +370,7 @@
                             android:layout_height="wrap_content"
                             android:layout_below="@id/lblC1"
                             android:layout_marginTop="10dp"
-                            android:text="Contact Number"
+                            android:text="@string/contact_no_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -380,10 +381,10 @@
                             android:layout_below="@id/lblC1"
                             android:layout_marginTop="10dp"
                             android:layout_toEndOf="@id/lblC2"
-                            android:text="0917 123 4567"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="0917 123 4567" />
 
                         <TextView
                             android:id="@+id/lblC3"
@@ -391,7 +392,7 @@
                             android:layout_height="wrap_content"
                             android:layout_below="@id/lblC2"
                             android:layout_marginTop="10dp"
-                            android:text="Address"
+                            android:text="@string/service_address_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -402,10 +403,10 @@
                             android:layout_below="@id/lblC2"
                             android:layout_marginTop="10dp"
                             android:layout_toEndOf="@id/lblC3"
-                            android:text="123 Santos St., Brgy. San Miguel,\nMakati City, Metro Manila"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="123 Santos St., Brgy. San Miguel,\nMakati City, Metro Manila" />
 
                     </RelativeLayout>
                 </LinearLayout>
@@ -435,7 +436,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
-                            android:text="UNIT INFORMATION"
+                            android:text="@string/pdf_unit_info_label"
                             android:textColor="#1C4E75"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -451,7 +452,7 @@
                             android:id="@+id/lblU1"
                             android:layout_width="140dp"
                             android:layout_height="wrap_content"
-                            android:text="Product"
+                            android:text="@string/product_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -460,10 +461,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_toEndOf="@id/lblU1"
-                            android:text="WL CUBE FIREWALL"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="WL CUBE FIREWALL" />
 
                         <TextView
                             android:id="@+id/lblU2"
@@ -471,7 +472,7 @@
                             android:layout_height="wrap_content"
                             android:layout_below="@id/lblU1"
                             android:layout_marginTop="10dp"
-                            android:text="Unit Code"
+                            android:text="@string/unit_code_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -482,10 +483,10 @@
                             android:layout_below="@id/lblU1"
                             android:layout_marginTop="10dp"
                             android:layout_toEndOf="@id/lblU2"
-                            android:text="F-FXCU1-M-HCA-TT-0001"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="F-FXCU1-M-HCA-TT-0001" />
 
                         <TextView
                             android:id="@+id/lblU3"
@@ -493,7 +494,7 @@
                             android:layout_height="wrap_content"
                             android:layout_below="@id/lblU2"
                             android:layout_marginTop="10dp"
-                            android:text="Type of Purchase"
+                            android:text="@string/type_of_purchase_label"
                             android:textColor="#64748B"
                             android:textSize="13sp" />
 
@@ -504,10 +505,10 @@
                             android:layout_below="@id/lblU2"
                             android:layout_marginTop="10dp"
                             android:layout_toEndOf="@id/lblU3"
-                            android:text="SUBSCRIPTION"
                             android:textColor="#1E293B"
                             android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="SUBSCRIPTION" />
 
                     </RelativeLayout>
                 </LinearLayout>
