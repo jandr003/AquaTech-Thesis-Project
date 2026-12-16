@@ -449,4 +449,6 @@
     <string name="orders_and_total_label">ORDERS &amp; TOTAL</string>
     <string name="total_amount_upper_label">TOTAL AMOUNT</string>
     <string name="return_to_dashboard_btn">RETURN TO CUSTOMER DASHBOARD</string>
+    <string name="valid_id_attached">ATTACHED</string>
+    <string name="valid_id_not_provided">NOT PROVIDED</string>
 </resources>

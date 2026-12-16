@@ -410,7 +410,7 @@ public class ServiceRequestSuccessActivity extends AppCompatActivity {
         boolean valid = isValidUrl(url);
 
         if (displayValidIDStatus != null) {
-            displayValidIDStatus.setText(valid ? "ATTACHED" : "NOT PROVIDED");
+            displayValidIDStatus.setText(valid ? getString(R.string.valid_id_attached) : getString(R.string.valid_id_not_provided));
             displayValidIDStatus.setTextColor(valid ? Color.parseColor("#2196F3") : Color.parseColor("#EF4444"));
         }
 
