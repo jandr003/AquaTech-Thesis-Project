@@ -147,21 +147,19 @@ public class ServiceReceiptActivity extends AppCompatActivity {
         String currentStatus = tvReceiptStatus != null ? tvReceiptStatus.getText().toString().toUpperCase() : "";
 
         if (pdfStatusBadge != null) {
+            pdfStatusBadge.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
             if (currentStatus.equalsIgnoreCase("OPEN")) {
                 pdfStatusBadge.setText("PENDING");
                 pdfStatusBadge.setBackgroundResource(R.drawable.bg_pdf_status_pending_pill);
                 pdfStatusBadge.setTextColor(Color.parseColor("#D97706"));
-                TextViewCompat.setCompoundDrawableTintList(pdfStatusBadge, ColorStateList.valueOf(Color.parseColor("#D97706")));
             } else if (currentStatus.contains("COMPLETED")) {
                 pdfStatusBadge.setText("COMPLETED");
                 pdfStatusBadge.setBackgroundResource(R.drawable.bg_pdf_status_green_pill);
                 pdfStatusBadge.setTextColor(Color.parseColor("#166534"));
-                TextViewCompat.setCompoundDrawableTintList(pdfStatusBadge, ColorStateList.valueOf(Color.parseColor("#166534")));
             } else {
                 pdfStatusBadge.setText(currentStatus);
                 pdfStatusBadge.setBackgroundResource(R.drawable.bg_pdf_status_blue_pill);
                 pdfStatusBadge.setTextColor(Color.parseColor("#2563EB"));
-                TextViewCompat.setCompoundDrawableTintList(pdfStatusBadge, ColorStateList.valueOf(Color.parseColor("#2563EB")));
             }
         }
 

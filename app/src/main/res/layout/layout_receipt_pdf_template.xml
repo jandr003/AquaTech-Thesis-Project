@@ -279,16 +279,13 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
                         android:background="@drawable/bg_solid_amber_pill"
-                        android:drawablePadding="6dp"
-                        android:gravity="center_vertical"
-                        android:paddingHorizontal="12dp"
-                        android:paddingVertical="4dp"
+                        android:gravity="center"
+                        android:paddingHorizontal="14dp"
+                        android:paddingVertical="5dp"
                         android:text="@string/pdf_status_pending"
                         android:textColor="@color/white"
                         android:textSize="11sp"
-                        android:textStyle="bold"
-                        app:drawableStartCompat="@drawable/ic_pdf_dot"
-                        app:drawableTint="@color/white" />
+                        android:textStyle="bold" />
 
                 </LinearLayout>
             </LinearLayout>
