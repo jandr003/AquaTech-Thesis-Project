@@ -430,7 +430,7 @@
         Your service request has been received. Your &lt;b&gt;Pending Receipt&lt;/b&gt; has been generated and sent to your messages.
     </string>
     <string name="success_subtitle_text">
-        Your service request is confirmed. Orders received after 5:00 PM or on Sundays will be processed on the next business day.
+        Our office operates Monday to Saturday, 8:00 AM to 5:00 PM. Submissions received after 5:00 PM or on Sundays will be scheduled for the next business day.
     </string>
     <string name="success_schedule_notif_text">
         You will receive an in-app message once your technician and schedule are confirmed.
