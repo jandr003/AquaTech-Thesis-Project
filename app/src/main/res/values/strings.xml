@@ -436,6 +436,7 @@
         You will receive an in-app message once your technician and schedule are confirmed.
     </string>
     <string name="request_details_upper_label">REQUEST DETAILS</string>
+    <string name="customer_info_upper_label">CUSTOMER INFORMATION</string>
     <string name="unit_payment_info_upper_label">UNIT &amp; PAYMENT INFO</string>
     <string name="ticket_id_label">TICKET ID</string>
     <string name="customer_name_upper_label">CUSTOMER NAME</string>

@@ -105,7 +105,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginStart="10dp"
-                                android:text="@string/request_details_upper_label"
+                                android:text="@string/customer_info_upper_label"
                                 android:textColor="#1C4E75"
                                 android:textSize="12sp"
                                 android:textStyle="bold" />
