@@ -402,7 +402,13 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:orientation="vertical" />
+                        android:orientation="vertical">
+
+                        <!-- Design Preview Items -->
+                        <include layout="@layout/item_order_summary" />
+                        <include layout="@layout/item_order_summary" />
+
+                    </LinearLayout>
 
                     <View
                         android:layout_width="match_parent"
