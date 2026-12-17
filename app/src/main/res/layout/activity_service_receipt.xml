@@ -86,10 +86,54 @@
                     android:textColor="#64748B"
                     android:textSize="13sp" />
 
+                <!-- Prominent Top SRO Reference No. Badge -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center_horizontal"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_pdf_card_light"
+                    android:gravity="center_vertical"
+                    android:paddingHorizontal="14dp"
+                    android:paddingVertical="8dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:contentDescription="@string/ref_no_label"
+                        android:src="@drawable/ic_pdf_document"
+                        app:tint="#2196F3" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ref_no_label"
+                            android:textColor="#64748B"
+                            android:textSize="10sp" />
+
+                        <TextView
+                            android:id="@+id/tvTicketId"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:textColor="#1E293B"
+                            android:textSize="14sp"
+                            android:textStyle="bold"
+                            tools:text="SRO-00000001" />
+
+                    </LinearLayout>
+                </LinearLayout>
+
+                <!-- REQUEST DETAILS -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="20dp"
+                    android:layout_marginTop="16dp"
                     android:background="@drawable/bg_pdf_card_light"
                     android:orientation="vertical"
                     android:padding="16dp">
@@ -235,29 +279,7 @@
                         android:layout_marginTop="12dp"
                         android:orientation="vertical">
 
-                        <!-- Row 1: Ticket ID -->
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:layout_width="125dp"
-                                android:layout_height="wrap_content"
-                                android:text="@string/ticket_id_label"
-                                android:textColor="#64748B"
-                                android:textSize="12sp" />
-
-                            <TextView
-                                android:id="@+id/tvTicketId"
-                                android:layout_width="0dp"
-                                android:layout_height="wrap_content"
-                                android:layout_weight="1"
-                                android:textColor="#2196F3"
-                                android:textSize="13sp"
-                                android:textStyle="bold"
-                                tools:text="#ASC2026-0001" />
-                        </LinearLayout>
+                        <!-- Row 1: Service Type -->
 
                         <!-- Row 2: Service Type -->
                         <LinearLayout

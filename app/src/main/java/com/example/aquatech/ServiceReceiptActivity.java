@@ -193,6 +193,13 @@ public class ServiceReceiptActivity extends AppCompatActivity {
         if (sroAtTop == null) {
             sroAtTop = currentSnapshot.child("sroNumber").getValue(String.class);
         }
+        if (sroAtTop == null) {
+            sroAtTop = currentSnapshot.child("ticketId").getValue(String.class);
+        }
+
+        if (tvTicketId != null && sroAtTop != null) {
+            tvTicketId.setText(sroAtTop);
+        }
 
         TextView tvTicket = pdfView.findViewById(R.id.pdfTicketId);
         if (tvTicket != null) {
