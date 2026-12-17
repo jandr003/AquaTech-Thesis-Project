@@ -43,7 +43,7 @@ import java.util.Locale;
 public class ServiceReceiptActivity extends AppCompatActivity {
 
     private ImageView btnBackReceipt;
-    private TextView tvTicketId, tvReceiptCustomerName, tvReceiptAddress,
+    private TextView tvTicketId, tvReceiptCustomerName, tvReceiptContact, tvReceiptAddress,
             tvReceiptServiceType, tvReceiptSchedule, tvReceiptRequestDate,
             tvReceiptUnitName, tvReceiptStatus, tvReceiptTotalAmount,
             tvReceiptPaymentMethod, tvReceiptBankRef;
@@ -75,6 +75,7 @@ public class ServiceReceiptActivity extends AppCompatActivity {
         btnBackReceipt = findViewById(R.id.btnBackReceipt);
         tvTicketId = findViewById(R.id.tvTicketId);
         tvReceiptCustomerName = findViewById(R.id.tvReceiptCustomerName);
+        tvReceiptContact = findViewById(R.id.tvReceiptContact);
         tvReceiptAddress = findViewById(R.id.tvReceiptAddress);
         tvReceiptServiceType = findViewById(R.id.tvReceiptServiceType);
         tvReceiptSchedule = findViewById(R.id.tvReceiptSchedule);
@@ -201,6 +202,10 @@ public class ServiceReceiptActivity extends AppCompatActivity {
         String phone = currentSnapshot.child("customerPhone").getValue(String.class);
         if (phone == null) {
             phone = currentSnapshot.child("userPhone").getValue(String.class);
+        }
+
+        if (tvReceiptContact != null) {
+            tvReceiptContact.setText(phone != null ? phone : "Not Provided");
         }
 
         TextView tvContact = pdfView.findViewById(R.id.pdfContact);

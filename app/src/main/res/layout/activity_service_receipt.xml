@@ -121,10 +121,19 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="Name"
                         android:textColor="#1E293B"
                         android:textSize="14sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        tools:text="Juan Dela Cruz" />
+
+                    <TextView
+                        android:id="@+id/tvReceiptContact"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="#64748B"
+                        android:textSize="12sp"
+                        tools:text="0917 123 4567" />
 
                     <TextView
                         android:id="@+id/tvReceiptAddress"
@@ -132,9 +141,9 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"
                         android:lineSpacingExtra="2dp"
-                        android:text="Address"
                         android:textColor="#64748B"
-                        android:textSize="12sp" />
+                        android:textSize="12sp"
+                        tools:text="123 Santos St., Makati City" />
                 </LinearLayout>
 
                 <LinearLayout
