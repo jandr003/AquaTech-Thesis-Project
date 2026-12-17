@@ -33,6 +33,7 @@ import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
 import java.io.File;
+import java.util.Calendar;
 import java.io.FileOutputStream;
 import java.io.OutputStream;
 import java.text.SimpleDateFormat;
@@ -129,10 +130,24 @@ public class ServiceReceiptActivity extends AppCompatActivity {
 
         String startTimeVal = currentSnapshot.child("startTime").getValue(String.class);
         String schedDate = currentSnapshot.child("date").getValue(String.class);
+        Boolean adminWillSched = currentSnapshot.child("adminWillSchedule").getValue(Boolean.class);
 
         TextView tvSchedSummary = pdfView.findViewById(R.id.pdfScheduleSummary);
         if (tvSchedSummary != null) {
-            if (startTimeVal != null && !startTimeVal.equalsIgnoreCase("To be confirmed")) {
+            if (Boolean.TRUE.equals(adminWillSched)) {
+                Calendar cal = Calendar.getInstance();
+                if (ts != null) {
+                    cal.setTimeInMillis(ts);
+                }
+                int day = cal.get(Calendar.DAY_OF_WEEK);
+                int hour = cal.get(Calendar.HOUR_OF_DAY);
+
+                if ((day == Calendar.SATURDAY && hour >= 17) || day == Calendar.SUNDAY) {
+                    tvSchedSummary.setText(getString(R.string.pdf_sched_monday_closed));
+                } else {
+                    tvSchedSummary.setText(getString(R.string.pdf_sched_next_business_day));
+                }
+            } else if (startTimeVal != null && !startTimeVal.equalsIgnoreCase("To be confirmed")) {
                 String timeOnly = startTimeVal.toUpperCase();
                 String sessionTag = timeOnly.contains("AM") ? "MORNING" : "AFTERNOON";
                 String finalSchedText = (schedDate != null ? schedDate : "TBC") + " • " + timeOnly + " (" + sessionTag + ")";

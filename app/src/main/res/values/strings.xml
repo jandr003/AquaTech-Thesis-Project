@@ -486,4 +486,6 @@
     <string name="payment_method_label">Payment Method</string>
     <string name="amount_label">Amount</string>
     <string name="ref_no_label">Reference No.</string>
+    <string name="pdf_sched_monday_closed">Scheduled for Monday (Office Closed)</string>
+    <string name="pdf_sched_next_business_day">Scheduled Next Business Day</string>
 </resources>
