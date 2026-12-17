@@ -682,7 +682,7 @@
                                 android:background="@drawable/bg_pdf_status_blue_pill"
                                 android:paddingHorizontal="10dp"
                                 android:paddingVertical="4dp"
-                                android:text="FOR VERIFICATION"
+                                android:text="@string/pdf_status_for_verification"
                                 android:textColor="#2563EB"
                                 android:textSize="12sp"
                                 android:textStyle="bold"
@@ -811,7 +811,7 @@
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="Technician"
+                                android:text="@string/pdf_technician_label"
                                 android:textColor="#64748B"
                                 android:textSize="13sp" />
 
@@ -820,10 +820,11 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Not yet assigned"
+                                android:text="@string/pdf_not_yet_assigned"
                                 android:textColor="#1E293B"
                                 android:textSize="13sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="Not yet assigned" />
 
                         </LinearLayout>
 

@@ -488,4 +488,27 @@
     <string name="ref_no_label">Reference No.</string>
     <string name="pdf_sched_monday_closed">Scheduled for Monday (Office Closed)</string>
     <string name="pdf_sched_next_business_day">Scheduled Next Business Day</string>
+    <string name="pdf_status_for_verification">FOR VERIFICATION</string>
+    <string name="pdf_technician_label">Technician</string>
+    <string name="pdf_not_yet_assigned">Not yet assigned</string>
+    <string name="pdf_completion_summary_sub">Service Completion Summary</string>
+    <string name="pdf_service_complete_title">Service Complete!</string>
+    <string name="pdf_official_completion_receipt">Official Completion Receipt</string>
+    <string name="pdf_completion_notice">This official receipt confirms that all requested services have been successfully completed.</string>
+    <string name="pdf_tech_accepted_msg">Technician has accepted the service request.\nWe\'ll keep you updated on the progress.</string>
+    <string name="pdf_tech_in_progress_title">Technical Service in Progress</string>
+    <string name="pdf_tech_coordinating_sub">Your technical specialist is now coordinating arrival.</string>
+    <string name="pdf_service_progress_label">SERVICE PROGRESS</string>
+    <string name="pdf_stage_created">Created</string>
+    <string name="pdf_stage_assigned">Assigned</string>
+    <string name="pdf_stage_accepted">Accepted</string>
+    <string name="pdf_stage_in_progress">In Progress</string>
+    <string name="pdf_stage_submitted">Submitted</string>
+    <string name="pdf_requested_item_label">Requested Item</string>
+    <string name="pdf_quantity_label">Quantity</string>
+    <string name="pdf_verified_on_label">Verified On:</string>
+    <string name="pdf_completed_on_label">Completed On:</string>
+    <string name="pdf_technician_signature_label">Technician Signature</string>
+    <string name="pdf_aqua_technician_label">Aqua Technician</string>
+    <string name="pdf_space"> </string>
 </resources>
