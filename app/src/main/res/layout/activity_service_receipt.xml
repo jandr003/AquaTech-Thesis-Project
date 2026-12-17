@@ -32,7 +32,7 @@
         android:id="@+id/tvReceiptTitle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="SERVICE RECEIPT"
+        android:text="@string/pdf_service_receipt_title"
         android:textColor="@color/white"
         android:textSize="18sp"
         android:textStyle="bold"
@@ -72,6 +72,7 @@
                     android:layout_height="58dp"
                     android:layout_gravity="center_horizontal"
                     android:adjustViewBounds="true"
+                    android:contentDescription="@string/app_name"
                     android:scaleType="fitCenter"
                     android:src="@drawable/asc_logo_all_about_water" />
 
@@ -81,7 +82,7 @@
                     android:layout_height="wrap_content"
                     android:layout_gravity="center_horizontal"
                     android:layout_marginTop="4dp"
-                    android:text="Service Request Summary"
+                    android:text="@string/step1_cust_info_sub"
                     android:textColor="#64748B"
                     android:textSize="13sp" />
 
@@ -110,40 +111,90 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
-                            android:text="CUSTOMER INFORMATION"
+                            android:text="@string/request_details_upper_label"
                             android:textColor="#1C4E75"
                             android:textSize="12sp"
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tvReceiptCustomerName"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:textColor="#1E293B"
-                        android:textSize="14sp"
-                        android:textStyle="bold"
-                        tools:text="Juan Dela Cruz" />
+                        android:layout_marginTop="12dp"
+                        android:orientation="vertical">
 
-                    <TextView
-                        android:id="@+id/tvReceiptContact"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:textColor="#64748B"
-                        android:textSize="12sp"
-                        tools:text="0917 123 4567" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
 
-                    <TextView
-                        android:id="@+id/tvReceiptAddress"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="4dp"
-                        android:lineSpacingExtra="2dp"
-                        android:textColor="#64748B"
-                        android:textSize="12sp"
-                        tools:text="123 Santos St., Makati City" />
+                            <TextView
+                                android:layout_width="125dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/customer_name_label"
+                                android:textColor="#64748B"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvReceiptCustomerName"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textColor="#1E293B"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                tools:text="Juan Dela Cruz" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="125dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/contact_no_label"
+                                android:textColor="#64748B"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvReceiptContact"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textColor="#1E293B"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                tools:text="0917 123 4567" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="125dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/service_address_label"
+                                android:textColor="#64748B"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvReceiptAddress"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:lineSpacingExtra="2dp"
+                                android:textColor="#1E293B"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                tools:text="123 Santos St., Makati City" />
+                        </LinearLayout>
+                    </LinearLayout>
                 </LinearLayout>
 
                 <LinearLayout
@@ -171,7 +222,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
-                            android:text="SERVICE DETAILS"
+                            android:text="@string/pdf_service_details_label"
                             android:textColor="#1C4E75"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -193,7 +244,7 @@
                             <TextView
                                 android:layout_width="125dp"
                                 android:layout_height="wrap_content"
-                                android:text="Ticket ID:"
+                                android:text="@string/ticket_id_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp" />
 
@@ -202,10 +253,10 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="#ASC000"
                                 android:textColor="#2196F3"
                                 android:textSize="13sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="#ASC2026-0001" />
                         </LinearLayout>
 
                         <!-- Row 2: Service Type -->
@@ -218,7 +269,7 @@
                             <TextView
                                 android:layout_width="125dp"
                                 android:layout_height="wrap_content"
-                                android:text="Service Type:"
+                                android:text="@string/service_type_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp" />
 
@@ -227,10 +278,10 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="System Maintenance"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="System Maintenance" />
                         </LinearLayout>
 
                         <!-- Row 3: Preferred Schedule -->
@@ -243,7 +294,7 @@
                             <TextView
                                 android:layout_width="125dp"
                                 android:layout_height="wrap_content"
-                                android:text="Preferred Schedule:"
+                                android:text="@string/pdf_preferred_schedule_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp" />
 
@@ -252,10 +303,10 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Sep 19, 2026 • 9:15 AM (MORNING)"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="Sep 19, 2026 • 9:15 AM (MORNING)" />
                         </LinearLayout>
 
                         <!-- Row 4: Request Date -->
@@ -268,7 +319,7 @@
                             <TextView
                                 android:layout_width="125dp"
                                 android:layout_height="wrap_content"
-                                android:text="Request Date:"
+                                android:text="@string/pdf_date_submitted_label"
                                 android:textColor="#64748B"
                                 android:textSize="12sp" />
 
@@ -277,10 +328,10 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:text="Sep 18, 2026 • 4:32 PM"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="Sep 18, 2026 • 4:32 PM" />
                         </LinearLayout>
 
                     </LinearLayout>
@@ -311,7 +362,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
-                            android:text="UNIT INFORMATION"
+                            android:text="@string/pdf_unit_info_label"
                             android:textColor="#1C4E75"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -322,10 +373,10 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:text="F-FXCU1-M-HCA-TT-T1-001"
                         android:textColor="#1E293B"
                         android:textSize="13sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        tools:text="F-FXCU1-M-HCA-TT-T1-001" />
 
                 </LinearLayout>
 
@@ -354,7 +405,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="10dp"
-                            android:text="BILLING SUMMARY"
+                            android:text="@string/orders_and_total_label"
                             android:textColor="#1C4E75"
                             android:textSize="12sp"
                             android:textStyle="bold" />
@@ -381,7 +432,7 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="TOTAL AMOUNT"
+                            android:text="@string/total_amount_upper_label"
                             android:textColor="#1C4E75"
                             android:textSize="13sp"
                             android:textStyle="bold" />
@@ -391,10 +442,10 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_alignParentEnd="true"
-                            android:text="₱ 0.00"
                             android:textColor="#166534"
                             android:textSize="15sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="₱ 2,500.00" />
 
                     </RelativeLayout>
 
@@ -412,7 +463,7 @@
                         <TextView
                             android:layout_width="120dp"
                             android:layout_height="wrap_content"
-                            android:text="Method:"
+                            android:text="@string/payment_method_label"
                             android:textColor="#64748B"
                             android:textSize="12sp" />
 
@@ -420,10 +471,10 @@
                             android:id="@+id/tvReceiptPaymentMethod"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="COD"
                             android:textColor="#1E293B"
                             android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="COD" />
 
                     </LinearLayout>
 
@@ -439,7 +490,7 @@
                         <TextView
                             android:layout_width="120dp"
                             android:layout_height="wrap_content"
-                            android:text="Ref No:"
+                            android:text="@string/ref_no_label"
                             android:textColor="#64748B"
                             android:textSize="12sp" />
 
@@ -447,10 +498,10 @@
                             android:id="@+id/tvReceiptBankRef"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:text="XXXXXXXX"
                             android:textColor="#1E293B"
                             android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:textStyle="bold"
+                            tools:text="1234567890" />
 
                     </LinearLayout>
                 </LinearLayout>
@@ -469,7 +520,7 @@
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        android:text="CURRENT STATUS"
+                        android:text="@string/pdf_status_label"
                         android:textColor="#1C4E75"
                         android:textSize="12sp"
                         android:textStyle="bold" />
@@ -481,20 +532,21 @@
                         android:background="@drawable/bg_solid_amber_pill"
                         android:paddingHorizontal="12dp"
                         android:paddingVertical="6dp"
-                        android:text="PENDING"
                         android:textColor="@color/white"
                         android:textSize="11sp"
-                        android:textStyle="bold" />
+                        android:textStyle="bold"
+                        tools:text="PENDING" />
                 </LinearLayout>
 
                 <!-- Copyright Footer -->
                 <TextView
+                    android:id="@+id/tvReceiptCopyrightNotice"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="20dp"
                     android:layout_marginBottom="4dp"
                     android:gravity="center"
-                    android:text="© 2026 Aqua SmartGuard Corp. All Rights Reserved."
+                    android:text="@string/pdf_copyright_notice"
                     android:textColor="#94A3B8"
                     android:textSize="10sp" />
 

@@ -88,6 +88,11 @@ public class ServiceReceiptActivity extends AppCompatActivity {
 
         containerReceiptItems = findViewById(R.id.containerReceiptItems);
         layoutReceiptBankRef = findViewById(R.id.layoutReceiptBankRef);
+
+        TextView tvReceiptCopyrightNotice = findViewById(R.id.tvReceiptCopyrightNotice);
+        if (tvReceiptCopyrightNotice != null) {
+            tvReceiptCopyrightNotice.setText(CopyrightYearManager.getCopyrightNotice(this));
+        }
     }
 
     private void setupClickListeners() {
