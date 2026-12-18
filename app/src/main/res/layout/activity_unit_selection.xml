@@ -72,9 +72,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:visibility="gone"
-                app:cardBackgroundColor="#2196F3"
+                app:cardBackgroundColor="@android:color/white"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="6dp"
+                app:cardElevation="4dp"
                 tools:visibility="visible">
 
                 <LinearLayout
@@ -103,7 +103,7 @@
                             android:id="@+id/customerUnit"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textColor="#FFFFFF"
+                            android:textColor="#1C4E75"
                             android:textSize="16sp"
                             android:textStyle="bold"
                             tools:text="WL Cube Firewall Water Purifier" />
@@ -112,17 +112,17 @@
                             android:id="@+id/CustomerUnitName"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
+                            android:layout_marginTop="6dp"
                             android:text="@string/unit_code_label"
-                            android:textColor="#E0F2FE"
-                            android:textSize="11sp" />
+                            android:textColor="#64748B"
+                            android:textSize="11.5sp" />
 
                         <TextView
                             android:id="@+id/CustomerUnitSerial"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:textColor="#FFFFFF"
+                            android:layout_marginTop="2dp"
+                            android:textColor="#1E293B"
                             android:textSize="13sp"
                             android:textStyle="bold"
                             tools:text="F-FXCU1-M-HCA-TT-0001" />
@@ -133,15 +133,15 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:text="@string/type_of_purchase_label"
-                            android:textColor="#E0F2FE"
-                            android:textSize="11sp" />
+                            android:textColor="#64748B"
+                            android:textSize="11.5sp" />
 
                         <TextView
                             android:id="@+id/CustomerUnitPurchase"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:textColor="#FFFFFF"
+                            android:textColor="#2196F3"
                             android:textSize="13sp"
                             android:textStyle="bold"
                             tools:text="SUBSCRIPTION" />
@@ -162,9 +162,9 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:visibility="gone"
-                app:cardBackgroundColor="#0284C7"
+                app:cardBackgroundColor="@android:color/white"
                 app:cardCornerRadius="16dp"
-                app:cardElevation="6dp"
+                app:cardElevation="4dp"
                 tools:visibility="visible">
 
                 <LinearLayout
@@ -193,7 +193,7 @@
                             android:id="@+id/CustomerUnit01"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:textColor="#FFFFFF"
+                            android:textColor="#1C4E75"
                             android:textSize="16sp"
                             android:textStyle="bold"
                             tools:text="Smart Slim" />
@@ -202,17 +202,17 @@
                             android:id="@+id/CustomerUnitName01"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
+                            android:layout_marginTop="6dp"
                             android:text="@string/unit_code_label"
-                            android:textColor="#E0F2FE"
-                            android:textSize="11sp" />
+                            android:textColor="#64748B"
+                            android:textSize="11.5sp" />
 
                         <TextView
                             android:id="@+id/CustomerUnitSerial01"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:textColor="#FFFFFF"
+                            android:layout_marginTop="2dp"
+                            android:textColor="#1E293B"
                             android:textSize="13sp"
                             android:textStyle="bold"
                             tools:text="S-FXCU1-M-HCA-AA-0002" />
@@ -223,15 +223,15 @@
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
                             android:text="@string/type_of_purchase_label"
-                            android:textColor="#E0F2FE"
-                            android:textSize="11sp" />
+                            android:textColor="#64748B"
+                            android:textSize="11.5sp" />
 
                         <TextView
                             android:id="@+id/CustomerUnitPurchase01"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="2dp"
-                            android:textColor="#FFFFFF"
+                            android:textColor="#2196F3"
                             android:textSize="13sp"
                             android:textStyle="bold"
                             tools:text="OUTRIGHT PURCHASE" />
