@@ -512,4 +512,9 @@
     <string name="pdf_technician_signature_label">Technician Signature</string>
     <string name="pdf_aqua_technician_label">Aqua Technician</string>
     <string name="pdf_space"> </string>
+    <string name="unit_selection_header_title">REGISTERED WATER PURIFIERS</string>
+    <string name="unit_selection_subtitle">Select or update your registered water purifier for service requests.</string>
+    <string name="unit_selection_add_btn">+ REGISTER NEW WATER PURIFIER</string>
+    <string name="unit_selection_empty_title">No Registered Purifiers Yet</string>
+    <string name="unit_selection_empty_sub">Register your water purifier model to easily request maintenance and service.</string>
 </resources>

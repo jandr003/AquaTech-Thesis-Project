@@ -25,6 +25,7 @@ public class UnitSelectionActivity extends AppCompatActivity {
     private static final String DB_URL = "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
     private CardView card1, card2, cardAdd;
     private TextView tvNoUnits;
+    private View layoutEmptyState;
     private FirebaseAuth mAuth;
     private DatabaseReference unitsRef;
 
@@ -44,14 +45,22 @@ public class UnitSelectionActivity extends AppCompatActivity {
         card2 = findViewById(R.id.blueCard02);
         cardAdd = findViewById(R.id.blueCard03);
         tvNoUnits = findViewById(R.id.tvNoUnits);
+        layoutEmptyState = findViewById(R.id.layoutEmptyState);
 
         setupFirebaseListener();
 
+        View btnAddUnit = findViewById(R.id.btnAddUnit);
+        View.OnClickListener addListener = v -> {
+            Intent intent = new Intent(UnitSelectionActivity.this, CustomerSetupActivity.class);
+            startActivity(intent);
+        };
+
+        if (btnAddUnit != null) {
+            btnAddUnit.setOnClickListener(addListener);
+        }
+
         if (cardAdd != null) {
-            cardAdd.setOnClickListener(v -> {
-                Intent intent = new Intent(UnitSelectionActivity.this, CustomerSetupActivity.class);
-                startActivity(intent);
-            });
+            cardAdd.setOnClickListener(addListener);
         }
     }
 
@@ -106,6 +115,10 @@ public class UnitSelectionActivity extends AppCompatActivity {
                         card2.setVisibility(View.GONE);
                     }
 
+                    if (layoutEmptyState != null) {
+                        layoutEmptyState.setVisibility(View.VISIBLE);
+                    }
+
                     if (tvNoUnits != null) {
                         tvNoUnits.setVisibility(View.VISIBLE);
                     }
@@ -118,6 +131,10 @@ public class UnitSelectionActivity extends AppCompatActivity {
     }
 
     private void updateUI(List<DataSnapshot> unitList) {
+        if (layoutEmptyState != null) {
+            layoutEmptyState.setVisibility(View.GONE);
+        }
+
         if (tvNoUnits != null) {
             tvNoUnits.setVisibility(View.GONE);
         }
@@ -154,6 +171,10 @@ public class UnitSelectionActivity extends AppCompatActivity {
     private void updateUI_Legacy(DataSnapshot ds) {
         if (ds == null) {
             return;
+        }
+
+        if (layoutEmptyState != null) {
+            layoutEmptyState.setVisibility(View.GONE);
         }
 
         if (tvNoUnits != null) {
