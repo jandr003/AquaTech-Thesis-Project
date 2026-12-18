@@ -45,7 +45,7 @@ public class ServiceReceiptActivity extends AppCompatActivity {
     private ImageView btnBackReceipt;
     private TextView tvTicketId, tvReceiptCustomerName, tvReceiptContact, tvReceiptAddress,
             tvReceiptServiceType, tvReceiptSchedule, tvReceiptRequestDate,
-            tvReceiptUnitName, tvReceiptPurchaseType, tvReceiptStatus, tvReceiptTotalAmount,
+            tvReceiptProductName, tvReceiptUnitName, tvReceiptPurchaseType, tvReceiptStatus, tvReceiptTotalAmount,
             tvReceiptPaymentMethod, tvReceiptBankRef;
     private LinearLayout containerReceiptItems, layoutReceiptBankRef;
 
@@ -80,6 +80,7 @@ public class ServiceReceiptActivity extends AppCompatActivity {
         tvReceiptServiceType = findViewById(R.id.tvReceiptServiceType);
         tvReceiptSchedule = findViewById(R.id.tvReceiptSchedule);
         tvReceiptRequestDate = findViewById(R.id.tvReceiptRequestDate);
+        tvReceiptProductName = findViewById(R.id.tvReceiptProductName);
         tvReceiptUnitName = findViewById(R.id.tvReceiptUnitName);
         tvReceiptPurchaseType = findViewById(R.id.tvReceiptPurchaseType);
         tvReceiptStatus = findViewById(R.id.tvReceiptStatus);
@@ -265,6 +266,10 @@ public class ServiceReceiptActivity extends AppCompatActivity {
         }
 
         String finalUnitCode = baseUnitTemplate.replace("**-***", unitNumber);
+
+        if (tvReceiptProductName != null) {
+            tvReceiptProductName.setText(friendlyProductName);
+        }
 
         if (tvReceiptUnitName != null) {
             tvReceiptUnitName.setText(finalUnitCode);
