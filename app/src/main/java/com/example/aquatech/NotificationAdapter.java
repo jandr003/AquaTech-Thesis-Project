@@ -1,5 +1,6 @@
 package com.example.aquatech;
 
+import android.content.Intent;
 import android.os.Build;
 import android.text.Html;
 import android.view.LayoutInflater;
@@ -50,6 +51,15 @@ public class NotificationAdapter extends RecyclerView.Adapter<NotificationAdapte
         if (holder.ivIcon != null) {
             holder.ivIcon.setImageResource(notif.getIconResId());
         }
+
+        holder.itemView.setOnClickListener(v -> {
+            String ticketId = notif.getTicketId();
+            if (ticketId != null && !ticketId.isEmpty()) {
+                Intent intent = new Intent(v.getContext(), ServiceReceiptActivity.class);
+                intent.putExtra("TICKET_ID", ticketId);
+                v.getContext().startActivity(intent);
+            }
+        });
     }
 
     @Override
