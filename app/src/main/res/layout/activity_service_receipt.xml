@@ -243,9 +243,6 @@
                         android:layout_marginTop="12dp"
                         android:orientation="vertical">
 
-                        <!-- Row 1: Service Type -->
-
-                        <!-- Row 2: Service Type -->
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
@@ -289,10 +286,12 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
+                                android:maxLines="1"
+                                android:singleLine="true"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
                                 android:textStyle="bold"
-                                tools:text="Sep 19, 2026 • 9:15 AM (MORNING)" />
+                                tools:text="Sep 19, 2026 • 9:15 AM" />
                         </LinearLayout>
 
                         <!-- Row 4: Request Date -->

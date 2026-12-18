@@ -155,8 +155,7 @@ public class ServiceReceiptActivity extends AppCompatActivity {
                 }
             } else if (startTimeVal != null && !startTimeVal.equalsIgnoreCase("To be confirmed")) {
                 String timeOnly = startTimeVal.toUpperCase();
-                String sessionTag = timeOnly.contains("AM") ? "MORNING" : "AFTERNOON";
-                String finalSchedText = (schedDate != null ? schedDate : "TBC") + " • " + timeOnly + " (" + sessionTag + ")";
+                String finalSchedText = (schedDate != null ? schedDate : "TBC") + " • " + timeOnly;
                 tvSchedSummary.setText(finalSchedText);
             } else {
                 String waitText = (schedDate != null ? schedDate : "Pending") + " • TBC (PENDING CONFIRMATION)";
