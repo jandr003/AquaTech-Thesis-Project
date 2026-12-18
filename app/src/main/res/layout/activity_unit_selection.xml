@@ -6,7 +6,6 @@
     android:layout_height="match_parent"
     android:background="#F1F5F9">
 
-    <!-- Top Blue Action Bar Header -->
     <View
         android:id="@+id/headerBg"
         android:layout_width="match_parent"
@@ -43,7 +42,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="@id/headerBg" />
 
-    <!-- Scrollable Body -->
     <androidx.core.widget.NestedScrollView
         android:id="@+id/unitSelectionScrollView"
         android:layout_width="match_parent"
@@ -60,7 +58,6 @@
             android:paddingHorizontal="16dp"
             android:paddingTop="16dp">
 
-            <!-- Subtitle Card -->
             <TextView
                 android:id="@+id/tvSelectLabel"
                 android:layout_width="match_parent"
@@ -69,7 +66,6 @@
                 android:textColor="#64748B"
                 android:textSize="13sp" />
 
-            <!-- Unit Card 1 -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/blueCard01"
                 android:layout_width="match_parent"
@@ -160,7 +156,6 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Unit Card 2 -->
             <androidx.cardview.widget.CardView
                 android:id="@+id/blueCard02"
                 android:layout_width="match_parent"
@@ -251,7 +246,6 @@
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 
-            <!-- Empty State Container -->
             <LinearLayout
                 android:id="@+id/layoutEmptyState"
                 android:layout_width="match_parent"
@@ -302,7 +296,6 @@
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
-    <!-- Bottom Add Button -->
     <com.google.android.material.button.MaterialButton
         android:id="@+id/btnAddUnit"
         android:layout_width="match_parent"
