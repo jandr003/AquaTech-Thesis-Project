@@ -456,10 +456,10 @@
     <string name="pdf_healthier_tomorrow">Healthier Tomorrow.</string>
     <string name="pdf_service_request_title">SERVICE REQUEST</string>
     <string name="pdf_service_receipt_title">SERVICE RECEIPT</string>
-    <string name="pdf_date_submitted_label">DATE SUBMITTED</string>
-    <string name="pdf_submitted_label">SUBMITTED</string>
-    <string name="pdf_accepted_on_label">ACCEPTED ON</string>
-    <string name="pdf_preferred_schedule_label">PREFERRED SCHEDULE</string>
+    <string name="pdf_date_submitted_label">Date Submitted</string>
+    <string name="pdf_submitted_label">Submitted</string>
+    <string name="pdf_accepted_on_label">Accepted On</string>
+    <string name="pdf_preferred_schedule_label">Preferred Schedule</string>
     <string name="pdf_unit_info_label">UNIT INFORMATION</string>
     <string name="pdf_service_details_label">SERVICE DETAILS</string>
     <string name="pdf_payment_status_label">PAYMENT STATUS</string>
