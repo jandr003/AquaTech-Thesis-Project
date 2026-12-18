@@ -181,6 +181,7 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
+                            android:gravity="top"
                             android:orientation="horizontal">
 
                             <TextView
@@ -199,7 +200,7 @@
                                 android:textColor="#1E293B"
                                 android:textSize="13sp"
                                 android:textStyle="bold"
-                                tools:text="123 Santos St., Makati City" />
+                                tools:text="Unit 402, 4th Floor, Crystal Tower Condominium, 123 Santos St., Brgy. San Lorenzo, Makati City, 1223 Metro Manila" />
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
