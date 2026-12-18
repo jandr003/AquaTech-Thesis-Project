@@ -45,7 +45,7 @@ public class ServiceReceiptActivity extends AppCompatActivity {
     private ImageView btnBackReceipt;
     private TextView tvTicketId, tvReceiptCustomerName, tvReceiptContact, tvReceiptAddress,
             tvReceiptServiceType, tvReceiptSchedule, tvReceiptRequestDate,
-            tvReceiptProductName, tvReceiptUnitName, tvReceiptPurchaseType, tvReceiptStatus, tvReceiptTotalAmount,
+            tvReceiptProductName, tvReceiptUnitName, tvReceiptPurchaseType, tvReceiptTotalAmount,
             tvReceiptPaymentMethod, tvReceiptBankRef;
     private LinearLayout containerReceiptItems, layoutReceiptBankRef;
 
@@ -83,7 +83,6 @@ public class ServiceReceiptActivity extends AppCompatActivity {
         tvReceiptProductName = findViewById(R.id.tvReceiptProductName);
         tvReceiptUnitName = findViewById(R.id.tvReceiptUnitName);
         tvReceiptPurchaseType = findViewById(R.id.tvReceiptPurchaseType);
-        tvReceiptStatus = findViewById(R.id.tvReceiptStatus);
         tvReceiptTotalAmount = findViewById(R.id.tvReceiptTotalAmount);
         tvReceiptPaymentMethod = findViewById(R.id.tvReceiptPaymentMethod);
         tvReceiptBankRef = findViewById(R.id.tvReceiptBankRef);
@@ -167,7 +166,11 @@ public class ServiceReceiptActivity extends AppCompatActivity {
         }
 
         TextView pdfStatusBadge = pdfView.findViewById(R.id.pdfStatusBadge);
-        String currentStatus = tvReceiptStatus != null ? tvReceiptStatus.getText().toString().toUpperCase() : "";
+        String currentStatus = currentSnapshot.child("status").getValue(String.class);
+        if (currentStatus == null) {
+            currentStatus = "OPEN";
+        }
+        currentStatus = currentStatus.toUpperCase();
 
         if (pdfStatusBadge != null) {
             pdfStatusBadge.setCompoundDrawablesWithIntrinsicBounds(0, 0, 0, 0);
@@ -654,20 +657,6 @@ public class ServiceReceiptActivity extends AppCompatActivity {
     }
 
     private void updateStatusUI(String status) {
-        if (status == null) {
-            return;
-        }
-
-        if (tvReceiptStatus != null) {
-            tvReceiptStatus.setText(status.toUpperCase());
-            if (status.equalsIgnoreCase("COMPLETED") || status.equalsIgnoreCase("APPROVED") || status.equalsIgnoreCase("ACCEPTED") || status.equalsIgnoreCase("In Progress") || status.equalsIgnoreCase("Submission")) {
-                tvReceiptStatus.setBackground(ContextCompat.getDrawable(this, R.drawable.status_completed_green));
-            } else if (status.equalsIgnoreCase("CANCELLED")) {
-                tvReceiptStatus.setBackground(ContextCompat.getDrawable(this, R.drawable.status_cancelled_red));
-            } else {
-                tvReceiptStatus.setBackground(ContextCompat.getDrawable(this, R.drawable.status_open_blue));
-            }
-        }
     }
 
     private void addOrder(DataSnapshot snapshot, String key, String name, int price) {
