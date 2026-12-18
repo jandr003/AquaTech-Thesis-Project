@@ -285,12 +285,10 @@
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:maxLines="1"
-                                android:singleLine="true"
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
                                 android:textStyle="bold"
-                                tools:text="Sep 19, 2026 • 9:15 AM" />
+                                tools:text="Sep 19, 2026 9:15 AM (MORNING)" />
                         </LinearLayout>
 
                         <LinearLayout
@@ -314,7 +312,7 @@
                                 android:textColor="#1E293B"
                                 android:textSize="12sp"
                                 android:textStyle="bold"
-                                tools:text="Sep 18, 2026 • 4:32 PM" />
+                                tools:text="Sep 18, 2026 4:32 PM" />
                         </LinearLayout>
 
                     </LinearLayout>

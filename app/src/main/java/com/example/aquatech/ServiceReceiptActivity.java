@@ -156,10 +156,11 @@ public class ServiceReceiptActivity extends AppCompatActivity {
                 }
             } else if (startTimeVal != null && !startTimeVal.equalsIgnoreCase("To be confirmed")) {
                 String timeOnly = startTimeVal.toUpperCase();
-                String finalSchedText = (schedDate != null ? schedDate : "TBC") + " • " + timeOnly;
+                String sessionTag = timeOnly.contains("AM") ? "MORNING" : "AFTERNOON";
+                String finalSchedText = (schedDate != null ? schedDate : "TBC") + " " + timeOnly + " (" + sessionTag + ")";
                 tvSchedSummary.setText(finalSchedText);
             } else {
-                String waitText = (schedDate != null ? schedDate : "Pending") + " • TBC (PENDING CONFIRMATION)";
+                String waitText = (schedDate != null ? schedDate : "Pending") + " TBC (PENDING CONFIRMATION)";
                 tvSchedSummary.setText(waitText);
             }
         }
@@ -545,8 +546,14 @@ public class ServiceReceiptActivity extends AppCompatActivity {
                         tvReceiptAddress.setText(snapshot.child("address").getValue(String.class));
                     }
 
+                    Long tsVal = snapshot.child("timestamp").getValue(Long.class);
+                    String dateVal = snapshot.child("date").getValue(String.class);
+                    String timeVal = "";
+                    if (tsVal != null) {
+                        timeVal = new SimpleDateFormat("hh:mm A", Locale.getDefault()).format(new Date(tsVal));
+                    }
                     if (tvReceiptRequestDate != null) {
-                        tvReceiptRequestDate.setText(snapshot.child("date").getValue(String.class));
+                        tvReceiptRequestDate.setText((dateVal != null ? dateVal : "") + " " + timeVal);
                     }
 
                     String unitModel = snapshot.child("unitName").getValue(String.class);
@@ -566,10 +573,13 @@ public class ServiceReceiptActivity extends AppCompatActivity {
                     }
 
                     String startTime = snapshot.child("startTime").getValue(String.class);
-                    String endTime = snapshot.child("endTime").getValue(String.class);
-
-                    if (startTime != null && endTime != null && tvReceiptSchedule != null) {
-                        tvReceiptSchedule.setText(startTime.toUpperCase() + " TO " + endTime.toUpperCase());
+                    String schedDateVal = snapshot.child("date").getValue(String.class);
+                    if (startTime != null && !startTime.equalsIgnoreCase("To be confirmed") && tvReceiptSchedule != null) {
+                        String timeOnly = startTime.toUpperCase();
+                        String sessionTag = timeOnly.contains("AM") ? "MORNING" : "AFTERNOON";
+                        tvReceiptSchedule.setText((schedDateVal != null ? schedDateVal : "TBC") + " " + timeOnly + " (" + sessionTag + ")");
+                    } else if (tvReceiptSchedule != null) {
+                        tvReceiptSchedule.setText((schedDateVal != null ? schedDateVal : "Pending") + " TBC (PENDING CONFIRMATION)");
                     }
 
                     String serviceType = snapshot.child("serviceType").getValue(String.class);
