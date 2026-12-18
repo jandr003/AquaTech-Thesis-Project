@@ -351,15 +351,59 @@
                             android:textStyle="bold" />
                     </LinearLayout>
 
-                    <TextView
-                        android:id="@+id/tvReceiptUnitName"
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textColor="#1E293B"
-                        android:textSize="13sp"
-                        android:textStyle="bold"
-                        tools:text="F-FXCU1-M-HCA-TT-T1-001" />
+                        android:layout_marginTop="12dp"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="125dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/unit_code_label"
+                                android:textColor="#64748B"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvReceiptUnitName"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textColor="#1E293B"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                tools:text="F-FXCU1-M-HCA-TT-T1-001" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <TextView
+                                android:layout_width="125dp"
+                                android:layout_height="wrap_content"
+                                android:text="@string/type_of_purchase_label"
+                                android:textColor="#64748B"
+                                android:textSize="12sp" />
+
+                            <TextView
+                                android:id="@+id/tvReceiptPurchaseType"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:textColor="#1E293B"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                tools:text="SUBSCRIPTION" />
+                        </LinearLayout>
+                    </LinearLayout>
 
                 </LinearLayout>
 

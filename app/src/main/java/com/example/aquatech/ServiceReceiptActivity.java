@@ -45,7 +45,7 @@ public class ServiceReceiptActivity extends AppCompatActivity {
     private ImageView btnBackReceipt;
     private TextView tvTicketId, tvReceiptCustomerName, tvReceiptContact, tvReceiptAddress,
             tvReceiptServiceType, tvReceiptSchedule, tvReceiptRequestDate,
-            tvReceiptUnitName, tvReceiptStatus, tvReceiptTotalAmount,
+            tvReceiptUnitName, tvReceiptPurchaseType, tvReceiptStatus, tvReceiptTotalAmount,
             tvReceiptPaymentMethod, tvReceiptBankRef;
     private LinearLayout containerReceiptItems, layoutReceiptBankRef;
 
@@ -81,6 +81,7 @@ public class ServiceReceiptActivity extends AppCompatActivity {
         tvReceiptSchedule = findViewById(R.id.tvReceiptSchedule);
         tvReceiptRequestDate = findViewById(R.id.tvReceiptRequestDate);
         tvReceiptUnitName = findViewById(R.id.tvReceiptUnitName);
+        tvReceiptPurchaseType = findViewById(R.id.tvReceiptPurchaseType);
         tvReceiptStatus = findViewById(R.id.tvReceiptStatus);
         tvReceiptTotalAmount = findViewById(R.id.tvReceiptTotalAmount);
         tvReceiptPaymentMethod = findViewById(R.id.tvReceiptPaymentMethod);
@@ -263,6 +264,22 @@ public class ServiceReceiptActivity extends AppCompatActivity {
         }
 
         String finalUnitCode = baseUnitTemplate.replace("**-***", unitNumber);
+
+        if (tvReceiptUnitName != null) {
+            tvReceiptUnitName.setText(finalUnitCode);
+        }
+
+        String pType = currentSnapshot.child("purchaseType").getValue(String.class);
+        if (pType == null) {
+            pType = currentSnapshot.child("typeOfPurchase").getValue(String.class);
+        }
+        if (pType == null) {
+            pType = "SUBSCRIPTION";
+        }
+
+        if (tvReceiptPurchaseType != null) {
+            tvReceiptPurchaseType.setText(pType.toUpperCase());
+        }
 
         TextView tvPdfUnit = pdfView.findViewById(R.id.pdfUnit);
         if (tvPdfUnit != null) {
