@@ -447,7 +447,7 @@
                 android:gravity="center"
                 android:orientation="horizontal"
                 android:visibility="gone"
-                tools:visibility="visible">
+                tools:visibility="gone">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPrevPage"
