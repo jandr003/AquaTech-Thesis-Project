@@ -233,124 +233,56 @@ public class CustomerSetupActivity extends AppCompatActivity {
         String description = productMap.get("description");
         String photoUri = productMap.get("photoUri");
 
-        CardView card = new CardView(this);
-        LinearLayout.LayoutParams cardParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.MATCH_PARENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-        );
-        int marginPx = dpToPx(4);
-        cardParams.setMargins(marginPx, 0, marginPx, 0);
-        card.setLayoutParams(cardParams);
+        View cardView = getLayoutInflater().inflate(R.layout.item_dispenser_setup, layoutDynamicCardsContainer, false);
+        if (cardView == null) {
+            return null;
+        }
 
-        card.setRadius(dpToPx(20));
-        card.setCardElevation(dpToPx(4));
-        card.setUseCompatPadding(true);
+        CardView card = cardView.findViewById(R.id.cardDispenserRoot);
+        ImageView ivPhoto = cardView.findViewById(R.id.imgDispenserPhoto);
+        TextView tvName = cardView.findViewById(R.id.tvDispenserName);
+        TextView tvCode = cardView.findViewById(R.id.tvDispenserCode);
+        TextView tvDesc = cardView.findViewById(R.id.tvDispenserDesc);
 
         boolean isSelected = (unitName != null && unitName.equalsIgnoreCase(selectedUnitName));
-        card.setCardBackgroundColor(Color.parseColor(isSelected ? "#E3F2FD" : "#FFFFFF"));
+        if (card != null) {
+            card.setCardBackgroundColor(Color.parseColor(isSelected ? "#E3F2FD" : "#FFFFFF"));
+        }
 
-        RelativeLayout relativeLayout = new RelativeLayout(this);
-        relativeLayout.setLayoutParams(new RelativeLayout.LayoutParams(
-                RelativeLayout.LayoutParams.MATCH_PARENT,
-                RelativeLayout.LayoutParams.WRAP_CONTENT
-        ));
-        relativeLayout.setPadding(dpToPx(16), dpToPx(16), dpToPx(16), dpToPx(16));
+        if (tvName != null) {
+            tvName.setText(unitName != null ? unitName : "Water Purifier");
+        }
 
-        FrameLayout frameLayout = new FrameLayout(this);
-        int frameId = View.generateViewId();
-        frameLayout.setId(frameId);
-        RelativeLayout.LayoutParams frameParams = new RelativeLayout.LayoutParams(dpToPx(80), dpToPx(80));
-        frameParams.addRule(RelativeLayout.ALIGN_PARENT_START);
-        frameParams.addRule(RelativeLayout.CENTER_VERTICAL);
-        frameLayout.setLayoutParams(frameParams);
-        frameLayout.setBackgroundResource(R.drawable.bg_unit_backdrop);
-        frameLayout.setPadding(dpToPx(4), dpToPx(4), dpToPx(4), dpToPx(4));
+        if (tvCode != null) {
+            tvCode.setText(modelCode != null ? modelCode : "");
+        }
 
-        ImageView ivPhoto = new ImageView(this);
-        ivPhoto.setLayoutParams(new FrameLayout.LayoutParams(
-                FrameLayout.LayoutParams.MATCH_PARENT,
-                FrameLayout.LayoutParams.MATCH_PARENT
-        ));
-        ivPhoto.setScaleType(ImageView.ScaleType.FIT_CENTER);
+        if (tvDesc != null) {
+            tvDesc.setText(description != null ? description : "Certified Water Purifier Unit");
+        }
 
         int defaultImg = getImageForUnit(unitName);
-        if (photoUri != null && !photoUri.isEmpty()) {
-            Glide.with(this).load(Uri.parse(photoUri)).placeholder(defaultImg).into(ivPhoto);
-        } else {
-            ivPhoto.setImageResource(defaultImg);
-        }
-        frameLayout.addView(ivPhoto);
-
-        ImageView ivArrow = new ImageView(this);
-        int arrowId = View.generateViewId();
-        ivArrow.setId(arrowId);
-        RelativeLayout.LayoutParams arrowParams = new RelativeLayout.LayoutParams(dpToPx(20), dpToPx(20));
-        arrowParams.addRule(RelativeLayout.ALIGN_PARENT_END);
-        arrowParams.addRule(RelativeLayout.CENTER_VERTICAL);
-        ivArrow.setLayoutParams(arrowParams);
-        ivArrow.setImageResource(R.drawable.arrow_forward);
-        ivArrow.setColorFilter(Color.parseColor("#94A3B8"));
-
-        LinearLayout textLayout = new LinearLayout(this);
-        RelativeLayout.LayoutParams textParams = new RelativeLayout.LayoutParams(
-                RelativeLayout.LayoutParams.MATCH_PARENT,
-                RelativeLayout.LayoutParams.WRAP_CONTENT
-        );
-        textParams.addRule(RelativeLayout.END_OF, frameId);
-        textParams.addRule(RelativeLayout.START_OF, arrowId);
-        textParams.addRule(RelativeLayout.CENTER_VERTICAL);
-        textParams.setMargins(dpToPx(16), 0, dpToPx(8), 0);
-        textLayout.setLayoutParams(textParams);
-        textLayout.setOrientation(LinearLayout.VERTICAL);
-
-        TextView tvName = new TextView(this);
-        tvName.setText(unitName != null ? unitName : "Water Purifier");
-        tvName.setTextColor(Color.parseColor("#1E293B"));
-        tvName.setTextSize(16f);
-        tvName.setTypeface(null, Typeface.BOLD);
-
-        TextView tvCode = new TextView(this);
-        tvCode.setText(modelCode != null ? modelCode : "");
-        tvCode.setTextColor(Color.parseColor("#2196F3"));
-        tvCode.setTextSize(12f);
-        tvCode.setTypeface(null, Typeface.BOLD);
-        LinearLayout.LayoutParams codeParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-        );
-        codeParams.setMargins(0, dpToPx(2), 0, 0);
-        tvCode.setLayoutParams(codeParams);
-
-        TextView tvDesc = new TextView(this);
-        tvDesc.setText(description != null ? description : "");
-        tvDesc.setTextColor(Color.parseColor("#64748B"));
-        tvDesc.setTextSize(11.5f);
-        LinearLayout.LayoutParams descParams = new LinearLayout.LayoutParams(
-                LinearLayout.LayoutParams.WRAP_CONTENT,
-                LinearLayout.LayoutParams.WRAP_CONTENT
-        );
-        descParams.setMargins(0, dpToPx(2), 0, 0);
-        tvDesc.setLayoutParams(descParams);
-
-        textLayout.addView(tvName);
-        textLayout.addView(tvCode);
-        textLayout.addView(tvDesc);
-
-        relativeLayout.addView(frameLayout);
-        relativeLayout.addView(textLayout);
-        relativeLayout.addView(ivArrow);
-
-        card.addView(relativeLayout);
-
-        card.setOnClickListener(v -> {
-            if (unitName != null) {
-                selectedUnitName = unitName;
-                card.setCardBackgroundColor(Color.parseColor("#E3F2FD"));
-                saveUnitAndNavigate(unitName);
+        if (ivPhoto != null) {
+            if (photoUri != null && !photoUri.isEmpty()) {
+                Glide.with(this).load(Uri.parse(photoUri)).placeholder(defaultImg).into(ivPhoto);
+            } else {
+                ivPhoto.setImageResource(defaultImg);
             }
-        });
+        }
 
-        return card;
+        if (cardView != null) {
+            cardView.setOnClickListener(v -> {
+                if (unitName != null) {
+                    selectedUnitName = unitName;
+                    if (card != null) {
+                        card.setCardBackgroundColor(Color.parseColor("#E3F2FD"));
+                    }
+                    saveUnitAndNavigate(unitName);
+                }
+            });
+        }
+
+        return cardView;
     }
 
     private int getImageForUnit(String name) {
