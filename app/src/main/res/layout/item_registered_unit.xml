@@ -23,8 +23,8 @@
 
         <ImageView
             android:id="@+id/imgDispenser"
-            android:layout_width="90dp"
-            android:layout_height="100dp"
+            android:layout_width="100dp"
+            android:layout_height="120dp"
             android:adjustViewBounds="true"
             android:contentDescription="@string/app_name"
             android:scaleType="fitCenter"
@@ -42,84 +42,64 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:textColor="#1C4E75"
-                android:textSize="15.5sp"
+                android:textSize="16sp"
                 android:textStyle="bold"
                 tools:text="WL Cube Firewall Water Purifier" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
+            <TextView
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="6dp"
-                android:orientation="horizontal">
+                android:text="@string/ref_no_label"
+                android:textColor="#64748B"
+                android:textSize="11.5sp" />
 
-                <TextView
-                    android:layout_width="95dp"
-                    android:layout_height="wrap_content"
-                    android:text="@string/ref_no_label"
-                    android:textColor="#64748B"
-                    android:textSize="12sp" />
-
-                <TextView
-                    android:id="@+id/tvUnitSroNumber"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:textColor="#2196F3"
-                    android:textSize="12.5sp"
-                    android:textStyle="bold"
-                    tools:text="SRO-00000001" />
-            </LinearLayout>
-
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvUnitSroNumber"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:orientation="horizontal">
+                android:layout_marginTop="2dp"
+                android:textColor="#2196F3"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="SRO-00000001" />
 
-                <TextView
-                    android:layout_width="95dp"
-                    android:layout_height="wrap_content"
-                    android:text="@string/unit_code_label"
-                    android:textColor="#64748B"
-                    android:textSize="12sp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/unit_code_label"
+                android:textColor="#64748B"
+                android:textSize="11.5sp" />
 
-                <TextView
-                    android:id="@+id/tvUnitCodeSerial"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:textColor="#1E293B"
-                    android:textSize="12.5sp"
-                    android:textStyle="bold"
-                    tools:text="F-FXCU1-M-HCA-TT-0001" />
-            </LinearLayout>
-
-            <LinearLayout
+            <TextView
+                android:id="@+id/tvUnitCodeSerial"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="8dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
+                android:layout_marginTop="2dp"
+                android:singleLine="true"
+                android:textColor="#1E293B"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="F-FXCU1-M-HCA-TT-0001" />
 
-                <TextView
-                    android:layout_width="95dp"
-                    android:layout_height="wrap_content"
-                    android:text="@string/type_of_purchase_label"
-                    android:textColor="#64748B"
-                    android:textSize="12sp" />
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/type_of_purchase_label"
+                android:textColor="#64748B"
+                android:textSize="11.5sp" />
 
-                <TextView
-                    android:id="@+id/tvUnitPurchaseType"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_pdf_status_blue_pill"
-                    android:paddingHorizontal="10dp"
-                    android:paddingVertical="4dp"
-                    android:textColor="#2563EB"
-                    android:textSize="11sp"
-                    android:textStyle="bold"
-                    tools:text="SUBSCRIPTION" />
-            </LinearLayout>
+            <TextView
+                android:id="@+id/tvUnitPurchaseType"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:textColor="#2196F3"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:text="SUBSCRIPTION" />
 
         </LinearLayout>
     </LinearLayout>
