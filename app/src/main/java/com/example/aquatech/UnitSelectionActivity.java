@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
@@ -28,10 +29,11 @@ public class UnitSelectionActivity extends AppCompatActivity {
     private static final String DB_URL = "https://aquatech-8da99c74-default-rtdb.asia-southeast1.firebasedatabase.app/";
     private CardView card1, card2, cardAdd;
     private TextView tvNoUnits;
-    private View layoutEmptyState;
+    private View layoutEmptyState, btnAddUnit;
     private RecyclerView rvRegisteredUnits;
     private FirebaseAuth mAuth;
     private DatabaseReference unitsRef;
+    private int currentUnitCount = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -58,8 +60,12 @@ public class UnitSelectionActivity extends AppCompatActivity {
 
         setupFirebaseListener();
 
-        View btnAddUnit = findViewById(R.id.btnAddUnit);
+        btnAddUnit = findViewById(R.id.btnAddUnit);
         View.OnClickListener addListener = v -> {
+            if (currentUnitCount >= 3) {
+                Toast.makeText(UnitSelectionActivity.this, "Maximum of 3 registered water purifiers allowed per account.", Toast.LENGTH_SHORT).show();
+                return;
+            }
             Intent intent = new Intent(UnitSelectionActivity.this, CustomerSetupActivity.class);
             startActivity(intent);
         };
@@ -140,6 +146,11 @@ public class UnitSelectionActivity extends AppCompatActivity {
     }
 
     private void updateUI(List<DataSnapshot> unitList) {
+        currentUnitCount = unitList != null ? unitList.size() : 0;
+        if (btnAddUnit != null) {
+            btnAddUnit.setVisibility(currentUnitCount >= 3 ? View.GONE : View.VISIBLE);
+        }
+
         if (unitList != null && !unitList.isEmpty()) {
             if (layoutEmptyState != null) {
                 layoutEmptyState.setVisibility(View.GONE);
@@ -163,6 +174,11 @@ public class UnitSelectionActivity extends AppCompatActivity {
     }
 
     private void updateUI_Legacy(DataSnapshot ds) {
+        currentUnitCount = 1;
+        if (btnAddUnit != null) {
+            btnAddUnit.setVisibility(View.VISIBLE);
+        }
+
         if (ds == null) {
             return;
         }
