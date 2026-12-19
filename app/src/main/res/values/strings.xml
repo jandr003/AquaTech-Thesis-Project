@@ -522,4 +522,9 @@
     <string name="customer_setup_subtitle">Which AquaTech Water Purifier unit do you use?</string>
     <string name="btn_previous">Previous</string>
     <string name="btn_next">Next</string>
+    <string name="unit_details_header_title">UNIT DETAILS &amp; SETUP</string>
+    <string name="unit_details_subtitle">Verify your registered water purifier details and serial number.</string>
+    <string name="unit_details_confirm_btn">SAVE &amp; REGISTER UNIT</string>
+    <string name="unit_details_sro_hint">e.g. SRO-00000001</string>
+    <string name="unit_details_unit_no_hint">e.g. A1234 / 0001</string>
 </resources>

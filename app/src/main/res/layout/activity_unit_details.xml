@@ -1,231 +1,244 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/rootConstraintLayout"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#F8FAFC">
 
-
-    <ImageView
-        android:id="@+id/imageView3"
+    <View
+        android:id="@+id/setupHeader"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/aqua_background"
-        android:scaleType="centerCrop" />
-
-
-     <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@drawable/wave_curve_request" />
+        android:layout_height="72dp"
+        android:background="#2196F3"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <ImageView
         android:id="@+id/lessThanIcon"
-        android:layout_width="45dp"
-        android:layout_height="45dp"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="8dp"
         android:background="?attr/selectableItemBackgroundBorderless"
         android:clickable="true"
+        android:contentDescription="@string/app_name"
         android:focusable="true"
+        android:padding="12dp"
         android:src="@drawable/arrow_back"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.043"
+        app:layout_constraintBottom_toBottomOf="@id/setupHeader"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.051" />
+        app:layout_constraintTop_toTopOf="@id/setupHeader"
+        app:tint="@color/white" />
 
     <TextView
         android:id="@+id/setUpAccount2"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/poppins_black_ttf"
-        android:text="SET UP YOUR ACCOUNT"
-        android:textColor="#505050"
-        android:textSize="20sp"
+        android:text="@string/unit_details_header_title"
+        android:textColor="@color/white"
+        android:textSize="18sp"
         android:textStyle="bold"
-        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintBottom_toBottomOf="@id/setupHeader"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.061" />
+        app:layout_constraintTop_toTopOf="@id/setupHeader" />
 
-    <TextView
-        android:id="@+id/tvSetupSubtitle2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/poppins_black_ttf"
-        android:text="ENTER YOUR APPLICANCES UNIT NO."
-        android:textColor="#333333"
-        android:textSize="14sp"
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:paddingBottom="24dp"
         app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.497"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.099" />
+        app:layout_constraintTop_toBottomOf="@id/setupHeader">
 
-    <androidx.cardview.widget.CardView
-        android:id="@+id/whiteCardUnit01"
-        android:layout_width="377dp"
-        android:layout_height="520dp"
-        app:cardBackgroundColor="#F8F8F8"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="12dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.489"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent"
-        app:layout_constraintVertical_bias="0.6">
-
-
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
             android:padding="16dp">
 
-
-            <ImageView
-                android:id="@+id/ascLogo"
+            <TextView
+                android:id="@+id/tvSetupSubtitle2"
                 android:layout_width="match_parent"
-                android:layout_height="50dp"
-                android:src="@drawable/asc_logooo"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <ImageView
-                android:id="@+id/ItemOrder01"
-                android:layout_width="150dp"
-                android:layout_height="220dp"
-                android:src="@drawable/titled_design1"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/ascLogo"
-                app:layout_constraintVertical_bias="0.1" />
-
-
-            <TextView
-                android:id="@+id/itemWlCubeFirewall01"
-                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="8dp"
-                android:fontFamily="@font/poppins_black_ttf"
-                android:gravity="start"
-                android:text="COUNTER TOP WATER PURIFIER"
-                android:textColor="#5B5B5B"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/ItemOrder01"
-                app:layout_constraintTop_toTopOf="@+id/ItemOrder01" />
+                android:gravity="center"
+                android:text="@string/unit_details_subtitle"
+                android:textColor="#64748B"
+                android:textSize="12.5sp" />
 
-            <TextView
-                android:id="@+id/ItemSubName01"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_black_ttf"
-                android:gravity="start"
-                android:text="F-FXCU1-M-HCA-TT-**-***"
-                android:textColor="#5B5B5B"
-                android:textSize="11sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="@+id/itemWlCubeFirewall01"
-                app:layout_constraintTop_toBottomOf="@+id/itemWlCubeFirewall01" />
-
-            <TextView
-                android:id="@+id/tvReferenceNumberLabel"
-                android:layout_width="wrap_content"
+            <androidx.cardview.widget.CardView
+                android:id="@+id/whiteCardUnit01"
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
-                android:fontFamily="@font/poppins_black_ttf"
-                android:text="REFERENCE NO."
-                android:textColor="#5B5B5B"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/ItemSubName01"
-                app:layout_constraintTop_toBottomOf="@+id/ItemSubName01" />
+                app:cardBackgroundColor="@android:color/white"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="4dp"
+                app:cardUseCompatPadding="true">
 
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
 
-            <EditText
-                android:id="@+id/etReferenceNumber"
-                android:layout_width="170dp"
-                android:layout_height="42dp"
-                android:background="@drawable/edittext_bg"
-                android:hint="SRO-*******"
-                android:padding="8dp"
-                android:textColor="#000000"
-                android:textSize="13sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.0"
-                app:layout_constraintStart_toStartOf="@+id/tvReferenceNumberLabel"
-                app:layout_constraintTop_toBottomOf="@+id/tvReferenceNumberLabel" />
+                    <ImageView
+                        android:id="@+id/ascLogo"
+                        android:layout_width="230dp"
+                        android:layout_height="56dp"
+                        android:layout_gravity="center_horizontal"
+                        android:adjustViewBounds="true"
+                        android:contentDescription="@string/app_name"
+                        android:scaleType="fitCenter"
+                        android:src="@drawable/asc_logooo" />
 
-            <TextView
-                android:id="@+id/itemUnitNumber"
-                android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <ImageView
+                            android:id="@+id/ItemOrder01"
+                            android:layout_width="100dp"
+                            android:layout_height="120dp"
+                            android:adjustViewBounds="true"
+                            android:contentDescription="@string/app_name"
+                            android:scaleType="fitCenter"
+                            tools:src="@drawable/titled_design1" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="16dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/itemWlCubeFirewall01"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:textColor="#1C4E75"
+                                android:textSize="16sp"
+                                android:textStyle="bold"
+                                tools:text="WL CUBE FIREWALL" />
+
+                            <TextView
+                                android:id="@+id/ItemSubName01"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:textColor="#2196F3"
+                                android:textSize="13sp"
+                                android:textStyle="bold"
+                                tools:text="F-FXCU1-M-HCA-TT-0001" />
+
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginVertical="16dp"
+                        android:background="#E2E8F0" />
+
+                    <TextView
+                        android:id="@+id/tvReferenceNumberLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/ref_no_label"
+                        android:textColor="#1E293B"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etReferenceNumber"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/edittext_bg"
+                        android:hint="@string/unit_details_sro_hint"
+                        android:inputType="textCapCharacters"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="#1E293B"
+                        android:textSize="13.5sp" />
+
+                    <TextView
+                        android:id="@+id/itemUnitNumber"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/unit_code_label"
+                        android:textColor="#1E293B"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold" />
+
+                    <EditText
+                        android:id="@+id/etUnitNumber"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/edittext_bg"
+                        android:hint="@string/unit_details_unit_no_hint"
+                        android:inputType="textCapCharacters"
+                        android:paddingHorizontal="14dp"
+                        android:textColor="#1E293B"
+                        android:textSize="13.5sp" />
+
+                    <TextView
+                        android:id="@+id/purchaseTypeLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/type_of_purchase_label"
+                        android:textColor="#1E293B"
+                        android:textSize="12.5sp"
+                        android:textStyle="bold" />
+
+                    <androidx.appcompat.widget.AppCompatSpinner
+                        android:id="@+id/purchaseTypeDropdown"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="6dp"
+                        android:background="@drawable/spinner_background"
+                        android:foreground="?attr/selectableItemBackgroundBorderless"
+                        android:paddingHorizontal="8dp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnConfirm"
+                        android:layout_width="match_parent"
+                        android:layout_height="54dp"
+                        android:layout_marginTop="24dp"
+                        android:backgroundTint="#2196F3"
+                        android:text="@string/unit_details_confirm_btn"
+                        android:textColor="#FFFFFF"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        app:cornerRadius="12dp"
+                        app:elevation="4dp" />
+
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:fontFamily="@font/poppins_black_ttf"
-                android:text="UNIT NO. (e.g. A1234)"
-                android:textColor="#5B5B5B"
-                android:textSize="10sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/etReferenceNumber"
-                app:layout_constraintTop_toBottomOf="@+id/etReferenceNumber" />
+                android:layout_marginTop="16dp"
+                android:gravity="center"
+                android:orientation="vertical">
 
-            <EditText
-                android:id="@+id/etUnitNumber"
-                android:layout_width="170dp"
-                android:layout_height="42dp"
-                android:background="@drawable/edittext_bg"
-                android:padding="8dp"
-                android:textColor="#000000"
-                android:textSize="13sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.0"
-                app:layout_constraintStart_toStartOf="@+id/itemUnitNumber"
-                app:layout_constraintTop_toBottomOf="@+id/itemUnitNumber" />
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/pdf_copyright_notice"
+                    android:textColor="#94A3B8"
+                    android:textSize="11sp" />
 
-            <TextView
-                android:id="@+id/purchaseTypeLabel"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:fontFamily="@font/poppins_black_ttf"
-                android:text="Type of Purchase"
-                android:textColor="#5B5B5B"
-                android:textSize="11sp"
-                android:textStyle="bold"
-                app:layout_constraintStart_toStartOf="@+id/etUnitNumber"
-                app:layout_constraintTop_toBottomOf="@+id/etUnitNumber" />
+            </LinearLayout>
 
-            <androidx.appcompat.widget.AppCompatSpinner
-                android:id="@+id/purchaseTypeDropdown"
-                android:layout_width="170dp"
-                android:layout_height="35dp"
-                android:background="@drawable/spinner_background"
-                android:foreground="?attr/selectableItemBackgroundBorderless"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintHorizontal_bias="0.0"
-                app:layout_constraintStart_toStartOf="@+id/purchaseTypeLabel"
-                app:layout_constraintTop_toBottomOf="@+id/purchaseTypeLabel" />
-
-            <Button
-                android:id="@+id/btnConfirm"
-                android:layout_width="160dp"
-                android:layout_height="55dp"
-                android:layout_marginTop="24dp"
-                android:fontFamily="@font/poppins_black_ttf"
-                android:text="Confirm"
-                android:textSize="16sp"
-                android:textStyle="bold"
-                app:cornerRadius="20dp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/purchaseTypeDropdown" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-    </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
