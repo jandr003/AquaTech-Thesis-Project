@@ -53,6 +53,10 @@ public class RegisteredUnitAdapter extends RecyclerView.Adapter<RegisteredUnitAd
             holder.tvUnitModelName.setText(name != null ? name : "Water Purifier");
         }
 
+        if (holder.tvUnitSroNumber != null) {
+            holder.tvUnitSroNumber.setText(referenceNo != null ? referenceNo : "SRO-00000001");
+        }
+
         if (holder.tvUnitCodeSerial != null) {
             holder.tvUnitCodeSerial.setText(serial != null ? serial : "N/A");
         }
@@ -82,13 +86,14 @@ public class RegisteredUnitAdapter extends RecyclerView.Adapter<RegisteredUnitAd
     static class UnitViewHolder extends RecyclerView.ViewHolder {
         CardView cardUnitRoot;
         ImageView imgDispenser;
-        TextView tvUnitModelName, tvUnitCodeSerial, tvUnitPurchaseType;
+        TextView tvUnitModelName, tvUnitSroNumber, tvUnitCodeSerial, tvUnitPurchaseType;
 
         public UnitViewHolder(@NonNull View itemView) {
             super(itemView);
             cardUnitRoot = itemView.findViewById(R.id.cardUnitRoot);
             imgDispenser = itemView.findViewById(R.id.imgDispenser);
             tvUnitModelName = itemView.findViewById(R.id.tvUnitModelName);
+            tvUnitSroNumber = itemView.findViewById(R.id.tvUnitSroNumber);
             tvUnitCodeSerial = itemView.findViewById(R.id.tvUnitCodeSerial);
             tvUnitPurchaseType = itemView.findViewById(R.id.tvUnitPurchaseType);
         }
