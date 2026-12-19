@@ -23,7 +23,7 @@
             android:layout_centerVertical="true"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:clickable="true"
-            android:contentDescription="Back"
+            android:contentDescription="@string/app_name"
             android:focusable="true"
             android:padding="8dp"
             android:src="@drawable/ic_arrow_back_gray"
@@ -33,7 +33,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_centerInParent="true"
-            android:text="Unit Selection &amp; Setup"
+            android:text="@string/customer_setup_header_title"
             android:textColor="@color/white"
             android:textSize="17sp"
             android:textStyle="bold" />
@@ -60,7 +60,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="SET UP YOUR ACCOUNT"
+                android:text="@string/customer_setup_title"
                 android:textColor="#1E293B"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -71,7 +71,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 android:gravity="center"
-                android:text="Which AquaTech Water Purifier unit do you use?"
+                android:text="@string/customer_setup_subtitle"
                 android:textColor="#64748B"
                 android:textSize="12.5sp" />
 
@@ -119,8 +119,9 @@
                                 android:id="@+id/ItemOrder1"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
+                                android:contentDescription="@string/app_name"
                                 android:scaleType="fitCenter"
-                                android:src="@drawable/titled_design1" />
+                                tools:src="@drawable/titled_design1" />
 
                         </FrameLayout>
 
@@ -137,28 +138,28 @@
                                 android:id="@+id/itemWlCubeFirewall"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="WL CUBE FIREWALL"
                                 android:textColor="#1E293B"
                                 android:textSize="16sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="WL CUBE FIREWALL" />
 
                             <TextView
                                 android:id="@+id/ItemSubName1"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="F-FXCU1-M-HCA-TT-0001"
                                 android:textColor="#2196F3"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="F-FXCU1-M-HCA-TT-0001" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Patented UVC Firewall™ Technology"
                                 android:textColor="#64748B"
-                                android:textSize="11.5sp" />
+                                android:textSize="11.5sp"
+                                tools:text="Patented UVC Firewall™ Technology" />
 
                         </LinearLayout>
 
@@ -168,6 +169,7 @@
                             android:layout_height="20dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
+                            android:contentDescription="@string/app_name"
                             android:src="@drawable/arrow_forward"
                             app:tint="#94A3B8" />
 
@@ -206,6 +208,7 @@
                                 android:id="@+id/ItemOrder2"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
+                                android:contentDescription="@string/app_name"
                                 android:scaleType="fitCenter"
                                 android:src="@drawable/titled_design2" />
 
@@ -224,28 +227,28 @@
                                 android:id="@+id/itemSmartSlim"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="SMART SLIM"
                                 android:textColor="#1E293B"
                                 android:textSize="16sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="SMART SLIM" />
 
                             <TextView
                                 android:id="@+id/ItemSubName2"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="S-FXCU1-M-HCA-AA-0002"
                                 android:textColor="#2196F3"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="S-FXCU1-M-HCA-AA-0002" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Sleek, Space-Saving Pure Hydration"
                                 android:textColor="#64748B"
-                                android:textSize="11.5sp" />
+                                android:textSize="11.5sp"
+                                tools:text="Sleek, Space-Saving Pure Hydration" />
 
                         </LinearLayout>
 
@@ -255,6 +258,7 @@
                             android:layout_height="20dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
+                            android:contentDescription="@string/app_name"
                             android:src="@drawable/arrow_forward"
                             app:tint="#94A3B8" />
                     </RelativeLayout>
@@ -292,6 +296,7 @@
                                 android:id="@+id/ItemOrder3"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
+                                android:contentDescription="@string/app_name"
                                 android:scaleType="fitCenter"
                                 android:src="@drawable/titled_design3" />
 
@@ -310,28 +315,28 @@
                                 android:id="@+id/itemCounterTopWaterPurifier"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="COUNTER TOP PURIFIER"
                                 android:textColor="#1E293B"
                                 android:textSize="16sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="COUNTER TOP PURIFIER" />
 
                             <TextView
                                 android:id="@+id/ItemSubName3"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="CT-FXCU1-M-HCA-WT-0003"
                                 android:textColor="#2196F3"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="CT-FXCU1-M-HCA-WT-0003" />
 
                             <TextView
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="Ideal for Kitchen &amp; Home Countertops"
                                 android:textColor="#64748B"
-                                android:textSize="11.5sp" />
+                                android:textSize="11.5sp"
+                                tools:text="Ideal for Kitchen &amp; Home Countertops" />
 
                         </LinearLayout>
 
@@ -341,6 +346,7 @@
                             android:layout_height="20dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
+                            android:contentDescription="@string/app_name"
                             android:src="@drawable/arrow_forward"
                             app:tint="#94A3B8" />
 
@@ -379,6 +385,7 @@
                                 android:id="@+id/ItemOrder4"
                                 android:layout_width="match_parent"
                                 android:layout_height="match_parent"
+                                android:contentDescription="@string/app_name"
                                 android:scaleType="fitCenter"
                                 android:src="@drawable/titled_design4" />
 
@@ -397,28 +404,28 @@
                                 android:id="@+id/itemStandingWaterPurifier"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="STANDING PURIFIER"
                                 android:textColor="#1E293B"
                                 android:textSize="16sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="STANDING PURIFIER" />
 
                             <TextView
                                 android:id="@+id/ItemSubName4"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="ST-FXCU1-M-HCA-WT-0004"
                                 android:textColor="#2196F3"
                                 android:textSize="12sp"
-                                android:textStyle="bold" />
+                                android:textStyle="bold"
+                                tools:text="ST-FXCU1-M-HCA-WT-0004" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="2dp"
-                            android:text="High-Capacity Commercial &amp; Office Dispenser"
-                            android:textColor="#64748B"
-                            android:textSize="11.5sp" />
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:textColor="#64748B"
+                                android:textSize="11.5sp"
+                                tools:text="High-Capacity Commercial &amp; Office Dispenser" />
 
                         </LinearLayout>
 
@@ -428,6 +435,7 @@
                             android:layout_height="20dp"
                             android:layout_alignParentEnd="true"
                             android:layout_centerVertical="true"
+                            android:contentDescription="@string/app_name"
                             android:src="@drawable/arrow_forward"
                             app:tint="#94A3B8" />
 
@@ -451,7 +459,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
                     android:fontFamily="@font/poppins"
-                    android:text="Previous"
+                    android:text="@string/btn_previous"
                     android:textColor="#2196F3"
                     android:textSize="12sp"
                     android:textStyle="bold"
@@ -465,10 +473,10 @@
                     android:layout_height="wrap_content"
                     android:layout_marginHorizontal="16dp"
                     android:fontFamily="@font/poppins"
-                    android:text="Page 1 of 1"
                     android:textColor="#1E293B"
                     android:textSize="13sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    tools:text="Page 1 of 1" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnNextPage"
@@ -476,7 +484,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="40dp"
                     android:fontFamily="@font/poppins"
-                    android:text="Next"
+                    android:text="@string/btn_next"
                     android:textColor="#2196F3"
                     android:textSize="12sp"
                     android:textStyle="bold"
@@ -496,7 +504,7 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="© 2026 Aqua SmartGuard Corp. All Rights Reserved."
+                    android:text="@string/pdf_copyright_notice"
                     android:textColor="#94A3B8"
                     android:textSize="11sp" />
 

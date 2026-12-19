@@ -517,4 +517,9 @@
     <string name="unit_selection_add_btn">REGISTER NEW WATER PURIFIER</string>
     <string name="unit_selection_empty_title">No Registered Purifiers Yet</string>
     <string name="unit_selection_empty_sub">Register your water purifier model to easily request maintenance and service.</string>
+    <string name="customer_setup_header_title">Unit Selection &amp; Setup</string>
+    <string name="customer_setup_title">SET UP YOUR ACCOUNT</string>
+    <string name="customer_setup_subtitle">Which AquaTech Water Purifier unit do you use?</string>
+    <string name="btn_previous">Previous</string>
+    <string name="btn_next">Next</string>
 </resources>
