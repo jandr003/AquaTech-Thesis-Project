@@ -10,6 +10,9 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
 import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
@@ -26,6 +29,7 @@ public class UnitSelectionActivity extends AppCompatActivity {
     private CardView card1, card2, cardAdd;
     private TextView tvNoUnits;
     private View layoutEmptyState;
+    private RecyclerView rvRegisteredUnits;
     private FirebaseAuth mAuth;
     private DatabaseReference unitsRef;
 
@@ -46,6 +50,11 @@ public class UnitSelectionActivity extends AppCompatActivity {
         cardAdd = findViewById(R.id.blueCard03);
         tvNoUnits = findViewById(R.id.tvNoUnits);
         layoutEmptyState = findViewById(R.id.layoutEmptyState);
+
+        rvRegisteredUnits = findViewById(R.id.rvRegisteredUnits);
+        if (rvRegisteredUnits != null) {
+            rvRegisteredUnits.setLayoutManager(new LinearLayoutManager(this));
+        }
 
         setupFirebaseListener();
 
@@ -131,39 +140,24 @@ public class UnitSelectionActivity extends AppCompatActivity {
     }
 
     private void updateUI(List<DataSnapshot> unitList) {
-        if (layoutEmptyState != null) {
-            layoutEmptyState.setVisibility(View.GONE);
-        }
-
-        if (tvNoUnits != null) {
-            tvNoUnits.setVisibility(View.GONE);
-        }
-
-        if (unitList != null && unitList.size() >= 1) {
-            if (card1 != null) {
-                card1.setVisibility(View.VISIBLE);
-                mapDataToCard(unitList.get(0), card1, R.id.customerUnit, R.id.CustomerUnitSerial, R.id.CustomerUnitPurchase, R.id.imgDispenser01);
+        if (unitList != null && !unitList.isEmpty()) {
+            if (layoutEmptyState != null) {
+                layoutEmptyState.setVisibility(View.GONE);
             }
-        } else if (card1 != null) {
-            card1.setVisibility(View.GONE);
-        }
-
-        if (unitList != null && unitList.size() >= 2) {
-            if (card2 != null) {
-                card2.setVisibility(View.VISIBLE);
-                mapDataToCard(unitList.get(1), card2, R.id.CustomerUnit01, R.id.CustomerUnitSerial01, R.id.CustomerUnitPurchase01, R.id.imgDispenser02);
+            if (tvNoUnits != null) {
+                tvNoUnits.setVisibility(View.GONE);
             }
-
-            if (cardAdd != null) {
-                cardAdd.setVisibility(View.GONE);
+            if (rvRegisteredUnits != null) {
+                rvRegisteredUnits.setVisibility(View.VISIBLE);
+                RegisteredUnitAdapter adapter = new RegisteredUnitAdapter(unitList, this::selectUnit);
+                rvRegisteredUnits.setAdapter(adapter);
             }
         } else {
-            if (card2 != null) {
-                card2.setVisibility(View.GONE);
+            if (rvRegisteredUnits != null) {
+                rvRegisteredUnits.setVisibility(View.GONE);
             }
-
-            if (cardAdd != null) {
-                cardAdd.setVisibility(View.VISIBLE);
+            if (layoutEmptyState != null) {
+                layoutEmptyState.setVisibility(View.VISIBLE);
             }
         }
     }
