@@ -24,6 +24,8 @@
             android:id="@+id/imgDispenser"
             android:layout_width="100dp"
             android:layout_height="120dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginTop="6dp"
             android:adjustViewBounds="true"
             android:contentDescription="@string/app_name"
             android:scaleType="fitCenter"
