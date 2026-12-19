@@ -446,7 +446,8 @@
                 android:layout_marginTop="16dp"
                 android:gravity="center"
                 android:orientation="horizontal"
-                android:visibility="gone">
+                android:visibility="gone"
+                tools:visibility="visible">
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnPrevPage"
@@ -471,7 +472,7 @@
                     android:textColor="#1E293B"
                     android:textSize="13sp"
                     android:textStyle="bold"
-                    tools:text="Page 1 of 1" />
+                    tools:text="Page 1 of 2" />
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/btnNextPage"
