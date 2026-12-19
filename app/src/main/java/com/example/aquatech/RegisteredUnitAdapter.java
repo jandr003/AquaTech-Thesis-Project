@@ -83,7 +83,7 @@ public class RegisteredUnitAdapter extends RecyclerView.Adapter<RegisteredUnitAd
         return unitList != null ? unitList.size() : 0;
     }
 
-    static class UnitViewHolder extends RecyclerView.ViewHolder {
+    public static class UnitViewHolder extends RecyclerView.ViewHolder {
         CardView cardUnitRoot;
         ImageView imgDispenser;
         TextView tvUnitModelName, tvUnitSroNumber, tvUnitCodeSerial, tvUnitPurchaseType;
