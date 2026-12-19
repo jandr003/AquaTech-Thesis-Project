@@ -239,7 +239,7 @@ public class CustomerSetupActivity extends AppCompatActivity {
                 LinearLayout.LayoutParams.WRAP_CONTENT
         );
         int marginPx = dpToPx(4);
-        cardParams.setMargins(marginPx, marginPx, marginPx, marginPx);
+        cardParams.setMargins(marginPx, 0, marginPx, 0);
         card.setLayoutParams(cardParams);
 
         card.setRadius(dpToPx(20));
