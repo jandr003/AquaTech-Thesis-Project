@@ -43,18 +43,49 @@ public class RegisteredUnitAdapter extends RecyclerView.Adapter<RegisteredUnitAd
         }
 
         String name = ds.child("unitName").getValue(String.class);
+        if (name == null) {
+            name = ds.child("unitModel").getValue(String.class);
+        }
+        if (name == null) {
+            name = ds.child("name").getValue(String.class);
+        }
+
         String serial = ds.child("serialNo").getValue(String.class);
+        if (serial == null) {
+            serial = ds.child("unitCode").getValue(String.class);
+        }
+
         String purchase = ds.child("purchaseType").getValue(String.class);
+        if (purchase == null) {
+            purchase = ds.child("typeOfPurchase").getValue(String.class);
+        }
+
         String referenceNo = ds.child("referenceNo").getValue(String.class);
+        if (referenceNo == null) {
+            referenceNo = ds.child("sroNumber").getValue(String.class);
+        }
+
         Integer imgResVal = ds.child("unitImageRes").getValue(Integer.class);
-        int imgRes = imgResVal != null ? imgResVal : R.drawable.titled_design1;
+        int imgRes = R.drawable.titled_design1;
+        if (imgResVal != null && imgResVal != 0) {
+            imgRes = imgResVal;
+        } else if (name != null) {
+            String upper = name.toUpperCase();
+            if (upper.contains("SLIM")) {
+                imgRes = R.drawable.titled_design2;
+            } else if (upper.contains("COUNTER")) {
+                imgRes = R.drawable.titled_design3;
+            } else if (upper.contains("STANDING") || upper.contains("ST")) {
+                imgRes = R.drawable.titled_design4;
+            }
+        }
 
         if (holder.tvUnitModelName != null) {
             holder.tvUnitModelName.setText(name != null ? name : "Water Purifier");
         }
 
         if (holder.tvUnitSroNumber != null) {
-            holder.tvUnitSroNumber.setText(referenceNo != null ? referenceNo : "SRO-00000001");
+            holder.tvUnitSroNumber.setText(referenceNo != null ? referenceNo : "N/A");
         }
 
         if (holder.tvUnitCodeSerial != null) {
@@ -69,10 +100,15 @@ public class RegisteredUnitAdapter extends RecyclerView.Adapter<RegisteredUnitAd
             holder.imgDispenser.setImageResource(imgRes);
         }
 
+        final String finalName = name;
+        final String finalSerial = serial;
+        final String finalRefNo = referenceNo;
+        final int finalImgRes = imgRes;
+
         if (holder.cardUnitRoot != null) {
             holder.cardUnitRoot.setOnClickListener(v -> {
                 if (listener != null) {
-                    listener.onUnitClick(name, serial, referenceNo, imgRes);
+                    listener.onUnitClick(finalName, finalSerial, finalRefNo, finalImgRes);
                 }
             });
         }
